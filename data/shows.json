@@ -1,5 +1,13 @@
 [
-        {
+  {
+    "date": "2026-12-12",
+    "collaborators": null,
+    "venue": "NYU Silver Center",
+    "city": "New York, NY, USA",
+    "type": "past",
+    "url": null
+  },
+  {
     "date": "2026-10-31",
     "collaborators": "Patchbay",
     "venue": "Transmitter Brewing",
@@ -7,7 +15,7 @@
     "type": "past",
     "url": "https://www.maysun.zip"
   },
-      {
+  {
     "date": "2026-10-18",
     "collaborators": "Artifact series w/ Laura Wolf",
     "venue": "Sleepwalk",
@@ -15,7 +23,7 @@
     "type": "past",
     "url": "https://link.dice.fm/Xada5c1a0132?dice_id=Xada5c1a0132"
   },
-    {
+  {
     "date": "2026-10-22",
     "collaborators": "w/ Amy Jiang & Ivy Hermit",
     "venue": "Reforesters Laboratory",
@@ -23,7 +31,6 @@
     "type": "past",
     "url": "https://luma.com/k8gwipwy"
   },
-  
   {
     "date": "2026-10-20",
     "collaborators": "w/ Cindy Lan",
@@ -75,14 +82,14 @@
     "date": "2026-07-03",
     "collaborators": "w/ Marika Koguchi",
     "venue": "Reforesters Laboratory",
-    "city": "Booklyn, NY, USA",
+    "city": "Brooklyn, NY, USA",
     "type": "past",
     "url": "https://luma.com/8dsgkwc3"
   },
   {
     "date": "2026-06-19",
     "venue": "L&SD",
-    "city": "Booklyn, NY, USA",
+    "city": "Brooklyn, NY, USA",
     "type": "past",
     "url": "https://beta.lightandsound.design/e/eremitrecords"
   },
@@ -90,7 +97,7 @@
     "date": "2026-06-06",
     "collaborators": null,
     "venue": "Metalabel Studio",
-    "city": "Booklyn, NY, USA",
+    "city": "Brooklyn, NY, USA",
     "type": "past",
     "url": "https://dfos.itm.studio/m/shared-worlds-new-inc-demo2026-x-metalabel?utm_campaign=feed&utm_medium=referral&utm_source=later-linkinbio"
   },
@@ -98,7 +105,7 @@
     "date": "2026-04-03",
     "collaborators": "w/ Marika Koguchi",
     "venue": "Reforesters Laboratory",
-    "city": "Booklyn, NY, USA",
+    "city": "Brooklyn, NY, USA",
     "type": "past",
     "url": "https://luma.com/z45n27gk"
   },
