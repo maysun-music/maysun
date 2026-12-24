@@ -1164,7 +1164,8 @@
     }
 
     function isOverlayItem(item) {
-      return ['albums', 'fabrication', 'resources'].includes(item.section);
+      return ['albums', 'fabrication', 'resources'].includes(item.section) ||
+        (item.type === 'installation' && !item.url);
     }
 
     function itemHref(item) {
@@ -1899,6 +1900,18 @@
       const relatedBlock = relatedHTML(item);
       const embed = item.media?.bandcamp_embed ? `<div class="article-embed">${item.media.bandcamp_embed}</div>` : '';
       const mainImage = item.main_image ? `<img class="overlay-media article-cover" src="${escapeHTML(item.main_image)}" alt="${escapeHTML(item.title)}">` : '';
+
+      if (item.type === 'installation') {
+        content.innerHTML = `${articleHeader(item, [item.location])}
+          ${item.gallery?.length ? galleryHTML(item.gallery) : mainImage}
+          <div class="article-prose">
+            ${renderRichText(item.description)}
+            ${sectionText('Technical', item.technical)}
+          </div>
+          ${linksHTML(item.links)}
+          ${relatedBlock}`;
+        return;
+      }
 
       // Music: original cover, Bandcamp links/embeds, and description.
       if (item.section === 'albums') {

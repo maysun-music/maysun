@@ -27,5 +27,59 @@
     "url": "banff_2024.html",
     "tags": [],
     "relations": []
+  },
+  {
+    "id": "itp_fellowship_2024",
+    "title": "ITP / IMA FELLOWSHIP - CYMBAL CONTROLLER",
+    "type": "installation",
+    "location": "Clive Davis Institute of Recorded Music, Brooklyn, NY, USA",
+    "date": "2024",
+    "year": "2024",
+    "description": "Developed during the ITP / IMA Fellowship, the installation invited visitors to manipulate looping audio through physical interaction with the Cymbal Controller. Tilting the cymbal allowed participants to control multiple audio effects in real time. Hand-shaped cutouts guided participants in positioning their hands on the instrument.\n\nA video documenting the development process was displayed on a large screen alongside the installation.",
+    "technical": "An MPU9250 motion sensor and Teensy 4.1 microcontroller translated the orientation of the cymbal into MIDI control data, transmitted via USB to Ableton Live running on a 2015 MacBook. The microcontroller was housed in a hand-carved maple enclosure, presented on a podium alongside a headphone stand. Automatic recalibration after five minutes of inactivity compensated for sensor drift.",
+    "thumb": "",
+    "main_image": "",
+    "tags": [
+      "installation",
+      "interactive",
+      "cymbal",
+      "MIDI",
+      "spatial",
+      "microcontroller"
+    ],
+    "gallery": []
+  },
+  {
+    "id": "itp_camp_2024",
+    "title": "ITP CAMP - SHOW ALL THINGS SHOW",
+    "type": "installation",
+    "location": "NYU ITP, Brooklyn, NY, USA",
+    "date": "2024-06-26",
+    "year": "2024",
+    "month": 6,
+    "description": "The installation used the Cymbal Controller as an interface for manipulating the soundscape of the exhibition in real time. Microphones distributed throughout the space captured conversations, movement, and sounds from neighboring installations.\n\nVisitors often became aware of their relationship to the sound environment upon recognizing their own voices within the processed audio. Their presence was simultaneously a source of sound and a means of controlling it. The density of activity within the exhibition provided a continuously evolving soundscape.",
+    "technical": "An MPU9250 sensor and Teensy converted the movement of the cymbal into MIDI control data sent to Ableton. Several microphones connected through an audio interface captured sound from different areas of the room. The live audio was processed and spatialized binaurally through headphones.",
+    "thumb": "",
+    "main_image": "",
+    "tags": [
+      "installation",
+      "interactive",
+      "cymbal",
+      "MIDI",
+      "spatial",
+      "binaural",
+      "field-recording"
+    ],
+    "gallery": [],
+    "links": [
+      {
+        "label": "Show All Things Show",
+        "url": "https://itp.nyu.edu/camp/2024/session/9"
+      },
+      {
+        "label": "Exploring Soundscapes (artist talk, June 24)",
+        "url": "https://itp.nyu.edu/camp/2024/session/43"
+      }
+    ]
   }
 ]
