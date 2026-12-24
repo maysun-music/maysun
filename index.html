@@ -183,7 +183,7 @@
       fill: none;
       stroke-dasharray: 180;
       stroke-dashoffset: 180;
-      animation: connect .65s ease forwards;
+      animation: connect 2.5s ease forwards;
     }
 
     @keyframes connect {
@@ -1481,10 +1481,37 @@
       fetchJSON('data/spatial_templates.json'),
       fetchJSON('data/forever.json'),
       fetchJSON('data/installations.json'),
-      fetchJSON('data/biography.json')
-    ]).then(([diy, albums, spatial, forever, installations, biography]) => {
+      fetchJSON('data/biography.json'),
+      fetchJSON('data/creative_process.json'),
+      fetchJSON('data/shows.json')
+    ]).then(([diy, albums, spatial, forever, installations, biography, process, shows]) => {
       biographyData = biography;
-      allItems = [...diy, ...albums, ...spatial, ...forever, ...installations]
+
+      const showItems = shows.flatMap(show => {
+        const youtubeId = show.youtube_url?.match(
+          /(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})(?=$|[?&#/])/
+        )?.[1];
+
+        if (show.type !== 'past' || !youtubeId ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(show.date)) return [];
+
+        const [year, month] = show.date.split('-').map(Number);
+
+        return [{
+          id: `show-${youtubeId}`,
+          title: [show.venue, show.collaborators].filter(Boolean).join(' · '),
+          type: 'live performance',
+          section: 'shows',
+          year,
+          month,
+          description: show.city || '',
+          tags: ['performance', 'live show'],
+          media: { youtube: [youtubeId] },
+          url: show.youtube_url
+        }];
+      });
+
+      allItems = [...diy, ...albums, ...spatial, ...forever, ...installations, ...process, ...showItems]
         .sort((a, b) => {
           const yearDiff = Number(b.year) - Number(a.year);
           if (yearDiff !== 0) return yearDiff;
@@ -1726,8 +1753,19 @@
                 </div>
               ` : '';
 
+              const videoLink = s.youtube_url
+                ? `<div style="margin-top:4px;">
+                    <a href="${escapeHTML(s.youtube_url)}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       style="font-size:11px; opacity:0.7;">
+                      Watch performance
+                    </a>
+                   </div>`
+                : '';
+
               const cls = isPast ? 'class="past-show-item"' : '';
-              return `<div ${cls} style="margin-bottom:16px;">${linked}${calendarButtons}</div>`;
+              return `<div ${cls} style="margin-bottom:16px;">${linked}${videoLink}${calendarButtons}</div>`;
             }).join('');
           }
 
