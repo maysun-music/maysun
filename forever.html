@@ -18,9 +18,10 @@
     }
 
     :root {
-      --color-bg: #6c8670;
-      --color-main: #e4f1e4;
-      --color-accent: #80d4d6;
+      --color-bg: #586e7c;
+      --color-main: #f0f1ed;
+      --color-accent: #d1e2d8;
+      --color-line: color-mix(in srgb, var(--color-main) 35%, transparent);
     }
 
     body {
@@ -56,8 +57,10 @@
     }
 
     h1 {
-      font-size: 80px;
-      font-weight: bold;
+      font-size: clamp(34px, 5vw, 62px);
+      font-weight: 800;
+      line-height: .95;
+      letter-spacing: -.055em;
       margin-bottom: 20px;
     }
 
@@ -79,7 +82,10 @@
     }
 
     .section-title {
-      font-size: 2rem;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: 1.15;
       margin-bottom: 1rem;
     }
 
@@ -149,7 +155,7 @@
     .grid-square {
       width: 25px;
       height: 25px;
-      border: 1px solid rgba(228, 241, 228, 0.2);
+      border: 1px solid var(--color-line);
       background: transparent;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -157,8 +163,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 9px;
-      color: rgba(228, 241, 228, 0.2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--color-main);
+      padding: 0;
+    }
+
+    .grid-square:not(.filled) {
+      opacity: .3;
     }
 
     .grid-square.filled {
@@ -168,9 +180,12 @@
     }
 
     .grid-square.active {
-      transform: scale(1.3);
+      background: var(--color-main);
+      border-color: var(--color-main);
+      color: var(--color-bg);
+      outline: 1px solid var(--color-main);
+      outline-offset: 2px;
       z-index: 10;
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
     }
 
     .grid-square:hover {
@@ -293,18 +308,11 @@
     }
 
     @media (max-width: 768px) {
-      .grid-nav {
-        display: none;
-      }
 
       .content-container {
         width: 100%;
         padding: 80px 20px 20px 20px;
         max-width: 100%;
-      }
-
-      h1 {
-        font-size: 48px;
       }
 
       .video-row-2up {
@@ -334,6 +342,104 @@
       z-index: 9999;
       mix-blend-mode: soft-light;
     }
+
+    /* Chapter navigation */
+
+    #chapterToggle {
+      display: none;
+    }
+
+    .section {
+      scroll-margin-top: 90px;
+    }
+
+    .grid-nav {
+      width: 170px;
+      padding: 20px 20px 20px 10px;
+    }
+
+    .grid-container {
+      grid-template-columns: repeat(5, 25px);
+      gap: 5px;
+    }
+
+    @media (max-width: 768px) {
+
+      .content-container {
+        padding-bottom: 100px;
+      }
+
+      .grid-nav {
+        display: block;
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        max-height: 65vh;
+        padding: 0 20px env(safe-area-inset-bottom, 0px);
+        background: var(--color-bg);
+        border-top: 1px solid var(--color-line);
+        overflow-y: auto;
+        z-index: 900;
+      }
+
+      #chapterToggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 0;
+        background: transparent;
+        border: 0;
+        color: var(--color-main);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      #currentChapter {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      #chapterArrow {
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      .grid-container {
+        display: none;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 6px;
+        margin: 0 0 20px;
+      }
+
+      .grid-nav.open .grid-container {
+        display: grid;
+      }
+
+      .grid-square {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        font-size: 12px;
+      }
+
+      .grid-square:hover {
+        transform: none;
+      }
+
+      .tooltip {
+        display: none;
+      }
+    }
   </style>
 </head>
 
@@ -357,7 +463,14 @@
 
   <!-- Grid Navigation -->
   <div class="grid-nav" id="gridNav">
+
+    <button id="chapterToggle" aria-expanded="false" aria-controls="gridContainer">
+      <span id="currentChapter">CHAPTERS</span>
+      <span id="chapterArrow">+</span>
+    </button>
+
     <div class="grid-container" id="gridContainer"></div>
+
   </div>
 
   <!-- Tooltip -->
@@ -388,15 +501,10 @@
           if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        // Only render grid on desktop
-        if (window.innerWidth > 768) {
-          renderGrid();
-          setupScrollObserver();
-          setupKeyboardNavigation();
-        } else {
-          // Remove grid nav from DOM on mobile
-          document.getElementById('gridNav')?.remove();
-        }
+        renderGrid();
+        setupScrollObserver();
+        setupMobileChapterNavigation();
+        setupKeyboardNavigation();
       });
 
     function renderSections() {
@@ -503,37 +611,75 @@
         });
 
       button.addEventListener('click', () => {
-        document.getElementById(latest.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        navigateToChapter(latest.id);
       });
     }
 
     function renderGrid() {
       const grid = document.getElementById('gridContainer');
-      const totalSquares = Math.ceil((window.innerHeight - 60) / 27) * 5; // Calculate squares to fill height
+      grid.innerHTML = '';
 
-      for (let i = 0; i < totalSquares; i++) {
-        const square = document.createElement('div');
-        square.className = 'grid-square';
+      sections.forEach((section, i) => {
+        const square = document.createElement('button');
 
-        if (i < sections.length) {
-          square.classList.add('filled');
-          square.dataset.index = i;
-          square.dataset.id = sections[i].id;
-          square.dataset.title = sections[i].title;
-          square.textContent = i + 1;
+        square.type = 'button';
+        square.className = 'grid-square filled';
+        square.dataset.index = i;
+        square.dataset.id = section.id;
+        square.dataset.title = section.title;
+        square.textContent = i + 1;
+        square.setAttribute('aria-label', section.title);
 
-          // Click to navigate
-          square.addEventListener('click', () => {
-            document.getElementById(sections[i].id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
+        square.addEventListener('click', () => {
+          navigateToChapter(section.id);
+          closeChapterNavigation();
+        });
 
-          // Hover tooltip
-          square.addEventListener('mouseenter', (e) => showTooltip(e, sections[i].title));
-          square.addEventListener('mouseleave', hideTooltip);
-        }
+        square.addEventListener('mouseenter', e => {
+          if (window.innerWidth > 768) {
+            showTooltip(e, section.title);
+          }
+        });
+
+        square.addEventListener('mouseleave', hideTooltip);
 
         grid.appendChild(square);
-      }
+      });
+    }
+
+    function navigateToChapter(id) {
+      const target = document.getElementById(id);
+
+      if (!target) return;
+
+      history.replaceState(null, '', '#' + id);
+
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+
+    function setupMobileChapterNavigation() {
+      const toggle = document.getElementById('chapterToggle');
+      const nav = document.getElementById('gridNav');
+      const arrow = document.getElementById('chapterArrow');
+
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        arrow.textContent = isOpen ? '−' : '+';
+      });
+    }
+
+    function closeChapterNavigation() {
+      document.getElementById('gridNav').classList.remove('open');
+
+      document.getElementById('chapterToggle')
+        .setAttribute('aria-expanded', 'false');
+
+      document.getElementById('chapterArrow').textContent = '+';
     }
 
     function showTooltip(e, title) {
@@ -550,26 +696,68 @@
     }
 
     function setupScrollObserver() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            // Remove active from all squares
-            document.querySelectorAll('.grid-square.active').forEach(s => s.classList.remove('active'));
+      const chapterElements = sections.map(section =>
+        document.getElementById(section.id)
+      );
 
-            // Add active to current square
-            const square = document.querySelector(`.grid-square[data-id="${entry.target.id}"]`);
-            if (square) square.classList.add('active');
+      const squares = document.querySelectorAll('.grid-square');
+      const currentChapter = document.getElementById('currentChapter');
+
+      let activeIndex = -1;
+      let ticking = false;
+
+      function updateActiveChapter() {
+        const readingLine = window.scrollY + 140;
+        let index = 0;
+
+        for (let i = chapterElements.length - 1; i >= 0; i--) {
+          if (
+            chapterElements[i] &&
+            chapterElements[i].offsetTop <= readingLine
+          ) {
+            index = i;
+            break;
           }
-        });
-      }, {
-        rootMargin: '-40% 0px -40% 0px',
-        threshold: 0.1
-      });
+        }
 
-      sections.forEach(section => {
-        const el = document.getElementById(section.id);
-        if (el) observer.observe(el);
-      });
+        if (
+          window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 10
+        ) {
+          index = sections.length - 1;
+        }
+
+        if (index !== activeIndex) {
+          squares.forEach(square => {
+            square.classList.remove('active');
+            square.removeAttribute('aria-current');
+          });
+
+          squares[index]?.classList.add('active');
+          squares[index]?.setAttribute('aria-current', 'location');
+
+          const number = String(index + 1).padStart(2, '0');
+          const title = sections[index].title.replace(/^\d+\.\s*/, '');
+
+          currentChapter.textContent =
+            `${number} / ${sections.length} · ${title}`;
+
+          activeIndex = index;
+        }
+
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateActiveChapter);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', updateActiveChapter);
+
+      updateActiveChapter();
     }
 
     function setupKeyboardNavigation() {
@@ -608,10 +796,7 @@
         if (newIndex >= sections.length) newIndex = sections.length - 1;
 
         // Scroll to new chapter
-        const targetSection = document.getElementById(sections[newIndex].id);
-        if (targetSection) {
-          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        navigateToChapter(sections[newIndex].id);
       }
 
       // Listen for arrow keys
