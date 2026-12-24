@@ -7,7 +7,7 @@
   <title>MAYSUN</title>
   <link rel="icon" href="assets/images/logos/m_favicon.ico" type="image/x-icon" />
   <meta name="description"
-    content="MAYSUN: sound, instruments, and spatial audio systems by Etienne Mason. Compositions, DIY builds, and installations." />
+    content="MAYSUN (Etienne Mason) is a composer and sound artist working across composition, site-responsive installation, performance, spatial sound and custom electronics." />
   <meta property="og:title" content="MAYSUN" />
   <meta property="og:description" content="Sound, instruments, and spatial audio systems by Etienne Mason." />
   <meta property="og:image" content="https://www.maysun.zip/assets/images/logos/maysun_logo.png" />
@@ -1333,7 +1333,7 @@
 
 
       if (!thumb || item.section === 'story') {
-        const preview = excerpt(item, thumb ? 155 : 310);
+        const preview = excerpt(item, 110);
         if (preview) {
           const p = document.createElement('p');
           p.className = 'grid-item-excerpt';
@@ -1342,6 +1342,12 @@
         }
       }
       if (meta.textContent) link.appendChild(meta);
+      if (item.section === 'story') {
+        const readMore = document.createElement('span');
+        readMore.className = 'read-more';
+        readMore.textContent = 'Read more';
+        link.appendChild(readMore);
+      }
       el.appendChild(link);
 
       el.addEventListener('mouseenter', () => highlightMatrix(item.id));
