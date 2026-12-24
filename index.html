@@ -106,7 +106,7 @@
     }
 
     #site-header {
-      padding: clamp(26px, 4vw, 58px) var(--page-padding) 0;
+      padding: 20px var(--page-padding) 0;
     }
 
     .header-top {
@@ -197,8 +197,8 @@
       flex-wrap: wrap;
       align-items: baseline;
       gap: 10px clamp(12px, 2vw, 28px);
-      margin-top: clamp(24px, 4.5vw, 58px);
-      padding-bottom: 18px;
+      margin-top: 18px;
+      padding-bottom: 10px;
     }
 
     .nav-item,
@@ -231,7 +231,7 @@
       margin: 0 var(--page-padding);
       border-top: 1px solid var(--color-main);
       border-bottom: 1px solid var(--color-line);
-      padding: 10px 0 15px;
+      padding: 4px 0;
     }
 
     .search-row {
@@ -243,7 +243,7 @@
 
     #search-input {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: clamp(15px, 1.65vw, 20px);
+      font-size: 14px;
       background: transparent;
       border: 0;
       border-radius: 0;
@@ -285,7 +285,7 @@
 
     /* Publication. Widths are assigned once per page load; no dense packing. */
     #items-wrap {
-      padding: 29px var(--page-padding) 80px;
+      padding: 18px var(--page-padding) 80px;
     }
 
     #items-grid {
@@ -305,9 +305,15 @@
     .year-items {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--row-gap) var(--column-gap);
+      grid-auto-rows: 8px;
+      column-gap: var(--column-gap);
+      row-gap: 0;
       align-items: start;
       grid-auto-flow: row;
+    }
+
+    .grid-item {
+      padding-bottom: 30px;
     }
 
     .grid-item {
@@ -360,12 +366,7 @@
     }
 
     .grid-item-text .grid-item-title {
-      font-size: clamp(20px, 2.05vw, 31px);
-      font-weight: 500;
-      letter-spacing: -.025em;
-      line-height: 1.08;
-      margin: 0 0 10px;
-      max-width: 24ch;
+      margin: 0 0 8px;
     }
 
     .grid-item-type {
@@ -384,9 +385,7 @@
       overflow-wrap: anywhere;
     }
 
-    .grid-item-text .grid-item-excerpt {
-      font-size: clamp(14px, 1.25vw, 17px);
-    }
+
 
     .grid-item-tags {
       display: block;
@@ -898,11 +897,7 @@
       }
 
       .grid-item-title {
-        font-size: 15px;
-      }
-
-      .grid-item-text .grid-item-title {
-        font-size: 22px;
+        font-size: 13px;
       }
 
       .grid-item-excerpt {
@@ -1306,7 +1301,7 @@
       const meta = document.createElement('p');
       meta.className = 'grid-item-type';
       meta.textContent = item.type || '';
-      if (meta.textContent) link.appendChild(meta);
+
 
       if (!thumb || item.section === 'story') {
         const preview = excerpt(item, thumb ? 155 : 310);
@@ -1317,6 +1312,7 @@
           link.appendChild(p);
         }
       }
+      if (meta.textContent) link.appendChild(meta);
       el.appendChild(link);
 
       el.addEventListener('mouseenter', () => highlightMatrix(item.id));
@@ -1328,8 +1324,22 @@
       return el;
     }
 
+    function resizeMosaicItem(item) {
+      const height = item.getBoundingClientRect().height;
+      const span = Math.ceil(height / 8);
+
+      item.style.gridRowEnd = `span ${Math.max(1, span)}`;
+    }
+
+    const mosaicObserver = new ResizeObserver(entries => {
+      entries.forEach(entry => {
+        resizeMosaicItem(entry.target);
+      });
+    });
+
     function renderItems(items, q) {
       currentDisplayedItems = items;
+      mosaicObserver.disconnect();
       grid.replaceChildren();
       document.getElementById('search-meta').textContent = items.length + (items.length === 1 ? ' item' : ' items');
       updateMatrix(items);
@@ -1362,6 +1372,10 @@
         group.appendChild(createIndexItem(item, index));
       });
       grid.appendChild(fragment);
+      grid.querySelectorAll('.grid-item').forEach(item => {
+        resizeMosaicItem(item);
+        mosaicObserver.observe(item);
+      });
     }
 
     // A stable matrix of actual records. Searching only changes the active subset.
