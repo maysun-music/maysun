@@ -21,44 +21,28 @@
 
   <style>
     :root {
-      /* DEFAULT = ELECTRIC theme */
-      --color-bg: #6c8670;
-      --color-main: #e4f1e4;
-      /* MAYSUN */
-      --color-accent: #80d4d6;
-
-      --panel-width: 320px;
-      --panel-gap: 40px;
+      /* Electric: muted industrial blue */
+      --color-bg: #586e7c;
+      --color-main: #f0f1ed;
+      --color-accent: #d1e2d8;
+      --color-muted: #f0f1ed;
+      --color-line: color-mix(in srgb, var(--color-main) 35%, transparent);
+      --page-padding: clamp(22px, 3.25vw, 54px);
+      --column-gap: clamp(18px, 3vw, 44px);
+      --row-gap: clamp(34px, 5vw, 72px);
     }
 
-    /* MATERIAL MODE */
+    /* Material: retain the existing light mode for fabrication/resources */
     body.material-mode {
       --color-bg: #e8e6e1;
       --color-main: #1a1a1a;
-      --color-accent: #5b8cff;
+      --color-accent: #405a72;
+      --color-muted: #555c60;
     }
 
-    body,
-    #sticky-top,
-    #info-panel,
-    #overlay-panel {
-      transition: background-color 3.5s ease;
-    }
-
-    #site-name,
-    .nav-item,
-    #search-input,
-    #info-panel,
-    #overlay-panel,
-    .grid-item-title,
-    .grid-item-overlay-text,
-    #site-footer a {
-      transition: color 3.5s ease, border-color 3.5s ease;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -66,716 +50,414 @@
       min-height: 100%;
     }
 
+    body::before {
+      display: none !important;
+    }
+
     body {
-      background-color: var(--color-bg);
-      position: relative;
-      z-index: 0;
-      overflow-x: hidden;
-      min-height: 100%;
+      margin: 0;
+      font-family: Helvetica, Arial, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-main);
+      min-height: 100vh;
+      transition: background-color 3.5s ease, color 3.5s ease;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 1px solid var(--color-accent);
+      outline-offset: 4px;
     }
 
     .grain-overlay {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      background-image: url("assets/images/misc/grain.gif");
-      background-repeat: repeat;
-      opacity: 0.02;
+      background: url("assets/images/misc/grain.gif") repeat;
+      opacity: .02;
       pointer-events: none;
       z-index: 9999;
       mix-blend-mode: soft-light;
     }
 
-    /* ── HEADER ───────────────────────────────────────────── */
-    #site-header {
-      padding: 48px 40px 36px;
-      max-width: 1000px;
-      margin: 0;
-    }
-
-    #site-name {
-      font-size: clamp(32px, 6vw, 56px);
-      font-weight: bold;
-      letter-spacing: 0.01em;
-      margin-bottom: 14px;
-      line-height: 1;
-      color: var(--color-main)
-    }
-
-    #site-name img {
-      height: 28px;
-      width: auto;
-      display: block;
-    }
-
-    #site-nav {
-      display: flex;
-      align-items: baseline;
-      width: calc(100vw - var(--panel-width) - var(--panel-gap) - 80px);
-    }
-
-    .nav-row {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      width: 100%;
-    }
-
-    .nav-item {
-      font-size: 18px;
-      color: var(--color-main);
-      letter-spacing: 0.08em;
-      padding: 2px 4px;
-      white-space: nowrap;
-    }
-
-    /* FILTER behavior */
-    .nav-item.filter {
-      cursor: pointer;
-    }
-
-
-
-    .nav-item.filter:hover {
-      background: var(--color-accent);
-      color: var(--color-bg);
-    }
-
-    .nav-item.filter.active {
-      background: var(--color-accent);
-      color: var(--color-bg);
-    }
-
-    /* LINK behavior */
-    .nav-item.link {
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-
-    .nav-item.link:hover {
-      background: var(--color-accent);
-      color: var(--color-bg);
-    }
-
-    #bio-burger {
-      display: none;
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      font-size: 42px;
-      color: var(--color-main);
-      opacity: 0.6;
-      cursor: pointer;
-      z-index: 600;
-      line-height: 1;
-    }
-
-    .nav-break {
-      display: none;
-
-    }
-
-    /* ── SEARCH ───────────────────────────────────────────── */
-    #search-section {
-      position: relative;
-      max-width: none;
-      margin: 0;
-      padding: 0 40px 0px;
-      /* border-bottom: 0.5px solid var(--color-main); */
-    }
-
-    #search-meta {
-      position: absolute;
-      right: calc(var(--panel-width) + var(--panel-gap) + 20px);
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 11px;
-      color: var(--color-accent);
-      opacity: 0.5;
-      pointer-events: none;
-    }
-
-    #search-input {
-      width: 100%;
-      border: none;
-      border-bottom: 1px solid var(--color-accent);
-      font-family: Helvetica, Arial, sans-serif;
-      font-size: clamp(13px, 1.8vw, 18px);
-      padding: 6px 0;
-      outline: none;
-      background: transparent;
-      color: var(--color-accent);
-      letter-spacing: 0.01em;
-      transition: border-color 3.5s ease, color 3.5s ease;
-      clip-path: inset(0 calc(var(--panel-width) + var(--panel-gap)) 0 0);
-    }
-
-    #search-input:focus {
-      border-bottom-color: var(--color-accent);
-    }
-
-    #search-input::placeholder {
-      color: var(--color-accent);
-    }
-
-    /* ------- MAP --------- */
-    #mini-map-container {
-      position: fixed;
-      top: 48px;
-      right: 40px;
-      z-index: 5000;
-    }
-
-    #mini-map {
-      display: grid;
-      grid-template-columns: repeat(20, 8px);
-      gap: 2px;
-      opacity: 0.6;
-      pointer-events: none;
-    }
-
-    #map-label {
-      display: block;
-      font-size: 9px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--color-main);
-      opacity: 0;
-      transition: opacity 0.6s ease;
-      margin-top: 8px;
-      text-align: right;
-      pointer-events: none;
-    }
-
-    #mini-map-container:hover #map-label {
-      opacity: 0.3;
-    }
-
-    .mini-square {
-      width: 8px;
-      height: 8px;
-      background: var(--color-main)33;
-    }
-
-    .mini-square.active {
-      background: white;
-    }
-
-    .mini-square.related {
-      background: yellow;
-    }
-
-    /* ----- OVERLAY STUFF ---- */
-    .overlay-media {
-      width: 100%;
-      max-width: 700px;
-      max-height: 468px;
-      height: auto;
-
-      display: block;
-      margin: 1em 0 1.5em 0;
-
-      object-fit: contain;
-    }
-
-    .overlay-video {
-      width: 100%;
-      max-width: 700px;
-      margin: 0 0 1.5em 0;
-    }
-
-    /* ------ RIGHT SIDE PANEL ---- */
-
-    #info-panel {
-      position: fixed;
-      top: 200px;
-      right: var(--panel-gap);
-      width: var(--panel-width);
-      height: calc(100vh - 200px);
-      overflow-y: auto;
-
-      color: var(--color-main);
-      font-family: Helvetica, Arial, sans-serif;
-      font-size: 12px;
-      line-height: 1.5;
-
-      z-index: 999;
-      background: transparent;
-      padding: 0 12px;
-    }
-
-    #info-content {
-      opacity: 1;
-      transition: opacity 8s ease;
-    }
-
-    #info-panel h2 {
-      color: var(--color-accent);
-      font-size: 18px;
-      margin-bottom: 10px;
-    }
-
-    #info-panel .info-meta {
-      color: #bbb;
-      font-size: 11px;
-      margin-bottom: 14px;
-    }
-
-    #info-panel p {
-      margin-bottom: 1em;
-    }
-
-    .glitch-char {
-      display: inline-block;
-      position: relative;
-      transition: transform 0.6s linear, opacity 1.2s ease;
-      transform: translate(var(--dx, 0px)) translateY(var(--dy, 0px));
-      white-space: pre;
-    }
-
-    p {
-      word-break: keep-all;
-    }
-
-    #info-scroll {
-      height: 100%;
-      overflow-y: auto;
-      padding-bottom: 60px;
-    }
-
-    /* PANEL HIDDEN MODE */
-    body.no-info-panel {
-
-      --panel-width: 0px;
-      --panel-gap: 0px;
-
-    }
-
-    body.no-info-panel #info-panel,
-    body.no-info-panel #mini-map {
-      display: none;
-    }
-
-    body.no-info-panel #search-input {
-      clip-path: none;
-    }
-
-    body.no-info-panel #site-nav {
-      max-width: 100%;
-    }
-
-    /* will need to remove this once I get rid of old nav css/html */
-    @media (max-width: 1000px) {
-      body::before {
-        display: none;
-      }
-    }
-
-    /* ── ITEMS ────────────────────────────────────────────── */
-    #items-wrap {
-      max-width: calc(100vw - var(--panel-width) - 100px);
-      margin-right: 360px;
-      margin: 0;
-      padding: 36px 40px 60px;
-    }
-
-    #items-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 36px;
-    }
-
-    .grid-item {
-      cursor: pointer;
-
-      transform: scale(0.995);
-      filter: blur(3px);
-
-      transition:
-        filter 1.8s ease,
-        transform 1.8s ease;
-    }
-
-    .grid-item-image-container {
-      width: 100%;
-      height: 200px;
-      overflow: hidden;
-      border: 1px solid rgba(0, 0, 0, 0.07);
-      position: relative;
-      background-color: var(--color-bg);
-    }
-
-    .grid-item-image {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      display: block;
-      transition: filter 0.2s, opacity 0.2s;
-    }
-
-    .grid-item-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      text-align: center;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .grid-item:hover .grid-item-overlay {
-      opacity: 0.9;
-      background: black;
-    }
-
-    .grid-item:hover .grid-item-image {
-      filter: contrast(1.15) saturate(0.9);
-      transform: scale(1.02);
-    }
-
-    .grid-item-overlay-text {
-
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      line-height: 1.6;
-      color: var(--color-main);
-    }
-
-    .grid-item-title {
-      font-weight: bold;
-      font-size: 0.88rem;
-      margin-top: 10px;
-      margin-bottom: 3px;
-      color: var(--color-accent);
-    }
-
-    .grid-item-type {
-      font-size: 0.75rem;
-      color: #bbb;
-      margin-bottom: 7px;
-    }
-
-    .grid-item-placeholder {
-      width: 100%;
-      height: 100%;
-      padding: 12px;
-
-      display: -webkit-box;
-      -webkit-line-clamp: 8;
-      /* adjust lines here */
-      -webkit-box-orient: vertical;
-
-      font-size: 10px;
-      line-height: 1.4;
-      color: var(--color-main);
-
-      background: black;
-      opacity: 0.9;
-
-      overflow: hidden;
-    }
-
-    .no-results {
-      font-size: 13px;
-      color: #bbb;
-    }
-
-    /* ── FOOTER ───────────────────────────────────────────── */
-    /* #site-footer {
-      max-width: calc(100vw - var(--panel-width) - var(--panel-gap) - 80px);
-      margin: 0;
-      margin-right: auto;
-      padding: 24px 40px 48px;
-      border-top: 0.5px solid var(--color-main);
-      display: flex;
-      gap: 24px;
-    } */
-
-    #site-footer {
-      position: relative;
-
-      max-width: calc(100vw - var(--panel-width) - var(--panel-gap));
-      margin: 0;
-      padding: 24px 40px 48px;
-
-      display: flex;
-      gap: 24px;
-    }
-
-    #site-footer::before {
-      content: "";
-      position: absolute;
-
-      top: 0;
-      left: 40px;
-
-      width: calc(100% - 80px);
-
-      height: 0.5px;
-      background: var(--color-main);
-    }
-
-    #site-footer a {
-      font-size: 12px;
-      color: var(--color-main);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      transition: color 0.15s;
-    }
-
-    #site-footer a:hover {
-      color: var(--color-accent);
-    }
-
-    /* ETIENNE MASON CROSS-OUT */
-
-    #site-footer .etienne-link {
-      position: relative;
-      display: inline-block;
-    }
-
-    #site-footer .etienne-link::after {
-      content: "";
-      position: absolute;
-
-      left: -5%;
-      top: 48%;
-
-      width: 110%;
-      height: 1.5px;
-
-      background: var(--color-main);
-
-      transform: rotate(-5deg);
-      transform-origin: center;
-
-      pointer-events: none;
-
-      transition:
-        opacity 120ms ease,
-        transform 120ms ease,
-        background-color 3.5s ease;
-    }
-
-    #site-footer .etienne-link:hover::after {
-      opacity: 0;
-      transform: rotate(-5deg) scaleX(0.8);
-    }
-
-    /* @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
-    } */
-
-    @keyframes fadeIn {}
-
-
-    #last-update {
-      font-size: 12px;
-      color: #555;
-      /* dark gray */
-      margin-left: auto;
-      opacity: 0.5;
-    }
-
-    /* ── STICKY TOP ──────────────────────────────────────── */
+    /* Header and keyword index */
     #sticky-top {
       position: sticky;
       top: 0;
       z-index: 500;
-
-      background: color-mix(in srgb, var(--color-bg) 85%, transparent);
-
-      backdrop-filter: blur(60px);
-      -webkit-backdrop-filter: blur(60px);
-
-      -webkit-mask-image: linear-gradient(to right,
-          black 0%,
-          black calc(100% - var(--panel-width) - var(--panel-gap) - 80px),
-          transparent calc(100% - var(--panel-width) - var(--panel-gap)));
-
-      mask-image: linear-gradient(to right,
-          black 0%,
-          black calc(100% - var(--panel-width) - var(--panel-gap) - 80px),
-          transparent calc(100% - var(--panel-width) - var(--panel-gap)));
+      background: var(--color-bg);
+      transition: background-color 3.5s ease, color 3.5s ease;
     }
 
-    /* ── MOBILE ───────────────────────────────────────────── */
-
-    @media (max-width: 640px) {
-
-      #site-name {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        padding-left: 0;
-        margin-bottom: 10px;
-      }
-
-      body::before {
-        display: none;
-      }
-
-      #site-header {
-        padding: 20px 20px 16px 20px;
-      }
-
-      #site-nav {
-        display: flex;
-        width: 100%;
-        margin-top: 12px;
-      }
-
-      .nav-row {
-        display: flex;
-        gap: 4px;
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
-      }
-
-      .nav-item.filter,
-      .nav-item.link {
-        padding: 0;
-      }
-
-      #search-input {
-        font-size: 16px;
-      }
-
-      #sticky-top {
-        padding-bottom: 0px;
-        backdrop-filter: blur(60px);
-        -webkit-backdrop-filter: blur(60px);
-        -webkit-mask-image: none !important;
-        mask-image: none !important;
-      }
-
-      /* burger stays top right */
-
-      #bio-burger {
-        position: absolute;
-        top: 10px;
-        right: 20px;
-      }
-
-      .nav-item {
-        font-size: 13px;
-        text-align: center;
-      }
-
-      .nav-item.filter,
-      .nav-item.link {
-        flex-basis: auto;
-      }
-
-      /* FIX */
-      .nav-break {
-        display: block;
-        width: 100%;
-      }
-
-      #bio-burger {
-        display: block;
-      }
-
-      #search-input {
-        clip-path: none;
-      }
-
-      #search-section {
-        padding: 0 20px 0px;
-      }
-
-      #items-wrap {
-        max-width: 100%;
-        padding: 20px 20px 40px;
-      }
-
-      #items-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-
-      .grid-item-image-container {
-        height: 120px;
-      }
-
-      .grid-item-title {
-        font-size: 0.75rem;
-      }
-
-      .grid-item-type {
-        font-size: 0.65rem;
-      }
-
-      .grid-item:active .grid-item-image-container {
-        opacity: 0.7;
-      }
-
-      #mini-map-container,
-      #info-panel {
-        display: none;
-      }
-
-      #site-footer {
-        padding: 20px 20px 36px;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 16px;
-        text-align: center;
-        max-width: 100vw;
-      }
-
-      #last-update {
-        width: 100%;
-        margin-left: 0;
-        text-align: center;
-      }
-
-      #overlay-close {
-        position: fixed;
-        top: 20px;
-        right: 24px;
-        z-index: 9999;
-        font-size: 28px;
-        font-weight: bold;
-        line-height: 1;
-        color: var(--color-main);
-        cursor: pointer;
-        opacity: 0.6;
-        display: none;
-      }
-
-      #overlay-panel {
-        padding: 48px 24px 32px;
-        max-height: 90vh;
-      }
-
-
+    #site-header {
+      padding: clamp(26px, 4vw, 58px) var(--page-padding) 0;
     }
 
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
 
-    /* ── OVERLAY ─────────────────────────────────────────── */
-    #overlay-backdrop {
+    #site-name {
       display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: .95;
+      font-weight: 800;
+      letter-spacing: -.055em;
+    }
+
+    .site-subtitle {
+      margin-top: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(10px, 1.1vw, 14px);
+      letter-spacing: .045em;
+      line-height: 1.4;
+    }
+
+    #mini-map-container {
+      width: clamp(114px, 14vw, 188px);
+      flex: 0 0 auto;
+      padding-top: 2px;
+      color: var(--color-main);
+    }
+
+    #mini-map {
+      width: 100%;
+      display: block;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .mini-node {
+      fill: var(--color-main);
+      opacity: .36;
+      transition: opacity .4s ease, fill .4s ease;
+    }
+
+    .mini-node.not-visible {
+      opacity: .08;
+    }
+
+    .mini-node.filtered {
+      opacity: .86;
+    }
+
+    .mini-node.related {
+      fill: var(--color-accent);
+      opacity: .9;
+    }
+
+    .mini-node.active {
+      fill: var(--color-main);
+      opacity: 1;
+    }
+
+    .mini-connection {
+      stroke: var(--color-accent);
+      stroke-width: .65;
+      stroke-linecap: round;
+      opacity: .85;
+      fill: none;
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      animation: connect .65s ease forwards;
+    }
+
+    @keyframes connect {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    #site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px clamp(12px, 2vw, 28px);
+      margin-top: clamp(24px, 4.5vw, 58px);
+      padding-bottom: 18px;
+    }
+
+    .nav-item,
+    .keyword {
+      font: inherit;
+      background: none;
+      color: var(--color-main);
+      text-decoration: none;
+      border: 0;
+      border-radius: 0;
+      padding: 2px 0;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-item {
+      font-size: clamp(14px, 1.45vw, 20px);
+    }
+
+    .nav-item:hover,
+    .nav-item.active,
+    .keyword:hover,
+    .keyword.active {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    #search-section {
+      margin: 0 var(--page-padding);
+      border-top: 1px solid var(--color-main);
+      border-bottom: 1px solid var(--color-line);
+      padding: 10px 0 15px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    #search-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(15px, 1.65vw, 20px);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 4px 0;
+      outline: none;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    #search-input::placeholder {
+      color: var(--color-main);
+      opacity: .75;
+    }
+
+    #search-input:focus-visible {
+      outline: none;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    #search-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    #keyword-index {
+      display: flex;
+      align-items: center;
+      gap: 6px 18px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .keyword {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+
+    /* Publication. Widths are assigned once per page load; no dense packing. */
+    #items-wrap {
+      padding: 29px var(--page-padding) 80px;
+    }
+
+    #items-grid {
+      width: 100%;
+    }
+
+    .year-group+.year-group {
+      margin-top: clamp(52px, 7vw, 100px);
+    }
+
+    .year-marker {
+      font-size: 13px;
+      font-weight: 400;
+      margin: 0 0 24px;
+    }
+
+    .year-items {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--row-gap) var(--column-gap);
+      align-items: start;
+      grid-auto-flow: row;
+    }
+
+    .grid-item {
+      min-width: 0;
+      grid-column: span var(--span, 4);
+      align-self: start;
+      animation: entry-in .65s ease both;
+      animation-delay: var(--entry-delay, 0ms);
+    }
+
+    @keyframes entry-in {
+      from {
+        opacity: 0;
+        filter: blur(1.5px);
+      }
+
+      to {
+        opacity: 1;
+        filter: blur(0);
+      }
+    }
+
+    .grid-item-link {
+      display: flow-root;
+      text-decoration: none;
+      cursor: pointer;
+      outline: 1px solid transparent;
+      outline-offset: 6px;
+      transition: outline-color 120ms ease;
+    }
+
+    .grid-item-link:hover,
+    .grid-item-link:focus-visible {
+      outline-color: var(--color-accent);
+    }
+
+    .grid-item-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto 4 / 3;
+    }
+
+    .grid-item-title {
+      font-size: clamp(15px, 1.25vw, 18px);
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 10px 0 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .grid-item-text .grid-item-title {
+      font-size: clamp(20px, 2.05vw, 31px);
+      font-weight: 500;
+      letter-spacing: -.025em;
+      line-height: 1.08;
+      margin: 0 0 10px;
+      max-width: 24ch;
+    }
+
+    .grid-item-type {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--color-muted);
+      margin: 0 0 5px;
+    }
+
+    .grid-item-excerpt {
+      font-size: 15px;
+      line-height: 1.55;
+      white-space: pre-line;
+      margin: 9px 0 8px;
+      max-width: 66ch;
+      overflow-wrap: anywhere;
+    }
+
+    .grid-item-text .grid-item-excerpt {
+      font-size: clamp(14px, 1.25vw, 17px);
+    }
+
+    .grid-item-tags {
+      display: block;
+      font-size: 11px;
+      margin-top: 7px;
+      line-height: 1.4;
+      color: var(--color-muted);
+    }
+
+    .item-tag {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      text-align: left;
+    }
+
+    .item-tag:hover,
+    .item-tag:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .no-results {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    #site-footer {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px 22px;
+      margin: 0 var(--page-padding);
+      padding: 20px 0 40px;
+      border-top: 1px solid var(--color-line);
+      font-size: 12px;
+    }
+
+    #site-footer a {
+      text-decoration: none;
+    }
+
+    #site-footer a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    #site-footer .etienne-link {
+      text-decoration: line-through;
+    }
+
+    #site-footer .etienne-link:hover {
+      text-decoration: none;
+    }
+
+    #last-update {
+      margin-left: auto;
+      color: var(--color-muted);
+    }
+
+    /* Item articles and other overlays */
+    #overlay-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 0, 40, 0.85);
-      z-index: 2000;
-      cursor: pointer;
+      background: rgba(13, 23, 30, .78);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s;
+      transition: opacity 180ms ease;
+      z-index: 2000;
     }
 
     #overlay-backdrop.visible {
@@ -786,96 +468,310 @@
     #overlay-panel {
       display: none;
       position: fixed;
-      top: 50%;
-      left: 50%;
-      font-family: Helvetica, Arial, sans-serif;
-      transform: translate(-50%, -50%);
-      width: min(1100px, 92vw);
-      max-width: 94vw;
-      max-height: 85vh;
-      overflow-y: auto;
-      background-color: var(--color-bg);
-      border: 0.5px solid var(--color-main);
-      padding: 48px;
+      inset: max(46px, 5vh) auto auto 50%;
+      transform: translateX(-50%);
+      width: min(1120px, 92vw);
+      max-height: calc(100% - max(92px, 10vh));
+      overflow: auto;
+      overscroll-behavior: contain;
+      background: var(--color-bg);
+      color: var(--color-main);
+      padding: clamp(24px, 5vw, 72px);
       z-index: 2001;
-      cursor: default;
+      scrollbar-color: var(--color-main) transparent;
+      transition: background-color 3.5s ease, color 3.5s ease;
     }
 
-    #overlay-panel h2 {
-      font-size: 28px;
-      font-weight: bold;
-      color: var(--color-main);
-      margin-bottom: 16px;
+    #overlay-content {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    #overlay-close {
+      display: none;
+      position: fixed;
+      top: 10px;
+      right: max(12px, calc((100vw - min(1120px, 92vw)) / 2));
+      z-index: 2002;
+      padding: 3px 10px;
+      background: var(--color-bg);
+      border: 0;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    #overlay-nav {
+      display: none;
+      position: fixed;
+      top: 14px;
+      left: max(12px, calc((100vw - min(1120px, 92vw)) / 2));
+      z-index: 2002;
+      align-items: center;
+      gap: 12px;
+      background: var(--color-bg);
+    }
+
+    #overlay-nav button {
+      border: 0;
+      padding: 2px 8px;
+      background: none;
+      font-size: 19px;
+      line-height: 1.1;
+    }
+
+    #overlay-nav button:disabled {
+      cursor: default;
+      opacity: .4;
+    }
+
+    #overlay-content h2 {
+      font-size: clamp(27px, 4vw, 47px);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      font-weight: 600;
+      margin: 0 0 13px;
+    }
+
+    #overlay-content h2:not(:first-child) {
+      margin-top: 38px;
+    }
+
+    .article-meta {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--color-muted);
+    }
+
+    .article-header {
+      margin: 0 0 30px;
+    }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .article-layout>* {
+      min-width: 0;
+    }
+
+    .article-prose {
+      max-width: 70ch;
+    }
+
+    #overlay-content p,
+    #overlay-content li {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.65;
+    }
+
+    #overlay-content p {
+      max-width: 70ch;
+      margin: 0 0 1em;
+      white-space: pre-line;
+    }
+
+    #overlay-content ul {
+      padding-left: 18px;
+      margin: 8px 0 24px;
+    }
+
+    #overlay-content li {
+      margin-bottom: 5px;
+    }
+
+    #overlay-content a {
+      text-underline-offset: 3px;
     }
 
     .overlay-section-title {
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--color-accent);
-      margin-top: 2.5em;
-      margin-bottom: 10px;
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 500;
+      margin: 32px 0 12px;
     }
 
-    .field-notes {
-      margin-bottom: 1.5em;
+    .article-aside .overlay-section-title:first-child {
+      margin-top: 0;
+    }
+
+    .article-aside li {
+      font-size: 13px !important;
+      line-height: 1.5 !important;
+    }
+
+    .article-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      margin: 0 0 20px;
+    }
+
+    .overlay-media {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 0 28px;
+    }
+
+    .article-cover {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .article-album {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      align-items: start;
+      gap: 32px;
+    }
+
+    .album-art {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+    }
+
+    .article-embed {
+      margin: 20px 0;
+      max-width: 100%;
+    }
+
+    .article-embed iframe {
+      max-width: 100%;
+    }
+
+    .gallery-focus-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: clamp(180px, 46vw, 520px);
+      margin: 0 0 12px;
+    }
+
+    #gallery-focus {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .gallery-thumb {
+      display: block;
+      background: none;
+      border: 0;
+      padding: 0;
+      opacity: .65;
+    }
+
+    .gallery-thumb img {
+      display: block;
+      width: 74px;
+      height: 54px;
+      object-fit: cover;
+    }
+
+    .gallery-thumb:hover,
+    .gallery-thumb[aria-pressed="true"] {
+      opacity: 1;
+      outline: 1px solid var(--color-accent);
+      outline-offset: 2px;
     }
 
     .field-note {
       display: grid;
-      grid-template-columns: 90px 1fr;
-      gap: 14px;
-      padding: 8px 0;
-      border-bottom: 0.5px solid color-mix(in srgb, var(--color-main) 20%, transparent);
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--color-main);
+      grid-template-columns: minmax(92px, 112px) minmax(0, 1fr);
+      align-items: start;
+      gap: 18px;
+      padding: 12px 0;
     }
 
     .field-note-date {
-      opacity: 0.45;
-      white-space: nowrap;
+      font-size: 12px;
     }
 
     .field-note-text {
-      opacity: 0.8;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-line;
     }
 
-    #overlay-panel p,
-    #overlay-panel li {
-      font-family: Helvetica, Arial, sans-serif;
-      font-size: 13px;
-      font-weight: normal;
-      line-height: 1.45;
-      color: var(--color-main);
-      opacity: 0.8;
+    .speaker-layout textarea {
+      display: block;
+      width: 100%;
+      min-height: 118px;
+      padding: 10px;
+      border: 1px solid var(--color-line);
+      background: transparent;
+      font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      resize: vertical;
     }
 
-    #overlay-panel p {
-      margin-bottom: 14px;
-    }
-
-    #overlay-panel li {
-      margin-bottom: 4px;
-    }
-
-    /* .fabrication-text {
-      font-size: 13px !important;
-      font-weight: normal !important;
-      line-height: 1.45 !important;
-      color: var(--color-main);
-      opacity: 0.8;
-      margin-bottom: 14px;
-    } */
-
-    #overlay-panel a {
-      color: var(--color-main);
-      text-decoration: none;
-    }
-
-    #overlay-panel a:hover {
+    .text-button {
+      padding: 0;
+      border: 0;
+      background: none;
       text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .related-items {
+      margin-top: 46px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .related-link {
+      display: block;
+      text-decoration: none;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .related-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-bottom: 8px;
+    }
+
+    .related-link:hover img,
+    .related-link:focus-visible img {
+      outline: 1px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    .related-link:hover {
+      text-decoration: underline;
+    }
+
+    .related-link small {
+      display: block;
+      font-size: 12px;
+      margin-top: 4px;
     }
 
     .overlay-icons {
@@ -884,149 +780,294 @@
       margin-top: 24px;
     }
 
-    .overlay-icons a img {
+    .overlay-icons img {
+      display: block;
       width: 22px;
       height: 22px;
-      opacity: 0.6;
-      transition: opacity 0.15s;
+      object-fit: contain;
       filter: invert(1);
+      opacity: .85;
     }
 
-    .overlay-icons a:hover img {
-      opacity: 1;
+    body.material-mode .overlay-icons img {
+      filter: none;
+    }
+
+    .bio-photo {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      margin: 0 0 24px;
     }
 
     .drift-word {
       display: inline-block;
       transition: transform 60s ease-in-out, opacity 40s ease-in-out;
-      will-change: transform, opacity;
     }
 
-    #overlay-close {
-      position: fixed;
-      top: 20px;
-      right: 24px;
-      font-size: 28px;
-      font-weight: bold;
-      color: var(--color-main);
-      opacity: 0.6;
-      cursor: pointer;
-      z-index: 2002;
-      display: none;
-      line-height: 1;
+    .past-show-item:focus-within .drift-word,
+    .past-show-item:hover .drift-word {
+      transform: none !important;
+      opacity: 1 !important;
+      transition: transform .4s ease, opacity .4s ease;
     }
 
-    #overlay-nav {
-      position: fixed;
-      top: 24px;
-      left: 24px;
-      z-index: 2002;
-      display: none;
-      font-size: 18px;
-      font-weight: normal;
-      letter-spacing: 0.04em;
-      line-height: 1;
-      color: var(--color-main);
-      opacity: 0.6;
+    @media (min-width: 1800px) {
+      :root {
+        --page-padding: 5vw;
+      }
+    }
+
+    @media (max-width: 1050px) {
+      .year-items {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+
+      .grid-item {
+        grid-column: span var(--span-tablet, 4);
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --page-padding: 20px;
+        --column-gap: 20px;
+        --row-gap: 34px;
+      }
+
+      #site-header {
+        padding-top: 22px;
+      }
+
+      .header-top {
+        gap: 12px;
+      }
+
+      #site-name {
+        font-size: 36px;
+      }
+
+      .site-subtitle {
+        margin-top: 8px;
+        white-space: normal;
+        font-size: 9px;
+      }
+
+      #mini-map-container {
+        width: 94px;
+      }
+
+      #site-nav {
+        margin-top: 20px;
+        gap: 6px 14px;
+        padding-bottom: 12px;
+      }
+
+      .nav-item {
+        font-size: 13px;
+      }
+
+      #search-section {
+        padding: 7px 0 9px;
+      }
+
+      #keyword-index {
+        gap: 4px 12px;
+        margin-top: 3px;
+      }
+
+      .keyword {
+        font-size: 12px;
+      }
+
+      #search-meta {
+        font-size: 11px;
+      }
+
+      #items-wrap {
+        padding-top: 24px;
+        padding-bottom: 45px;
+      }
+
+      .year-items {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .grid-item {
+        grid-column: span var(--span-mobile, 2);
+      }
+
+      .grid-item-title {
+        font-size: 15px;
+      }
+
+      .grid-item-text .grid-item-title {
+        font-size: 22px;
+      }
+
+      .grid-item-excerpt {
+        font-size: 14px;
+      }
+
+      .year-marker {
+        margin-bottom: 17px;
+      }
+
+      #last-update {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      #overlay-panel {
+        width: calc(100% - 24px);
+        padding: 25px 21px;
+        max-height: calc(100% - 76px);
+        top: 38px;
+      }
+
+      .article-layout,
+      .article-album {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+      }
+
+      .article-aside .overlay-section-title {
+        margin-top: 14px;
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+      }
+
+      .field-note {
+        grid-template-columns: 80px minmax(0, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      #mini-map-container {
+        width: 75px;
+      }
+
+      .grid-item {
+        grid-column: span 4;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .grain-overlay {
+        display: none;
+      }
+
+      .mini-connection {
+        stroke-dashoffset: 0;
+      }
+
+      .drift-word {
+        transform: none !important;
+        opacity: 1 !important;
+      }
     }
   </style>
 </head>
 
 <body>
-  <div class="grain-overlay"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
   <div id="sticky-top">
-    <!-- HEADER -->
     <header id="site-header">
-      <div id="site-name" onclick="resetAll()" style="cursor:pointer;">
-        <img src="assets/images/logos/maysun_logo.png" alt="MAYSUN">
-      </div>
-      <span id="bio-burger" onclick="openOverlay('bio')">☰</span>
-      <nav id="site-nav">
-        <div class="nav-row">
-          <a class="nav-item link" href="forever.html">/forever in sound</a>
-          <span class="nav-item filter" data-section="albums">/music</span>
-          <span class="nav-item filter" data-section="fabrication">/fabrication</span>
-          <span class="nav-item link" onclick="openOverlay('shows')" style="cursor:pointer;">/shows</span>
-          <span class="nav-item filter" data-section="resources">/resources</span>
-          <span class="nav-item link" onclick="openOverlay('contact')" style="cursor:pointer;">/contact</span>
+      <div class="header-top">
+        <div>
+          <button id="site-name" type="button" onclick="resetAll()"
+            aria-label="MAYSUN, return to all items">MAYSUN</button>
         </div>
+        <div id="mini-map-container">
+          <svg id="mini-map" role="img" aria-label="Relationship matrix"></svg>
+        </div>
+      </div>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a class="nav-item" href="forever.html">/forever in sound</a>
+        <button type="button" class="nav-item filter" data-section="albums" aria-pressed="false">/music</button>
+        <button type="button" class="nav-item filter" data-section="fabrication"
+          aria-pressed="false">/fabrication</button>
+        <a class="nav-item overlay-link" href="#shows">/shows</a>
+        <button type="button" class="nav-item filter" data-section="resources" aria-pressed="false">/resources</button>
+        <a class="nav-item overlay-link" href="#bio">/biography</a>
+        <a class="nav-item overlay-link" href="#contact">/contact</a>
       </nav>
     </header>
-
-    <!-- SEARCH -->
     <div id="search-section">
-      <input type="text" id="search-input" placeholder="filter by:" autocomplete="off" spellcheck="false" />
-      <div id="search-meta"></div>
+      <div class="search-row">
+        <input type="search" id="search-input" placeholder="filter by:" aria-label="Filter by keyword"
+          autocomplete="off" spellcheck="false">
+        <span id="search-meta" role="status" aria-live="polite"></span>
+      </div>
     </div>
   </div>
 
-  <div id="mini-map-container">
-    <div id="mini-map"></div>
-    <span id="map-label">system</span>
-  </div>
-  <!-- ITEMS -->
-  <div id="items-wrap">
+  <main id="items-wrap">
     <div id="items-grid"></div>
-  </div>
+  </main>
 
-
-  <aside id="info-panel">
-    <div id="info-scroll">
-      <div id="info-content"></div>
-    </div>
-  </aside>
-
-  <!-- FOOTER -->
   <footer id="site-footer">
-    <a href="https://www.instagram.com/maysun.music/" target="_blank">instagram</a>
-    <a href="https://maysunmusic.bandcamp.com/" target="_blank">bandcamp</a>
-    <a href="https://www.youtube.com/@MAYSUNmusic" target="_blank">youtube</a>
-    <a href="#" onclick="openOverlay('bio'); return false;">biography</a>
-    <a href="#" onclick="openOverlay('contact'); return false;">contact</a>
+    <a href="https://www.instagram.com/maysun.music/" target="_blank" rel="noopener noreferrer">instagram</a>
+    <a href="https://maysunmusic.bandcamp.com/" target="_blank" rel="noopener noreferrer">bandcamp</a>
+    <a href="https://www.youtube.com/@MAYSUNmusic" target="_blank" rel="noopener noreferrer">youtube</a>
+    <a class="overlay-link" href="#bio">biography</a>
+    <a class="overlay-link" href="#contact">contact</a>
     <a class="etienne-link" href="https://etiennemason.com" target="_blank" rel="noopener noreferrer">etienne mason</a>
-
     <span id="last-update"></span>
   </footer>
 
+  <div id="overlay-backdrop" aria-hidden="true"></div>
+  <div id="overlay-nav" aria-label="Navigate items">
+    <button id="overlay-prev" type="button" aria-label="Previous item">←</button>
+    <button id="overlay-next" type="button" aria-label="Next item">→</button>
+  </div>
+  <button id="overlay-close" type="button" aria-label="Close article">×</button>
+  <div id="overlay-panel" role="dialog" aria-modal="true" aria-label="Item details" tabindex="-1">
+    <div id="overlay-content"></div>
+  </div>
+
   <script>
-    let miniMap = new Map();
     let allItems = [];
     let biographyData = null;
-    let bioTimeout = null;
     let activeSection = null;
-    let similarityMap = new Map();
     let currentDisplayedItems = [];
     let currentOverlayItemId = null;
+    let currentOverlayKey = null;
     let currentUpcomingShows = [];
+    let lastFocusedElement = null;
+    const similarityMap = new Map();
+    const layoutSizes = new Map();
+    const miniMap = new Map();
 
-    // approved word bank for tags
+    // The existing approved keyword bank.
     const TAG_BANK = [
-      'spatial',
-      'cyclical',
-      'modular',
-      'granular',
-      'process',
-      'field-recording',
-      'generative',
-      'reamping',
-      'installation',
-      'acoustic',
-      'dante',
-      'feedback',
-      'diy',
-      'drums',
-      'album',
-      'XP4L',
-      'daisy',
-      'residency',
-      'plugin',
-      'synth',
-      'life',
-      'utility',
-      'samples',
-      'industry'
+      'spatial', 'cyclical', 'modular', 'granular', 'process',
+      'field-recording', 'generative', 'reamping', 'installation',
+      'acoustic', 'dante', 'feedback', 'diy', 'drums', 'album',
+      'XP4L', 'daisy', 'residency', 'plugin', 'synth', 'life',
+      'utility', 'samples', 'industry'
     ];
+
+    const INDEX_TAGS = ['granular', 'spatial', 'diy', 'process'];
+    const searchInput = document.getElementById('search-input');
+    const grid = document.getElementById('items-grid');
+    const panel = document.getElementById('overlay-panel');
+    const content = document.getElementById('overlay-content');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function fetchJSON(url) {
       return fetch(url).then(res => {
@@ -1034,6 +1075,356 @@
         return res.json();
       });
     }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function normalize(text) {
+      return String(text ?? '').toLowerCase().replace(/-/g, ' ');
+    }
+
+    function plainText(text) {
+      const template = document.createElement('template');
+      template.innerHTML = String(text || '');
+      return (template.content.textContent || '').trim();
+    }
+
+    function matches(item, q) {
+      const haystack = [
+        item.title || '', item.type || '', item.year || '',
+        item.description || '', item.short_description || '', item.back_story || '',
+        item.in_use || '', item.future || '',
+        (item.field_notes || []).map(note => `${note.date || ''} ${note.text || ''}`).join(' '),
+        (item.tags || []).join(' '), (item.components || []).join(' '),
+        (item.components_tx || []).join(' '), (item.components_rx || []).join(' ')
+      ].join(' ').toLowerCase();
+
+      return haystack.includes(q.toLowerCase()) ||
+        normalize(haystack).includes(normalize(q));
+    }
+
+    function getTopWords(item, n = 5) {
+      const text = normalize([
+        item.title, item.type, item.description, item.short_description,
+        item.back_story, item.in_use, item.future,
+        (item.field_notes || []).map(note => note.text || '').join(' '),
+        (item.tags || []).join(' ')
+      ].filter(Boolean).join(' '));
+      const declared = new Set((item.tags || []).map(normalize));
+      return TAG_BANK.filter(tag => declared.has(normalize(tag)) || text.includes(normalize(tag))).slice(0, n);
+    }
+
+    function formatItemDate(item) {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const year = String(item.year || '');
+      return item.month && months[item.month - 1] ? `${months[item.month - 1]} ${year}` : year;
+    }
+
+    function imageSource(item) {
+      return item.thumb || item.main_image ||
+        (item.media?.youtube?.[0] && `https://img.youtube.com/vi/${item.media.youtube[0]}/hqdefault.jpg`) ||
+        item.media?.images?.[0] || item.media?.image || '';
+    }
+
+    function excerpt(item, limit = 310) {
+      const text = plainText(item.description || item.short_description || item.back_story || '');
+      if (text.length <= limit) return text;
+      const cut = text.slice(0, limit + 1);
+      const lastSpace = cut.lastIndexOf(' ');
+      return cut.slice(0, lastSpace > limit * .75 ? lastSpace : limit).trimEnd() + '…';
+    }
+
+    function isOverlayItem(item) {
+      return ['albums', 'fabrication', 'resources'].includes(item.section);
+    }
+
+    function itemHref(item) {
+      if (item.section === 'story') return `forever.html#${encodeURIComponent(item.id)}`;
+      if (isOverlayItem(item)) return `#item/${encodeURIComponent(item.id)}`;
+      return item.url || '';
+    }
+
+    function chooseSizes(item) {
+      if (layoutSizes.has(item.id)) return layoutSizes.get(item.id);
+      // Controlled randomness: assign widths once, rather than re-randomizing when searching.
+      const r = Math.random();
+      const textOnly = !imageSource(item);
+      const span = textOnly ? (r < .55 ? 4 : 5) :
+        (r < .5 ? 2 : 3);
+      const sizes = {
+        span,
+        tablet: Math.min(span, 4),
+        mobile: textOnly || span === 4 ? 4 : 2
+      };
+      layoutSizes.set(item.id, sizes);
+      return sizes;
+    }
+
+    function buildKeywordIndex() {
+      const index = document.getElementById('keyword-index');
+      index.replaceChildren();
+      ['all', ...INDEX_TAGS].forEach(tag => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'keyword';
+        button.dataset.keyword = tag === 'all' ? '' : tag;
+        button.textContent = tag;
+        button.addEventListener('click', () => tag === 'all' ? resetAll() : selectKeyword(tag));
+        index.append(button);
+      });
+      syncControls();
+    }
+
+    function syncControls() {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('.nav-item.filter').forEach(button => {
+        const selected = activeSection === button.dataset.section;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+      document.querySelectorAll('.keyword').forEach(button => {
+        const selected = button.dataset.keyword ? q === button.dataset.keyword.toLowerCase() : !q && !activeSection;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+    }
+
+    function updateColorMode(section) {
+      document.body.classList.toggle('material-mode', section === 'fabrication' || section === 'resources');
+    }
+
+    function scrollTop() {
+      window.scrollTo({ top: 0, behavior: motion.matches ? 'auto' : 'smooth' });
+    }
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = allItems.filter(item => (!activeSection || item.section === activeSection) && (!q || matches(item, q)));
+      syncControls();
+      renderItems(filtered, q);
+    }
+
+    function selectKeyword(tag) {
+      activeSection = null;
+      searchInput.value = tag;
+      updateColorMode(null);
+      applyFilters();
+      scrollTop();
+    }
+
+    function resetAll() {
+      activeSection = null;
+      searchInput.value = '';
+      updateColorMode(null);
+      applyFilters();
+      scrollTop();
+    }
+
+    searchInput.addEventListener('input', () => {
+      activeSection = null;
+      updateColorMode(null);
+      applyFilters();
+      scrollTop();
+    });
+
+    document.querySelectorAll('.nav-item.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        if (!allItems.length) return;
+        activeSection = activeSection === button.dataset.section ? null : button.dataset.section;
+        searchInput.value = '';
+        updateColorMode(activeSection);
+        applyFilters();
+        scrollTop();
+      });
+    });
+
+    function createIndexItem(item, idx) {
+      const el = document.createElement('article');
+      const thumb = imageSource(item);
+      const title = item.title || '';
+      const sizes = chooseSizes(item);
+      el.className = 'grid-item' + (thumb ? '' : ' grid-item-text');
+      el.dataset.id = item.id;
+      el.style.setProperty('--span', sizes.span);
+      el.style.setProperty('--span-tablet', sizes.tablet);
+      el.style.setProperty('--span-mobile', sizes.mobile);
+      el.style.setProperty('--entry-delay', `${Math.min(idx, 12) * 22}ms`);
+
+      const href = itemHref(item);
+      const link = document.createElement(href ? 'a' : 'div');
+      link.className = 'grid-item-link';
+      if (href) {
+        link.href = href;
+        if (isOverlayItem(item)) {
+          link.dataset.overlay = 'item/' + item.id;
+        }
+      }
+
+      if (thumb) {
+        const img = document.createElement('img');
+        img.className = 'grid-item-image';
+        img.src = thumb;
+        img.alt = title;
+        img.loading = idx < 12 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        // Use existing high-resolution fabrication assets on large screens.
+        if (item.thumb && item.main_image && /_400w\./i.test(item.thumb) && /_1600w\./i.test(item.main_image)) {
+          img.srcset = `${item.thumb} 400w, ${item.main_image} 1600w`;
+          img.sizes = `(max-width: 680px) ${sizes.mobile / 4 * 90}vw, (max-width: 1050px) ${sizes.tablet / 8 * 94}vw, ${sizes.span / 12 * 94}vw`;
+        }
+        img.addEventListener('error', () => {
+          // If a source is unavailable, keep the real title and text accessible.
+          if (img.hasAttribute('srcset')) {
+            img.removeAttribute('srcset');
+            img.removeAttribute('sizes');
+            img.src = thumb;
+            return;
+          }
+          img.remove();
+          el.classList.add('grid-item-text');
+          if (!link.querySelector('.grid-item-excerpt') && excerpt(item)) {
+            const p = document.createElement('p');
+            p.className = 'grid-item-excerpt';
+            p.textContent = excerpt(item);
+            link.appendChild(p);
+          }
+        });
+        link.appendChild(img);
+      }
+
+      const heading = document.createElement('h3');
+      heading.className = 'grid-item-title';
+      heading.textContent = title;
+      link.appendChild(heading);
+
+      const meta = document.createElement('p');
+      meta.className = 'grid-item-type';
+      meta.textContent = item.type || '';
+      if (meta.textContent) link.appendChild(meta);
+
+      if (!thumb || item.section === 'story') {
+        const preview = excerpt(item, thumb ? 155 : 310);
+        if (preview) {
+          const p = document.createElement('p');
+          p.className = 'grid-item-excerpt';
+          p.textContent = preview;
+          link.appendChild(p);
+        }
+      }
+      el.appendChild(link);
+
+      el.addEventListener('mouseenter', () => highlightMatrix(item.id));
+      el.addEventListener('mouseleave', () => highlightMatrix(null));
+      el.addEventListener('focusin', () => highlightMatrix(item.id));
+      el.addEventListener('focusout', e => {
+        if (!el.contains(e.relatedTarget)) highlightMatrix(null);
+      });
+      return el;
+    }
+
+    function renderItems(items, q) {
+      currentDisplayedItems = items;
+      grid.replaceChildren();
+      document.getElementById('search-meta').textContent = items.length + (items.length === 1 ? ' item' : ' items');
+      updateMatrix(items);
+      if (!items.length) {
+        const empty = document.createElement('p');
+        empty.className = 'no-results';
+        empty.textContent = q ? `nothing found for "${q}"` : 'nothing found';
+        grid.appendChild(empty);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      let currentYear = null;
+      let group;
+      items.forEach((item, index) => {
+        const year = String(item.year || '');
+        if (year !== currentYear) {
+          currentYear = year;
+          const section = document.createElement('section');
+          section.className = 'year-group';
+          const marker = document.createElement('h2');
+          marker.className = 'year-marker';
+          marker.textContent = year;
+          section.appendChild(marker);
+          group = document.createElement('div');
+          group.className = 'year-items';
+          section.appendChild(group);
+          fragment.appendChild(section);
+        }
+        group.appendChild(createIndexItem(item, index));
+      });
+      grid.appendChild(fragment);
+    }
+
+    // A stable matrix of actual records. Searching only changes the active subset.
+    const svgNS = 'http://www.w3.org/2000/svg';
+    let matrixLines = null;
+    let visibleIds = new Set();
+    let matrixIsFiltered = false;
+    function svgElement(name, attributes) {
+      const el = document.createElementNS(svgNS, name);
+      for (const [key, val] of Object.entries(attributes)) el.setAttribute(key, val);
+      return el;
+    }
+
+    function buildMatrix() {
+      const matrix = document.getElementById('mini-map');
+      const columns = 20, step = 10;
+      const rows = Math.max(1, Math.ceil(allItems.length / columns));
+      matrix.setAttribute('viewBox', `0 0 ${columns * step} ${rows * step}`);
+      matrix.replaceChildren();
+      miniMap.clear();
+      matrixLines = svgElement('g', {});
+      matrix.appendChild(matrixLines);
+      allItems.forEach((item, i) => {
+        const x = 5 + (i % columns) * step;
+        const y = 5 + Math.floor(i / columns) * step;
+        const circle = svgElement('circle', { cx: x, cy: y, r: 2.85, class: 'mini-node' });
+        miniMap.set(item.id, { circle, x, y });
+        matrix.appendChild(circle);
+      });
+    }
+
+    function updateMatrix(items) {
+      visibleIds = new Set(items.map(item => item.id));
+      matrixIsFiltered = items.length !== allItems.length || !!searchInput.value.trim() || !!activeSection;
+      highlightMatrix(null);
+    }
+
+    function highlightMatrix(id) {
+      if (!matrixLines) return;
+      matrixLines.replaceChildren();
+      miniMap.forEach((node, nodeId) => {
+        const visible = visibleIds.has(nodeId);
+        node.circle.setAttribute('class', 'mini-node' +
+          (matrixIsFiltered ? (visible ? ' filtered' : ' not-visible') : ''));
+      });
+      const active = miniMap.get(id);
+      if (!active) return;
+      active.circle.classList.add('active');
+      const top = [...(similarityMap.get(id) || new Map()).entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+      top.forEach(([relatedId]) => {
+        const related = miniMap.get(relatedId);
+        if (!related) return;
+        related.circle.classList.add('related');
+        matrixLines.appendChild(svgElement('path', {
+          d: `M ${active.x} ${active.y} L ${related.x} ${related.y}`,
+          class: 'mini-connection'
+        }));
+      });
+    }
+
+    syncControls();
 
     Promise.all([
       fetchJSON('data/diy_makes.json'),
@@ -1050,425 +1441,16 @@
           if (yearDiff !== 0) return yearDiff;
           return Number(b.month || 0) - Number(a.month || 0);
         });
-      renderDefaultInfo();
-      renderItems(allItems, '');
+      allItems.forEach(chooseSizes);
       buildSimilarityMap();
-      if (hash) openOverlay(hash);
+      buildMatrix();
+      applyFilters();
+      if (currentOverlayKey === "bio") renderBioOverlay();
+      syncOverlayFromURL();
     }).catch(err => {
       console.error('Failed to load site data:', err);
-      document.getElementById('items-grid').innerHTML =
-        '<div class="no-results">Something didn\'t load correctly. Try refreshing the page.</div>';
+      grid.innerHTML = '<p class="no-results">Something didn\'t load correctly. Try refreshing the page.</p>';
     });
-
-    document.getElementById('search-input').addEventListener('input', function () {
-      const q = this.value.trim().toLowerCase();
-      if (q) {
-        activeSection = null;
-        document.querySelectorAll('.nav-item.filter').forEach(c => c.classList.remove('active'));
-      }
-      const filtered = q ? allItems.filter(item => matches(item, q)) : allItems;
-      renderItems(filtered, q);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    document.querySelectorAll('.nav-item.filter').forEach(el => {
-      el.addEventListener('click', () => {
-        if (!allItems.length) return;
-        const section = el.dataset.section;
-
-        if (activeSection === section) {
-          activeSection = null;
-          updateColorMode(null);
-          document.querySelectorAll('.nav-item.filter').forEach(c => c.classList.remove('active'));
-          renderItems(allItems, '');
-        } else {
-          activeSection = section;
-          updateColorMode(section);
-
-          document.querySelectorAll('.nav-item.filter').forEach(c => c.classList.remove('active'));
-
-          el.classList.add('active');
-
-          let filtered = allItems.filter(item => item.section === section);
-
-          if (section === 'story') {
-            filtered = filtered.sort((a, b) => b.title.localeCompare(a.title));
-
-          }
-
-          renderItems(filtered, '');
-        }
-
-        document.getElementById('search-input').value = '';
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
-    function matches(item, q) {
-      const haystack = [
-        item.title || '',
-        item.type || '',
-        item.year || '',
-        item.description || '',
-        item.short_description || '',
-        item.back_story || '',
-        item.in_use || '',
-        item.future || '',
-        (item.field_notes || []).map(note => `${note.date || ''} ${note.text || ''}`).join(' '),
-        (item.tags || []).join(' '),
-        (item.components || []).join(' '),
-        (item.components_tx || []).join(' '),
-        (item.components_rx || []).join(' ')
-      ].join(' ').toLowerCase();
-
-      return haystack.includes(q);
-    }
-
-    // function isRelated(a, b) {
-    //   if (a.id === b.id) return true;
-
-    //   return (a.relations || []).includes(b.id) ||
-    //     (b.relations || []).includes(a.id);
-    // }
-
-    function getPreviewText(item) {
-      const text = (item.description || item.short_description || '').trim();
-
-      // first line only
-      const firstLine = text.split('\n')[0];
-
-      // limit length
-      return firstLine.length > 80
-        ? firstLine.slice(0, 80) + '...'
-        : firstLine;
-    }
-
-    function getForeverPreview(item) {
-      const text = (item.description || '').trim();
-
-      return text.length > 200
-        ? text.slice(0, 200) + '...'
-        : text;
-    }
-
-    function escapeHTML(str) {
-      return String(str || '')
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&#039;');
-    }
-
-    function renderDefaultInfo() {
-      const panel = document.getElementById('info-content');
-      if (!panel || !biographyData) return;
-
-      panel.innerHTML = ''; // clear
-
-      if (biographyData.photo) {
-        const img = document.createElement('img');
-        img.src = biographyData.photo;
-        img.style.cssText = 'width:100%; height:auto; display:block; margin-bottom:16px; opacity:0.85;';
-        panel.appendChild(img);
-      }
-
-      const bioTitle = document.createElement('h2');
-      bioTitle.textContent = 'BIOGRAPHY';
-      panel.appendChild(bioTitle);
-
-      biographyData.bio.forEach(text => {
-        panel.appendChild(createGlitchParagraph(text));
-      });
-
-      const statementTitle = document.createElement('h2');
-      statementTitle.textContent = 'ARTIST STATEMENT';
-      panel.appendChild(statementTitle);
-
-      biographyData.statement.forEach(text => {
-        panel.appendChild(createGlitchParagraph(text));
-      });
-
-      if (!panel._glitchBound) {
-        enableBioGlitch(panel);
-        panel._glitchBound = true;
-      }
-    }
-
-    function createGlitchParagraph(text) {
-      const p = document.createElement('p');
-
-      text.split(' ').forEach((word, i) => {
-        const wordSpan = document.createElement('span');
-        wordSpan.style.whiteSpace = 'nowrap';
-
-        word.split('').forEach(char => {
-          const span = document.createElement('span');
-          span.className = 'glitch-char';
-          span.innerHTML = char === ' ' ? '&nbsp;' : char;
-          wordSpan.appendChild(span);
-        });
-
-        p.appendChild(wordSpan);
-
-        // add space between words
-        if (i < text.split(' ').length - 1) {
-          p.appendChild(document.createTextNode(' '));
-        }
-      });
-
-      return p;
-    }
-
-    function glitchCharacter(el, mouseX, mouseY) {
-      const rect = el.getBoundingClientRect();
-
-      const dx = (rect.left + rect.width / 2) - mouseX;
-      const dy = (rect.top + rect.height / 2) - mouseY;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-
-      const RADIUS = 2000;
-      if (distance > RADIUS) return;
-
-      const proximity = 1 - distance / RADIUS;
-
-      // ---- ORIGINAL LETTER FADES (does NOT move) ----
-      clearTimeout(el._fadeTimeout);
-
-      // map proximity → opacity (never fully gone)
-      const minOpacity = 0.35; // lowest visible
-      const targetOpacity = minOpacity + (1 - proximity) * (1 - minOpacity);
-
-      // immediate drop (no transition)
-      el.style.transition = 'none';
-      el.style.opacity = targetOpacity;
-
-      // smooth return to full
-      el._fadeTimeout = setTimeout(() => {
-        el.style.transition = 'opacity 12s ease';
-        el.style.opacity = 1;
-      }, 320 + Math.random() * 1000);
-
-      // ---- GHOST CLONE ----
-      const clone = el.cloneNode(true);
-
-      clone.style.position = 'fixed'; // IMPORTANT: stable positioning
-      clone.style.left = rect.left + 'px';
-      clone.style.top = rect.top + 'px';
-      clone.style.pointerEvents = 'none';
-      clone.style.margin = 0;
-
-      const color = getComputedStyle(el).color;
-      clone.style.color = color;
-
-      const cs = getComputedStyle(el);
-
-      clone.style.fontSize = cs.fontSize;
-      clone.style.fontFamily = cs.fontFamily;
-      clone.style.fontWeight = cs.fontWeight;
-      clone.style.letterSpacing = cs.letterSpacing;
-      clone.style.lineHeight = cs.lineHeight;
-
-      clone.style.zIndex = 2000;
-
-      // random scatter (NOT directional)
-      const scatterX = (Math.random() - 0.5) * 200 * proximity;
-      const scatterY = (Math.random() - 0.5) * 300 * proximity;
-
-      clone.style.transform = `translate(${scatterX}px, ${scatterY}px)`;
-
-      // random opacity for texture
-      clone.style.opacity = 0.05 + Math.random() * 0.3;
-
-      const duration = 4 + Math.random() * 6;
-      clone.style.transition = `opacity ${duration}s ease`;
-
-      document.body.appendChild(clone);
-
-      // fade OUT clone
-      requestAnimationFrame(() => {
-        clone.style.opacity = 0;
-      });
-
-      // cleanup
-      setTimeout(() => {
-        clone.remove();
-      }, duration * 4000);
-    }
-
-    function enableBioGlitch(container) {
-      container.addEventListener('mousemove', (e) => {
-        if (!container.contains(e.target)) return;
-        const el = e.target;
-        if (!el.classList.contains('glitch-char')) return;
-
-        const chars = el.parentElement.querySelectorAll('.glitch-char');
-
-        const index = Array.from(chars).indexOf(el);
-
-        for (let i = index - 4; i <= index + 4; i++) {
-          if (chars[i]) {
-            glitchCharacter(chars[i], e.clientX, e.clientY);
-          }
-        }
-      });
-    }
-
-    function renderItemInfo(item) {
-      const panel = document.getElementById('info-content');
-      if (!panel) return;
-
-      const text = item.short_description || item.description || item.back_story || '';
-      const q = document.getElementById('search-input').value.trim().toLowerCase();
-
-      let cleanText = escapeHTML(text).replace(/\n/g, '<br>');
-      if (q) {
-        const regex = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-        cleanText = cleanText.replace(regex, '<mark style="background:var(--color-accent); color:var(--color-bg); padding:0 2px;">$1</mark>');
-      }
-
-      panel.innerHTML = `
-  <h2>${escapeHTML(item.title || '')}</h2>
-<div class="info-meta">${escapeHTML(item.type || '')}${item.year ? ' · ' + formatItemDate(item) : ''}</div>
-  <p>${cleanText}</p>
-`;
-    }
-
-    function renderItems(items, q) {
-      currentDisplayedItems = items;
-      const meta = document.getElementById('search-meta');
-      const grid = document.getElementById('items-grid');
-      grid.innerHTML = '';
-
-      if (meta) {
-        meta.textContent = q
-          ? (items.length ? items.length + ' result' + (items.length !== 1 ? 's' : '') : '')
-          : '';
-      }
-
-      const mini = document.getElementById('mini-map');
-      mini.innerHTML = '';
-      miniMap.clear();
-
-      if (items.length === 0) {
-        grid.innerHTML = '<div class="no-results">nothing found for "' + q + '"</div>';
-        return;
-      }
-
-      items.forEach((item, idx) => {
-
-        const tempDiv = document.createElement('div');
-        tempDiv.innerHTML = item.short_description || '';
-        const text = (tempDiv.textContent || '').trim();
-        const preview = text.length > 80 ? text.slice(0, 80) + '...' : text;
-
-        const el = document.createElement('div');
-        el.className = 'grid-item';
-        el.dataset.id = item.id;
-        const randomDelay = (Math.random() * 2).toFixed(2); // RNDM DELAY
-        el.style.opacity = '0';
-        el.style.animation = 'none';
-        el.style.transform = 'scale(0.985)';
-        el.style.filter = 'blur(3px)';
-
-        const delay = Math.random() * 1000;
-        const steps = 4 + Math.floor(Math.random() * 3);
-        setTimeout(() => {
-          el.style.transform = 'scale(1)';
-          el.style.filter = 'blur(0px)';
-          let step = 0;
-          const interval = 80 + Math.random() * 80;
-          const timer = setInterval(() => {
-            step++;
-            el.style.opacity = (step / steps).toFixed(2);
-            if (step >= steps) clearInterval(timer);
-          }, interval);
-        }, delay);
-
-        const thumbSrc = item.thumb || item.main_image || (item.media?.youtube?.[0] && `https://img.youtube.com/vi/${item.media.youtube[0]}/hqdefault.jpg`) || item.media?.images?.[0];
-        el.innerHTML = `
-  <div class="grid-item-image-container">
-${thumbSrc
-            ? `<img class="grid-item-image" src="${thumbSrc}" alt="${item.title}" loading="lazy">`
-            : `<div class="grid-item-placeholder">${item.type === "forever in sound"
-              ? getForeverPreview(item)
-              : getPreviewText(item)
-            }</div>`
-          }
-      <div class="grid-item-overlay">
-        <span class="grid-item-overlay-text">${getTopWords(item, 5).join(' · ')}</span>
-      </div>
-          </div>
-          <div class="grid-item-title">${item.title}</div>
-          <div class="grid-item-type">${item.type} · ${formatItemDate(item)}</div>
-        `;
-
-        const goTo = () => {
-          if (item.section === 'story') {
-            window.location.href = `forever.html#${item.id}`;
-          } else if (item.section === 'fabrication' || item.section === 'albums' || item.section === 'resources') {
-            openOverlay('item/' + item.id);
-          } else {
-            if (!item.url) return;
-            window.location.href = item.url;
-          }
-        };
-
-        el.addEventListener('click', goTo);
-        grid.appendChild(el);
-
-        const sq = document.createElement('div');
-        sq.className = 'mini-square';
-        miniMap.set(item.id, sq);
-        mini.appendChild(sq);
-
-        el.addEventListener('mouseenter', () => {
-          const panel = document.getElementById('info-content');
-
-          // CANCEL pending bio fade
-          if (bioTimeout) {
-            clearTimeout(bioTimeout);
-            bioTimeout = null;
-          }
-
-          panel.style.transition = 'none';
-          panel.style.opacity = 1;
-
-          renderItemInfo(item);
-
-          miniMap.forEach(sq => {
-            sq.classList.remove('active', 'related');
-          });
-
-          miniMap.get(item.id)?.classList.add('active');
-
-          const related = similarityMap.get(item.id);
-          if (related) {
-            related.forEach((score, id) => {
-              miniMap.get(id)?.classList.add('related');
-            });
-          }
-        });
-
-        el.addEventListener('mouseleave', () => {
-          const panel = document.getElementById('info-content');
-
-          bioTimeout = setTimeout(() => {
-            panel.style.transition = 'opacity 2s ease';
-            panel.style.opacity = 0;
-
-            setTimeout(() => {
-              renderDefaultInfo();
-              panel.style.transition = 'opacity 8s ease';
-              panel.style.opacity = 1;
-              bioTimeout = null;
-            }, 2000);
-          }, 300000); // 5 minutes = 300000ms
-        });
-
-      });
-    }
 
     const STOP_WORDS = new Set(['the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'from', 'as', 'is', 'was', 'are', 'were', 'be', 'been', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could', 'should', 'i', 'my', 'me', 'we', 'our', 'you', 'your', 'it', 'its', 'this', 'that', 'these', 'those', 'he', 'she', 'they', 'them', 'his', 'her', 'their', 'which', 'who', 'what', 'when', 'where', 'how', 'all', 'any', 'each', 'every', 'more', 'most', 'also', 'just', 'not', 'no', 'so', 'if', 'then', 'than', 'into', 'out', 'up', 'about', 'after', 'before', 'there', 'here', 'while', 'very', 'too', 'only', 'same', 'own', 'both', 'other', 'such', 'one', 'two', 'new', 'back', 'still', 'well', 'even', 'never', 'always', 'made', 'make', 'use', 'used', 'using', 'way', 'work', 'time', 'year', 'day', 'like', 'know', 'think', 'feel', 'want', 'need', 'start', 'find', 'found', 'take', 'get', 'got', 'put', 'set', 'come', 'go', 'give', 'see', 'let', 'around', 'between', 'without', 'within', 'along', 'down', 'left', 'right', 'next', 'last', 'long', 'small', 'large', 'full', 'short', 'old', 'good', 'since', 'later', 'early', 'often', 'much', 'many', 'some', 'few', 'less', 'once']);
 
@@ -1485,6 +1467,7 @@ ${thumbSrc
     }
 
     function buildSimilarityMap() {
+      similarityMap.clear();
       const wordSets = new Map();
       allItems.forEach(item => wordSets.set(item.id, getWords(item)));
 
@@ -1501,49 +1484,6 @@ ${thumbSrc
         });
         similarityMap.set(a.id, scores);
       });
-    }
-
-    function setGalleryFocus(src) {
-      const focus = document.getElementById('gallery-focus');
-      if (focus) focus.src = src;
-    }
-
-    function downloadTxt(id, filename) {
-      const item = allItems.find(i => i.id === id);
-      if (!item?.txt) return;
-      const blob = new Blob([item.txt], { type: 'text/plain' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = filename || id + '.txt';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-
-    function getTopWords(item, n = 5) {
-
-      const text = [
-        item.title || '',
-        item.description || '',
-        item.short_description || '',
-        item.back_story || '',
-        item.in_use || '',
-        item.future || '',
-        (item.field_notes || []).map(note => note.text || '').join(' '),
-        (item.tags || []).join(' ')
-      ]
-        .join(' ')
-        .toLowerCase();
-
-      return TAG_BANK
-        .filter(tag => text.includes(tag.toLowerCase().replace('-', ' ')))
-        .slice(0, n);
-    }
-
-    function formatItemDate(item) {
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const year = String(item.year || '');
-      return item.month ? `${months[item.month - 1]} ${year}` : year;
     }
 
 
@@ -1568,7 +1508,7 @@ ${thumbSrc
 
     const overlayContents = {
       contact: `
-    <h2>CONTACT</h2>
+    <h2>Contact</h2>
     <p>Collaborations, commissions, questions.</p>
     <p><a href="mailto:maysun.booking@gmail.com">maysun.booking@gmail.com</a></p>
         <p>I also offer <a href="mailto:maysun.booking@gmail.com?subject=Conversation%20Request">free one-on-one consultations</a> to support creative people, locally (NYC) or remotely.</p>
@@ -1587,44 +1527,6 @@ ${thumbSrc
   `
     };
 
-    function openOverlay(key) {
-      if (key.startsWith('item/')) {
-        const targetItem = allItems.find(i => i.id === key.slice(5));
-        if (targetItem && targetItem.section === 'story') {
-          window.location.href = `forever.html#${targetItem.id}`;
-          return;
-        }
-      }
-      currentOverlayItemId = key.startsWith('item/') ? key.slice(5) : null;
-      document.getElementById('overlay-backdrop').classList.add('visible');
-      document.getElementById('overlay-panel').style.display = 'block';
-      document.getElementById('overlay-close').style.display = 'block';
-      document.getElementById('overlay-nav').style.display =
-        key.startsWith('item/') ? 'flex' : 'none';
-      document.body.style.overflow = 'hidden';
-      history.pushState({ overlay: key }, '', '#' + key);
-      document.getElementById('overlay-panel').scrollTop = 0;
-
-      if (key === 'shows') {
-        renderShowsOverlay();
-        document.title = 'Shows · MAYSUN';
-      } else if (key === 'bio') {
-        renderBioOverlay();
-        document.title = 'Biography · MAYSUN';
-      } else if (key === 'contact') {
-        document.getElementById('overlay-content').innerHTML = overlayContents[key] || '';
-        document.title = 'Contact · MAYSUN';
-      } else {
-        document.getElementById('overlay-content').innerHTML = overlayContents[key] || '';
-      }
-
-      if (key.startsWith('item/')) {
-        const id = key.slice(5);
-        renderItemOverlay(id);
-        const item = allItems.find(i => i.id === id);
-        if (item) document.title = item.title + ' · MAYSUN';
-      }
-    }
 
     function driftText(text) {
       return escapeHTML(text).split(/\s+/).map(w =>
@@ -1728,11 +1630,11 @@ ${thumbSrc
 
     function renderShowsOverlay() {
       const content = document.getElementById('overlay-content');
-      content.innerHTML = '<h2>SHOWS</h2><p style="opacity:0.4; font-size:11px;">loading...</p>';
+      content.innerHTML = '<h2>Shows</h2><p style="opacity:0.4; font-size:11px;">loading...</p>';
 
-      fetch('data/shows.json')
-        .then(r => r.json())
+      fetchJSON('data/shows.json')
         .then(shows => {
+          if (currentOverlayKey !== 'shows') return;
           function parseShowDate(str) {
             return str.match(/^\d{4}-\d{2}-\d{2}$/) ? new Date(str) : new Date(0);
           }
@@ -1761,8 +1663,8 @@ ${thumbSrc
               const date = formatDate(s.date);
               const collab = s.collaborators ? ` · ${s.collaborators}` : '';
 
-              const line1 = `<div style="font-size:12px; color:#bbb;">${driftText(date + ' — ' + s.city)}</div>`;
-              const line2 = `<div style="font-size:13px; color:var(--color-main); line-height:1.2; margin:0;">${driftText(s.venue + collab)}</div>`; const inner = `${line1}${line2}`;
+              const line1 = `<div style="font-size:12px; color:var(--color-muted);">${driftText(date + ' — ' + s.city)}</div>`;
+              const line2 = `<div style="font-size:15px; color:var(--color-main); line-height:1.45; margin:0;">${driftText(s.venue + collab)}</div>`; const inner = `${line1}${line2}`;
               const linked = s.url
                 ? `<a href="${s.url}" target="_blank" style="text-decoration:none;">${inner}</a>`
                 : inner;
@@ -1781,27 +1683,31 @@ ${thumbSrc
           }
 
           content.innerHTML = `
-        <h2>SHOWS</h2>
+        <h2>Shows</h2>
         ${upcoming.length ? `
-          <p style="font-size:10px; letter-spacing:0.1em; opacity:0.5; margin-bottom:8px;">UPCOMING</p>
+          <p style="font-size:10px; letter-spacing:0.03em; margin-bottom:8px;">UPCOMING</p>
           ${renderList(upcoming)}
           <div style="margin-bottom:24px;"></div>
         ` : ''}
-<p style="font-size:10px; letter-spacing:0.1em; opacity:0.5; margin-bottom:8px;">PAST</p>
+<p style="font-size:10px; letter-spacing:0.03em; margin-bottom:8px;">PAST</p>
         ${renderList(past, true)}
       `;
 
-          setTimeout(startShowsDrift, 50);
-
+          if (!motion.matches) setTimeout(startShowsDrift, 50);
+        }).catch(err => {
+          console.error('Could not load shows:', err);
+          if (currentOverlayKey === 'shows') content.innerHTML = '<h2>Shows</h2><p>Could not load shows. Please try again.</p>';
         });
 
     }
 
     function startShowsDrift() {
+      if (motion.matches || currentOverlayKey !== 'shows') return;
       const words = document.querySelectorAll('#overlay-content .past-show-item .drift-word');
       if (!words.length) return;
 
       setTimeout(() => {
+        if (currentOverlayKey !== 'shows') return;
         const panel = document.getElementById('overlay-panel');
         const panelRect = panel.getBoundingClientRect();
 
@@ -1820,520 +1726,306 @@ ${thumbSrc
       }, 50);
     }
 
-    function renderBioOverlay() {
-      const content = document.getElementById('overlay-content');
-      if (!biographyData) return;
 
-      const bio = (biographyData.bio || []).map(p => `<p>${escapeHTML(p)}</p>`).join('');
-      const statement = (biographyData.statement || []).map(p => `<p>${escapeHTML(p)}</p>`).join('');
+    function renderRichText(value) {
+      return value ? `<p>${escapeHTML(value)}</p>` : '';
+    }
 
-      content.innerHTML = `
-    <h2>BIOGRAPHY</h2>
-    ${bio}
-    <h2>ARTIST STATEMENT</h2>
-    ${statement}
-    <div class="overlay-icons" style="margin-top:32px;">
-      <a href="https://www.instagram.com/maysun.music/" target="_blank">
-        <img src="assets/images/logos/ig_logo.png" alt="Instagram">
-      </a>
-      <a href="https://maysunmusic.bandcamp.com/" target="_blank">
-        <img src="assets/images/logos/bc_logo.png" alt="Bandcamp">
-      </a>
-      <a href="https://www.youtube.com/@MAYSUNmusic" target="_blank">
-        <img src="assets/images/logos/yt_logo.png" alt="YouTube">
-      </a>
-    </div>
-  `;
+    function sectionText(title, value) {
+      return value ? `<h3 class="overlay-section-title">${escapeHTML(title)}</h3>${renderRichText(value)}` : '';
+    }
+
+    function articleHeader(item, metadata = []) {
+      return `<header class="article-header">
+        <h2>${escapeHTML(item.title || '')}</h2>
+        <div class="article-meta">${escapeHTML([item.type, formatItemDate(item), ...metadata].filter(Boolean).join(' · '))}</div>
+      </header>`;
+    }
+
+    function setGalleryFocus(src, button) {
+      const focus = document.getElementById('gallery-focus');
+      if (focus) focus.src = src;
+      document.querySelectorAll('.gallery-thumb').forEach(el => {
+        el.setAttribute('aria-pressed', String(el === button));
+      });
+    }
+
+    function galleryHTML(gallery, title = '') {
+      if (!gallery?.length) return '';
+      return `${title ? `<h3 class="overlay-section-title">${escapeHTML(title)}</h3>` : ''}
+        <div class="gallery-focus-wrap">
+          <img id="gallery-focus" src="${escapeHTML(gallery[0])}" alt="Project documentation" loading="lazy">
+        </div>
+        <div class="gallery-thumbs">
+          ${gallery.map((src, i) => `<button type="button" class="gallery-thumb" data-src="${escapeHTML(src)}" aria-label="View gallery image ${i + 1}" aria-pressed="${i === 0}"><img src="${escapeHTML(src)}" alt="" loading="lazy"></button>`).join('')}
+        </div>`;
+    }
+
+    function downloadTxt(id, filename) {
+      const item = allItems.find(i => i.id === id);
+      if (!item?.txt) return;
+      const url = URL.createObjectURL(new Blob([item.txt], { type: 'text/plain' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename || id + '.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function linksHTML(links) {
+      return links?.length ? `<div class="article-links">${links.map(l =>
+        `<a href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(l.label)}</a>`
+      ).join('')}</div>` : '';
+    }
+
+    function relatedHTML(item) {
+      const related = [...(similarityMap.get(item.id) || new Map()).entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([id]) => allItems.find(i => i.id === id))
+        .filter(i => i && itemHref(i))
+        .slice(0, 3);
+      if (!related.length) return '';
+      return `<section class="related-items">
+        <h3 class="overlay-section-title">Related</h3>
+        <div class="related-grid">
+          ${related.map(r => {
+        const src = imageSource(r);
+        const data = isOverlayItem(r) ? ` data-overlay="item/${escapeHTML(r.id)}"` : '';
+        return `<a class="related-link" href="${escapeHTML(itemHref(r))}"${data}>
+              ${src ? `<img src="${escapeHTML(src)}" alt="" loading="lazy">` : ''}
+              ${escapeHTML(r.title)}<small>${escapeHTML([r.type, r.year].filter(Boolean).join(' · '))}</small>
+            </a>`;
+      }).join('')}
+        </div>
+      </section>`;
     }
 
     function renderItemOverlay(id) {
-      const content = document.getElementById('overlay-content');
       const item = allItems.find(i => i.id === id);
-      if (!item) return;
+      if (!item) {
+        content.innerHTML = '<p>Item not found.</p>';
+        return;
+      }
+      const relatedBlock = relatedHTML(item);
+      const embed = item.media?.bandcamp_embed ? `<div class="article-embed">${item.media.bandcamp_embed}</div>` : '';
+      const mainImage = item.main_image ? `<img class="overlay-media article-cover" src="${escapeHTML(item.main_image)}" alt="${escapeHTML(item.title)}">` : '';
 
-      // RELATED
-      const relatedItems = [...(similarityMap.get(item.id) || new Map()).entries()]
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 3)
-        .map(([rid]) => allItems.find(i => i.id === rid))
-        .filter(Boolean);
-
-      const relatedBlock = relatedItems.length ? `
-        <div style="margin-top:2em; border-top:0.5px solid var(--color-main); padding-top:1.5em;">
-          <div class="overlay-section-title" style="margin-top:0;">Related</div>
-          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:1em;">
-            ${relatedItems.map(r => {
-        const thumb = r.main_image
-          || (r.media?.youtube?.[0] && `https://img.youtube.com/vi/${r.media.youtube[0]}/hqdefault.jpg`)
-          || r.media?.images?.[0] || '';
-        return `
-                <div onclick="openOverlay('item/${r.id}')" style="cursor:pointer; width:160px;">
-                  ${thumb
-            ? `<img src="${thumb}" style="width:100%; height:100px; object-fit:cover; display:block;">`
-            : `<div style="width:100%; height:100px; background:rgba(128,128,128,0.15); display:flex; align-items:center; justify-content:center; font-size:10px; opacity:0.5;">${escapeHTML(r.type)}</div>`
-          }
-                  <div style="font-size:12px; font-weight:bold; margin-top:6px; color:var(--color-accent);">${escapeHTML(r.title)}</div>
-                  <div style="font-size:11px; color:#bbb;">${escapeHTML(r.type)} · ${r.year}</div>
-                </div>
-              `;
-      }).join('')}
-          </div>
-        </div>
-      ` : '';
-
-      // ALBUM LAYOUT
+      // Music: original cover, Bandcamp links/embeds, and description.
       if (item.section === 'albums') {
-        const mainImage = item.main_image
-          ? `<a href="${item.url || '#'}" target="_blank" style="display:inline-block; margin:1em 0 1.5em;"><img src="${item.main_image}" style="width:100%; max-width:300px; height:auto; display:block;"></a>`
-          : '';
-        const bandcampEmbed = item.media?.bandcamp_embed
-          ? `<div style="margin:1em 0 1.5em;">${item.media.bandcamp_embed}</div>`
-          : '';
-        const bandcampLink = !item.media?.bandcamp_embed && item.url
-          ? `<a href="${item.url}" target="_blank" style="display:inline-block; margin-bottom:1.5em; font-size:13px; border-bottom:1px solid var(--color-main); padding-bottom:2px;">listen on bandcamp →</a>`
-          : '';
-
-        content.innerHTML = `
-          <h2>${escapeHTML(item.title || '')}</h2>
-          <div style="font-size:15px; color:#bbb; margin-bottom:0.5em;">${escapeHTML(item.type || '')} · ${formatItemDate(item)}</div>
-          ${bandcampLink}
-          <div style="margin-bottom:1.5em;"></div>
-          ${mainImage}
-          ${bandcampEmbed}
-          ${item.description ? `<p>${escapeHTML(item.description).replace(/\n/g, '<br>')}</p>` : ''}
-          ${relatedBlock}
-`;
+        const cover = item.main_image ? `<img class="album-art" src="${escapeHTML(item.main_image)}" alt="${escapeHTML(item.title)}">` : '';
+        const art = cover && item.url ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${cover}</a>` : cover;
+        const bandcamp = !embed && item.url ?
+          `<div class="article-links"><a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">listen on bandcamp →</a></div>` : '';
+        content.innerHTML = `${articleHeader(item)}
+          <div class="article-album">${art}<div class="article-prose">${bandcamp}${embed}${renderRichText(item.description)}</div></div>
+          ${relatedBlock}`;
         return;
       }
 
-      // FOREVER IN SOUND LAYOUT
-      // if (item.section === 'story') {
-      //   const youtubeBlock = (item.media?.youtube || []).map(yid => `
-      //     <div class="overlay-video" style="position:relative; padding-bottom:56.25%; height:0;">
-      //       <iframe src="https://www.youtube.com/embed/${yid}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;" allowfullscreen loading="lazy"></iframe>
-      //     </div>
-      //   `).join('');
-
-      //   const imagesBlock = (item.media?.images || []).map(src =>
-      //     `<img src="${src}" class="overlay-media">`
-      //   ).join('');
-
-      //   content.innerHTML = `
-      //     <h2>${escapeHTML(item.title || '')}</h2>
-      //     <div style="font-size:15px; color:#bbb; margin-bottom:0.5em;">${formatItemDate(item)}</div>
-      //     <div style="margin-bottom:1.5em;"></div>
-      //     ${imagesBlock}
-      //     ${item.description ? `<p style="white-space:pre-line;">${escapeHTML(item.description)}</p>` : ''}
-      //     <div style="margin-bottom:1em;"><a href="${item.url || 'forever.html'}" style="font-size:13px; opacity:0.6;">Read in full context</a></div>
-      //     ${youtubeBlock}
-      //     ${relatedBlock}
-      //   `;
-      //   return;
-      // }
-
-      // RESOURCES / SPATIAL LAYOUT
+      // Resources: metadata, venue/source links, documentation gallery, download.
       if (item.section === 'resources') {
-        const galleryBlock = (item.gallery || []).length ? `
-          <div style="margin-top:1.5em;">
-            <img id="gallery-focus" src="${item.gallery[0]}"
-              style="width:100%; max-height:400px; object-fit:contain; display:block; margin-bottom:8px;">
-            <div style="display:flex; gap:5px; flex-wrap:wrap;">
-              ${item.gallery.map(img => `
-                <img src="${img}" onclick="setGalleryFocus('${img}')"
-                  style="height:56px; width:auto; object-fit:cover; cursor:pointer; opacity:0.6; transition:opacity 0.15s;"
-                  onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6">
-              `).join('')}
-            </div>
-          </div>
-        ` : '';
-
-        const metaLine = [
-          item.location,
-          item.speakers,
-          item.date ? `mapped ${item.date}` : null
-        ].filter(Boolean).join(' · ');
-
-        const venueLink = item.venue_url
-          ? `<a href="${item.venue_url}" target="_blank" style="font-size:12px; opacity:0.6;">${item.venue_url}</a>`
-          : '';
-        const bandcampEmbed = item.media?.bandcamp_embed
-          ? `<div style="margin:1em 0 1.5em;">${item.media.bandcamp_embed}</div>`
-          : '';
-        const resourceLink = !item.media?.bandcamp_embed && item.url && !item.venue_url
-          ? `<a href="${item.url}" target="_blank" style="display:inline-block; margin-bottom:1.5em; font-size:13px; border-bottom:1px solid var(--color-main); padding-bottom:2px;">open →</a>`
-          : '';
-
-        const txtBlock = item.txt ? `
-          <div style="margin-top:1.5em;">
-            <div style="font-size:10px; letter-spacing:0.1em; opacity:0.5; margin-bottom:8px;">SPEAKER LAYOUT</div>
-            <textarea readonly style="width:100%; height:120px; font-family:monospace; font-size:10px; background:rgba(0,0,0,0.2); color:var(--color-main); border:0.5px solid var(--color-main); padding:10px; resize:vertical; box-sizing:border-box;">${item.txt}</textarea>
-            <button onclick="downloadTxt('${item.id}', '${item.filename || item.id + '.txt'}')"
-              style="margin-top:8px; font-size:11px; letter-spacing:0.08em; background:none; border:0.5px solid var(--color-main); color:var(--color-main); padding:6px 20px; cursor:pointer;">
-              Download .txt
-            </button>
-          </div>
-        ` : '';
-
-
-
-        content.innerHTML = `
-          <h2>${escapeHTML(item.title || '')}</h2>
-          <div style="font-size:11px; color:#bbb; margin-bottom:1.5em;">${escapeHTML(metaLine)}</div>
-          ${venueLink ? `<div style="margin-bottom:1em;">${venueLink}</div>` : ''}
-          ${bandcampEmbed}
-          ${resourceLink}
-          ${item.description ? `<p>${escapeHTML(item.description).replace(/\n/g, '<br>')}</p>` : ''}
-          ${galleryBlock}
-          ${txtBlock}
-          ${relatedBlock}
-        `;
+        const venueLink = item.venue_url ? linksHTML([{ url: item.venue_url, label: item.venue_url }]) : '';
+        const resourceLink = !embed && item.url && !item.venue_url
+          ? linksHTML([{ url: item.url, label: 'open →' }]) : '';
+        const txt = item.txt ? `<section class="speaker-layout">
+          <h3 class="overlay-section-title">Speaker layout</h3>
+          <textarea readonly aria-label="Speaker layout">${escapeHTML(item.txt)}</textarea>
+          <button type="button" class="text-button" data-download-id="${escapeHTML(item.id)}" data-filename="${escapeHTML(item.filename || item.id + '.txt')}">Download .txt</button>
+        </section>` : '';
+        content.innerHTML = `${articleHeader(item, [item.location, item.speakers, item.date ? 'mapped ' + item.date : ''])}
+          <div class="article-prose">${venueLink}${resourceLink}${embed}${renderRichText(item.description)}</div>
+          ${item.gallery?.length ? galleryHTML(item.gallery) : mainImage}
+          ${txt}${relatedBlock}`;
         return;
       }
 
-      // FABRICATION LAYOUT
+      // Fabrication: retain the existing JSON fields and field notes.
       const components = [
-        ...(item.components || []),
-        ...(item.components_tx || []),
-        ...(item.components_rx || [])
+        ...(item.components || []), ...(item.components_tx || []), ...(item.components_rx || [])
       ];
-
-      const componentBlock = components.length ? `
-        <div class="overlay-section-title">Components</div>
-        <ul style="padding-left:20px; margin-bottom:1.5em;">
-          ${components.map(c => `<li>${escapeHTML(c)}</li>`).join('')}
-        </ul>
-      ` : '';
-
-      const effectsBlock = (item.effects || []).length ? `
-        <ul style="padding-left:20px; margin-bottom:14px;">
-          ${item.effects.map(effect => `
-            <li style="margin-bottom:12px;">
-              <strong>${escapeHTML(effect.name)}:</strong><br>
-              ${escapeHTML(effect.description).replace(/\n/g, '<br>')}
-            </li>
-          `).join('')}
-        </ul>
-      ` : '';
-
-      const diagramBlock = item.diagram ? `
-  <div style="margin:2em 0;">
-    <div class="overlay-section-title">Signal Flow Diagram</div>
-    <img
-      src="${escapeHTML(item.diagram)}"
-      style="width:100%; max-width:600px; height:auto; display:block;"
-      loading="lazy"
-      alt="Signal flow diagram"
-    >
-  </div>
-` : '';
-
-      const signalFlowBlock = item.signal_flow ? `
-  <div class="overlay-section-title">Signal Flow</div>
-  <p>${escapeHTML(item.signal_flow).replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</p>
-` : '';
-
-      const synthBlock = item.synth_engine ? `
-  <div class="overlay-section-title">Synth Engine</div>
-  <p>${escapeHTML(item.synth_engine).replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</p>
-` : '';
-
-      const futureBlock = item.future ? `
-        <div class="overlay-section-title">Next Steps</div>
-        <p>${escapeHTML(item.future).replace(/\n/g, '<br>')}</p>
-      ` : '';
-
-      const inUseBlock = item.in_use ? `
-  <div class="overlay-section-title">In Use</div>
-<p>${escapeHTML(item.in_use).replace(/\n\n/g, '<br>').replace(/\n/g, ' ')}</p>
-` : '';
-
-      const fieldNotesBlock = (item.field_notes || []).length ? `
-  <div class="overlay-section-title">Field Notes</div>
-  <div class="field-notes">
-    ${item.field_notes.map(note => `
-      <div class="field-note">
-        <div class="field-note-date">${escapeHTML(note.date || '')}</div>
-        <div class="field-note-text">${escapeHTML(note.text || '')}</div>
-      </div>
-    `).join('')}
-  </div>
-` : '';
-
-      const linksBlock = (item.links || []).length ? `
-        <div style="margin-bottom:1.5em;">
-          ${item.links.map(l => `<a href="${escapeHTML(l.url)}" target="_blank" style="display:block; margin-bottom:8px; font-size:13px;">${escapeHTML(l.label)}</a>`).join('')}
-        </div>
-      ` : '';
-
-      const galleryBlock = (item.gallery || []).length ? `
-  <div style="margin-top:2em; max-width:700px;">
-    <div class="overlay-section-title" style="margin-top:0;">WIP Pictures</div>
-
-    <div style="
-      width:100%;
-      height:420px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:rgba(0,0,0,0.04);
-      overflow:hidden;
-    ">
-      <img
-        id="gallery-focus"
-        src="${item.gallery[0]}"
-        style="
-          max-width:100%;
-          max-height:100%;
-          width:auto;
-          height:auto;
-          object-fit:contain;
-          display:block;
-        "
-      >
-    </div>
-
-    <div style="
-      display:flex;
-      gap:6px;
-      flex-wrap:wrap;
-      margin-top:8px;
-    ">
-      ${item.gallery.map(img => `
-        <img
-          src="${img}"
-          onclick="setGalleryFocus('${img}')"
-          style="
-            width:72px;
-            height:52px;
-            object-fit:cover;
-            cursor:pointer;
-            opacity:0.55;
-            transition:opacity 0.15s;
-          "
-          onmouseover="this.style.opacity=1"
-          onmouseout="this.style.opacity=0.55"
-        >
-      `).join('')}
-    </div>
-  </div>
-` : '';
-
-      const mainImage = item.main_image
-        ? `<img src="${item.main_image}" class="overlay-media" loading="lazy">`
-        : '';
-
-      content.innerHTML = `
-        <h2>${escapeHTML(item.title || '')}</h2>
-        <div style="font-size:15px; color:#bbb; margin-bottom:0.5em;">${escapeHTML(item.type || '')} · ${formatItemDate(item)}</div>
-        ${linksBlock}
-        <div style="margin-bottom:1.5em;"></div>
+      const componentBlock = components.length ? `<h3 class="overlay-section-title">Components</h3><ul>${components.map(c => `<li>${escapeHTML(c)}</li>`).join('')}</ul>` : '';
+      const toolsBlock = Array.isArray(item.tools) && item.tools.length ? `<h3 class="overlay-section-title">Tools</h3><ul>${item.tools.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>` : '';
+      const effectsBlock = item.effects?.length ? `<h3 class="overlay-section-title">Effects</h3><ul>${item.effects.map(effect => `<li><strong>${escapeHTML(effect.name)}</strong><br>${escapeHTML(effect.description).replace(/\n/g, '<br>')}</li>`).join('')}</ul>` : '';
+      const diagramBlock = item.diagram ? `<h3 class="overlay-section-title">Signal flow diagram</h3><img src="${escapeHTML(item.diagram)}" class="overlay-media" alt="Signal flow diagram" loading="lazy">` : '';
+      const fieldNotesBlock = item.field_notes?.length ? `<h3 class="overlay-section-title">Field notes</h3>
+        <div class="field-notes">${item.field_notes.map(note => `<div class="field-note">
+          <div class="field-note-date">${escapeHTML(note.date || '')}</div>
+          <div class="field-note-text">${escapeHTML(note.text || '')}</div>
+        </div>`).join('')}</div>` : '';
+      const prose = `${renderRichText(item.short_description)}
+        ${diagramBlock}
+        ${sectionText('Signal flow', item.signal_flow)}
+        ${effectsBlock}
+        ${sectionText('Synth engine', item.synth_engine)}
+        ${renderRichText(item.description_after)}
+        ${sectionText('Reason for making', item.back_story)}`;
+      const aside = componentBlock + toolsBlock;
+      content.innerHTML = `${articleHeader(item)}
+        ${linksHTML(item.links)}
         ${mainImage}
-
-${item.short_description ? `<p>${escapeHTML(item.short_description).replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</p>` : ''}
-
-${diagramBlock}
-
-${signalFlowBlock}
-
-${(item.effects || []).length ? `<div class="overlay-section-title">Effects</div>` : ''}
-${effectsBlock}
-
-${synthBlock}
-
-${item.description_after ? `<p>${escapeHTML(item.description_after).replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</p>` : ''}
-${item.back_story ? `
-  <div class="overlay-section-title">Reason for Making</div>
-<p>${escapeHTML(item.back_story).replace(/\n\n/g, '<br>').replace(/\n/g, ' ')}</p>
-` : ''}
-
-${componentBlock}
-
-${galleryBlock}
-
-${inUseBlock}
-
-${fieldNotesBlock}
-
-${futureBlock}
-
-${relatedBlock}
-      `;
+        ${aside ? `<div class="article-layout"><div class="article-prose">${prose}</div><aside class="article-aside">${aside}</aside></div>` : `<div class="article-prose">${prose}</div>`}
+        ${galleryHTML(item.gallery, 'WIP Pictures')}
+        <div class="article-prose">${sectionText('In use', item.in_use)}${fieldNotesBlock}${sectionText('Next steps', item.future)}</div>
+        ${relatedBlock}`;
     }
 
-    function closeOverlay() {
+    function renderBioOverlay() {
+      if (!biographyData) return;
+      const bio = (biographyData.bio || []).map(renderRichText).join('');
+      const statement = (biographyData.statement || []).map(renderRichText).join('');
+      const photo = biographyData.photo ? `<img class="bio-photo" src="${escapeHTML(biographyData.photo)}" alt="MAYSUN">` : '';
+      content.innerHTML = `<h2>Biography</h2>
+        <div class="article-layout">
+          <div class="article-prose">${bio}</div>
+          <aside>${photo}</aside>
+        </div>
+        <h2>Artist statement</h2>
+        <div class="article-prose">${statement}</div>
+        <div class="overlay-icons">
+          <a href="https://www.instagram.com/maysun.music/" target="_blank" rel="noopener noreferrer"><img src="assets/images/logos/ig_logo.png" alt="Instagram"></a>
+          <a href="https://maysunmusic.bandcamp.com/" target="_blank" rel="noopener noreferrer"><img src="assets/images/logos/bc_logo.png" alt="Bandcamp"></a>
+          <a href="https://www.youtube.com/@MAYSUNmusic" target="_blank" rel="noopener noreferrer"><img src="assets/images/logos/yt_logo.png" alt="YouTube"></a>
+        </div>`;
+    }
+
+    function overlayItems() {
+      const visible = currentDisplayedItems.filter(isOverlayItem);
+      return visible.some(item => item.id === currentOverlayItemId) ? visible : allItems.filter(isOverlayItem);
+    }
+
+    function updateOverlayNav() {
+      const items = overlayItems();
+      const index = items.findIndex(i => i.id === currentOverlayItemId);
+      document.getElementById('overlay-prev').disabled = index <= 0;
+      document.getElementById('overlay-next').disabled = index < 0 || index >= items.length - 1;
+    }
+
+    function navigateOverlay(direction) {
+      if (!currentOverlayItemId) return;
+      const items = overlayItems();
+      const index = items.findIndex(i => i.id === currentOverlayItemId);
+      const next = items[index + direction];
+      if (index >= 0 && next) openOverlay('item/' + next.id);
+    }
+
+    function setPageInert(value) {
+      for (const id of ['sticky-top', 'items-wrap', 'site-footer']) {
+        document.getElementById(id).inert = value;
+      }
+    }
+
+    function openOverlay(key, writeHistory = true) {
+      if (!key) return;
+      const id = key.startsWith('item/') ? key.slice(5) : null;
+      const item = id ? allItems.find(i => i.id === id) : null;
+      if (id && !item) return;
+      if (item && !isOverlayItem(item)) {
+        const url = itemHref(item);
+        if (url) window.location.href = url;
+        return;
+      }
+      if (!id && !['shows', 'bio', 'contact'].includes(key)) return;
+      if (!currentOverlayKey) lastFocusedElement = document.activeElement;
+      currentOverlayKey = key;
+      currentOverlayItemId = id;
+      document.getElementById('overlay-backdrop').classList.add('visible');
+      panel.style.display = 'block';
+      document.getElementById('overlay-close').style.display = 'block';
+      document.getElementById('overlay-nav').style.display = id ? 'flex' : 'none';
+      document.body.style.overflow = 'hidden';
+      setPageInert(true);
+      if (writeHistory && window.location.hash !== '#' + key) history.pushState({ overlay: key }, '', '#' + key);
+      if (key === 'shows') {
+        renderShowsOverlay();
+        document.title = 'Shows · MAYSUN';
+      } else if (key === 'bio') {
+        renderBioOverlay();
+        document.title = 'Biography · MAYSUN';
+      } else if (key === 'contact') {
+        content.innerHTML = overlayContents.contact;
+        document.title = 'Contact · MAYSUN';
+      } else {
+        renderItemOverlay(id);
+        document.title = item.title + ' · MAYSUN';
+      }
+      panel.scrollTop = 0;
+      panel.focus({ preventScroll: true });
+      updateOverlayNav();
+    }
+
+    function closeOverlay(writeHistory = true) {
+      if (!currentOverlayKey) return;
+      currentOverlayKey = null;
+      currentOverlayItemId = null;
       document.getElementById('overlay-backdrop').classList.remove('visible');
-      document.getElementById('overlay-panel').style.display = 'none';
+      panel.style.display = 'none';
       document.getElementById('overlay-close').style.display = 'none';
       document.getElementById('overlay-nav').style.display = 'none';
       document.body.style.overflow = '';
-      history.pushState({}, '', window.location.pathname);
+      setPageInert(false);
+      content.replaceChildren();
       document.title = 'MAYSUN';
-      currentOverlayItemId = null;
+      if (writeHistory) history.pushState({}, '', window.location.pathname + window.location.search);
+      if (lastFocusedElement?.isConnected) lastFocusedElement.focus({ preventScroll: true });
+      lastFocusedElement = null;
     }
 
-    function resetAll() {
-      activeSection = null;
-      updateColorMode(null);
-      document.querySelectorAll('.nav-item.filter').forEach(c => c.classList.remove('active'));
-      document.getElementById('search-input').value = '';
-      renderItems(allItems, '');
-      buildSimilarityMap();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (bioTimeout) { clearTimeout(bioTimeout); bioTimeout = null; }
-      const panel = document.getElementById('info-content');
-      panel.style.transition = 'opacity 0.3s ease';
-      panel.style.opacity = 0;
-      setTimeout(() => {
-        renderDefaultInfo();
-        panel.style.transition = 'opacity 8s ease';
-        panel.style.opacity = 1;
-      }, 300);
+    function syncOverlayFromURL() {
+      let key = window.location.hash.slice(1);
+      try { key = decodeURIComponent(key); } catch { /* retain original hash */ }
+      if (key === currentOverlayKey) return;
+      if (key) openOverlay(key, false);
+      else closeOverlay(false);
     }
 
     document.addEventListener('click', e => {
-      if (e.target.id === 'overlay-backdrop') closeOverlay();
-    });
-
-
-    document.addEventListener('keydown', e => {
-      if (!currentOverlayItemId) return;
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-
-      const overlayItems = currentDisplayedItems.filter(item =>
-        item.section === 'fabrication' ||
-        item.section === 'albums' ||
-        // item.section === 'story' ||
-        item.section === 'resources'
-      );
-
-      const idx = overlayItems.findIndex(i => i.id === currentOverlayItemId);
-      if (idx === -1) return;
-
-      const nextIdx = e.key === 'ArrowRight' ? idx + 1 : idx - 1;
-      if (nextIdx < 0 || nextIdx >= overlayItems.length) return;
-
-      openOverlay('item/' + overlayItems[nextIdx].id);
-    });
-
-    function restoreBio() {
-      if (bioTimeout) { clearTimeout(bioTimeout); bioTimeout = null; }
-      const panel = document.getElementById('info-content');
-      panel.style.transition = 'opacity 0.3s ease';
-      panel.style.opacity = 0;
-      setTimeout(() => {
-        renderDefaultInfo();
-        panel.style.transition = 'opacity 8s ease';
-        panel.style.opacity = 1;
-      }, 300);
-    }
-
-    document.getElementById('items-wrap').addEventListener('click', e => {
-      if (!e.target.closest('.grid-item')) restoreBio();
-    });
-
-    document.getElementById('info-panel').addEventListener('click', () => {
-      restoreBio();
-    });
-
-    const hash = window.location.hash.slice(1);
-
-    window.addEventListener('popstate', e => {
-      if (e.state?.overlay) openOverlay(e.state.overlay);
-      else closeOverlay();
-    });
-
-    function updateColorMode(section) {
-      if (section === 'fabrication' || section === 'resources') {
-        document.body.classList.add('material-mode');
-      } else {
-        document.body.classList.remove('material-mode');
-      }
-    }
-
-    function updateLayoutMode() {
-      if (window.innerWidth <= 640) {
-        document.body.classList.add('no-info-panel');
-      } else {
-        document.body.classList.remove('no-info-panel');
-      }
-    }
-
-    updateLayoutMode();
-    window.addEventListener('resize', updateLayoutMode);
-
-
-    // ── MINI MAP CONNECTING LINES ──────────────────────────
-    const mapCanvas = document.createElement('canvas');
-    mapCanvas.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:4999;';
-    document.body.appendChild(mapCanvas);
-    const mapCtx = mapCanvas.getContext('2d');
-
-    let mouseX = -1000, mouseY = -1000;
-
-    function resizeCanvas() {
-      mapCanvas.width = window.innerWidth;
-      mapCanvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    document.addEventListener('mousemove', e => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
-
-    function getSquareCenter(sq) {
-      const rect = sq.getBoundingClientRect();
-      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-    }
-
-    function drawMapLines() {
-      mapCtx.clearRect(0, 0, mapCanvas.width, mapCanvas.height);
-
-      const activeSquares = [];
-      const relatedSquares = [];
-
-      miniMap.forEach(sq => {
-        if (sq.classList.contains('active')) activeSquares.push(sq);
-        else if (sq.classList.contains('related')) relatedSquares.push(sq);
-      });
-
-      if (activeSquares.length === 0) {
-        requestAnimationFrame(drawMapLines);
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest('a[data-overlay], a.overlay-link');
+      if (link) {
+        e.preventDefault();
+        openOverlay(link.dataset.overlay || link.hash.slice(1));
         return;
       }
-
-      const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim();
-
-      const active = activeSquares[0];
-
-      if (active) {
-        const { x: ax, y: ay } = getSquareCenter(active);
-
-        relatedSquares.forEach(sq => {
-          const { x, y } = getSquareCenter(sq);
-
-          mapCtx.beginPath();
-          mapCtx.moveTo(ax, ay);
-          mapCtx.lineTo(x, y);
-          mapCtx.strokeStyle = 'rgba(255,255,100,0.35)';
-          mapCtx.lineWidth = 0.18;
-          mapCtx.stroke();
-        });
+      const thumb = e.target.closest('.gallery-thumb');
+      if (thumb) setGalleryFocus(thumb.dataset.src, thumb);
+      const dl = e.target.closest('[data-download-id]');
+      if (dl) downloadTxt(dl.dataset.downloadId, dl.dataset.filename);
+    });
+    document.getElementById('overlay-backdrop').addEventListener('click', () => closeOverlay());
+    document.getElementById('overlay-close').addEventListener('click', () => closeOverlay());
+    document.getElementById('overlay-prev').addEventListener('click', () => navigateOverlay(-1));
+    document.getElementById('overlay-next').addEventListener('click', () => navigateOverlay(1));
+    window.addEventListener('popstate', syncOverlayFromURL);
+    window.addEventListener('hashchange', syncOverlayFromURL);
+    document.addEventListener('keydown', e => {
+      if (!currentOverlayKey) return;
+      if (e.key === 'Escape') {
+        closeOverlay();
+        return;
       }
-
-      requestAnimationFrame(drawMapLines);
-    }
-
-    drawMapLines();
-
+      if (e.key === 'Tab') {
+        const selector = 'a[href], button:not([disabled]), textarea, input, iframe';
+        const focusable = Array.from(document.querySelectorAll('#overlay-panel ' + selector.split(', ').join(', #overlay-panel ') + ', #overlay-nav button:not([disabled]), #overlay-close'))
+          .filter(el => el.getClientRects().length);
+        if (focusable.length) {
+          const first = focusable[0];
+          const last = focusable.at(-1);
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+            e.preventDefault(); last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault(); first.focus();
+          }
+        }
+      }
+      if (!currentOverlayItemId || ['INPUT', 'TEXTAREA', 'IFRAME'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        navigateOverlay(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
   </script>
-  <div id="overlay-nav">⬅ ⮕ keys to navigate</div>
-  <span id="overlay-close" onclick="closeOverlay()">✕</span>
-  <div id="overlay-backdrop"></div>
-  <div id="overlay-panel">
-    <div id="overlay-content"></div>
-  </div>
-
 </body>
+
+</html>
