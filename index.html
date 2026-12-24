@@ -941,6 +941,33 @@
       }
     }
 
+    .grid-item-story.grid-item-text .grid-item-link {
+      display: flex;
+      flex-direction: column;
+      aspect-ratio: 1 / 1;
+      padding: 12px;
+      background: color-mix(in srgb, var(--color-bg) 90%, black);
+    }
+
+    .grid-item-story .grid-item-excerpt {
+      font-size: 12px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .grid-item-story.grid-item-text .grid-item-type {
+      margin-top: auto;
+    }
+
+    .read-more {
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     @media (max-width: 350px) {
       #mini-map-container {
         width: 75px;
@@ -1150,8 +1177,9 @@
       // Controlled randomness: assign widths once, rather than re-randomizing when searching.
       const r = Math.random();
       const textOnly = !imageSource(item);
-      const span = textOnly ? (r < .55 ? 4 : 5) :
-        (r < .5 ? 2 : 3);
+      const span = textOnly && item.section !== 'story'
+        ? (r < .55 ? 4 : 5)
+        : (r < .5 ? 2 : 3);
       const sizes = {
         span,
         tablet: Math.min(span, 4),
@@ -1244,8 +1272,9 @@
       const thumb = imageSource(item);
       const title = item.title || '';
       const sizes = chooseSizes(item);
-      el.className = 'grid-item' + (thumb ? '' : ' grid-item-text');
-      el.dataset.id = item.id;
+      el.className = 'grid-item'
+        + (thumb ? '' : ' grid-item-text')
+        + (item.section === 'story' ? ' grid-item-story' : ''); el.dataset.id = item.id;
       el.style.setProperty('--span', sizes.span);
       el.style.setProperty('--span-tablet', sizes.tablet);
       el.style.setProperty('--span-mobile', sizes.mobile);
