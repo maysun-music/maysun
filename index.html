@@ -1514,8 +1514,8 @@
       const rowsPerBand = Math.max(3, Math.round(Math.sqrt(allItems.length / 8)));
       const groups = new Map();
 
-      // allItems is newest first; the map reads oldest to newest, left to right.
-      [...allItems].reverse().forEach(item => {
+      // Newest at top left, oldest at bottom right.
+      allItems.forEach(item => {
         const year = Number(item.year);
         const label = year >= 1990 && year <= 2015
           ? '1990–2015'
@@ -1559,16 +1559,28 @@
       let bandY = 0;
       bands.forEach((band, bandIndex) => {
         let clusterX = 0;
+
+        const gap = band.length > 1
+          ? clusterGap + (width - bandWidth(band)) / (band.length - 1)
+          : clusterGap;
+
         band.forEach(cluster => {
           cluster.items.forEach((item, i) => {
             const x = clusterX + step / 2 + (i % cluster.columns) * step;
-            const y = bandY + step / 2 + Math.floor(i / cluster.columns) * step;
+            const row = Math.floor(i / cluster.columns);
+
+            const y = bandIndex === 0
+              ? bandY + step / 2 + row * step
+              : bandY + heights[bandIndex] - step / 2 - row * step;
+
             const circle = svgElement('circle', { cx: x, cy: y, r: 2.45, class: 'mini-node' });
             miniMap.set(item.id, { circle, x, y, year: String(item.year || ''), cluster: cluster.label });
             matrix.appendChild(circle);
           });
-          clusterX += cluster.width + clusterGap;
+
+          clusterX += cluster.width + gap;
         });
+
         bandY += heights[bandIndex] + bandGap;
       });
 
