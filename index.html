@@ -1721,6 +1721,7 @@
           : `${Math.min(...years)}–${Math.max(...years)}`)
         : '';
       yearNote.textContent = matrixYearRange;
+      yearNote.style.visibility = 'hidden';
       matrix.setAttribute('aria-label', ['Relationship matrix', matrixYearRange].filter(Boolean).join(', '));
     }
 
@@ -1783,7 +1784,7 @@
       const yearNote = document.getElementById('mini-map-year');
 
       if (!active) {
-        yearNote.textContent = matrixYearRange;
+        yearNote.style.visibility = 'hidden';
         return;
       }
       active.circle.classList.add('active');
@@ -1791,6 +1792,7 @@
       const top = matrixConnections(id);
 
       writeMatrixYears(yearNote, active, top);
+      yearNote.style.visibility = 'visible';
 
       top.forEach(([relatedId]) => {
         const related = miniMap.get(relatedId);
