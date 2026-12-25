@@ -8,10 +8,7 @@
     "month": 7,
     "published_date": "2024-07-19",
     "tags": [
-      "live session",
-      "improvisation",
-      "collaboration",
-      "performance"
+      "improvisation"
     ],
     "media": {
       "youtube": [
@@ -28,11 +25,7 @@
     "year": 2024,
     "year_approximate": true,
     "tags": [
-      "live session",
-      "improvisation",
-      "collaboration",
-      "performance",
-      "banff"
+      "improvisation"
     ],
     "media": {
       "youtube": [
@@ -49,11 +42,7 @@
     "year": 2024,
     "year_approximate": true,
     "tags": [
-      "live session",
-      "improvisation",
-      "collaboration",
-      "performance",
-      "banff"
+      "improvisation"
     ],
     "media": {
       "youtube": [
@@ -69,10 +58,7 @@
     "section": "process",
     "year": 2023,
     "year_approximate": true,
-    "tags": [
-      "live session",
-      "performance"
-    ],
+    "tags": [],
     "media": {
       "youtube": [
         "XjjEAJj_j3E"
@@ -87,10 +73,7 @@
     "section": "process",
     "year": 2023,
     "year_approximate": true,
-    "tags": [
-      "live session",
-      "performance"
-    ],
+    "tags": [],
     "media": {
       "youtube": [
         "4x7AtDdCoVM"
@@ -105,10 +88,7 @@
     "section": "process",
     "year": 2023,
     "year_approximate": true,
-    "tags": [
-      "live session",
-      "performance"
-    ],
+    "tags": [],
     "media": {
       "youtube": [
         "uIurpJRK-dE"
@@ -125,9 +105,8 @@
     "month": 11,
     "published_date": "2022-11-04",
     "tags": [
-      "sound exploration",
-      "microgranny",
-      "synthesis"
+      "synthesis",
+      "sampling"
     ],
     "media": {
       "youtube": [
@@ -144,8 +123,7 @@
     "year": 2022,
     "year_approximate": true,
     "tags": [
-      "modular synth",
-      "performance"
+      "modular"
     ],
     "media": {
       "youtube": [
@@ -163,9 +141,8 @@
     "month": 11,
     "published_date": "2021-11-06",
     "tags": [
-      "sound exploration",
-      "synthesis",
-      "rample"
+      "sampling",
+      "synthesis"
     ],
     "media": {
       "youtube": [
@@ -182,11 +159,9 @@
     "year": 2020,
     "year_approximate": true,
     "tags": [
-      "night improv",
       "improvisation",
       "drums",
-      "rample",
-      "performance"
+      "modular"
     ],
     "media": {
       "youtube": [
@@ -203,10 +178,8 @@
     "year": 2018,
     "year_approximate": true,
     "tags": [
-      "night improv",
       "improvisation",
-      "morfbeats",
-      "performance"
+      "percussion"
     ],
     "media": {
       "youtube": [
@@ -223,11 +196,9 @@
     "year": 2018,
     "year_approximate": true,
     "tags": [
-      "night improv",
       "improvisation",
-      "mother 32",
-      "morfbeats",
-      "performance"
+      "modular",
+      "percussion"
     ],
     "media": {
       "youtube": [
@@ -244,10 +215,8 @@
     "year": 2018,
     "year_approximate": true,
     "tags": [
-      "night improv",
       "improvisation",
-      "morfbeats",
-      "performance"
+      "percussion"
     ],
     "media": {
       "youtube": [
@@ -264,10 +233,8 @@
     "year": 2017,
     "year_approximate": true,
     "tags": [
-      "night improv",
       "improvisation",
-      "morfbeats",
-      "performance"
+      "percussion"
     ],
     "media": {
       "youtube": [
@@ -284,10 +251,7 @@
     "year": 2017,
     "year_approximate": true,
     "tags": [
-      "night improv",
-      "improvisation",
-      "visuals",
-      "performance"
+      "improvisation"
     ],
     "media": {
       "youtube": [
@@ -303,10 +267,7 @@
     "section": "process",
     "year": 2017,
     "year_approximate": true,
-    "tags": [
-      "live session",
-      "performance"
-    ],
+    "tags": [],
     "media": {
       "youtube": [
         "uDrSZDB09S4"

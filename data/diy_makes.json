@@ -9,8 +9,7 @@
     "section": "fabrication",
     "main_image": "assets/images/diy_devices/speakon_box/main_speakonbox_1600w.jpg",
     "tags": [
-      "diy",
-      "utility"
+      "amplification"
     ],
     "thumb": "assets/images/diy_devices/speakon_box/main_speakonbox_400w.jpg",
     "back_story": [],
@@ -44,6 +43,11 @@
     "month": 12,
     "url": "cycl_v2.html",
     "section": "fabrication",
+    "tags": [
+      "granular",
+      "microcontroller",
+      "synthesis"
+    ],
     "main_image": "assets/images/diy_devices/cyclv2/main_cycl_v2_1600w.jpg",
     "thumb": "assets/images/diy_devices/cyclv2/main_cycl_v2_400w.jpg",
     "short_description": "CYCL V2 is the second iteration of CYCL, a standalone granular synthesizer and real-time audio processing instrument with an integrated microphone and auxiliary audio input.\n\nThis version distributes stereo audio processing across two Daisy Seed microcontrollers, with an emphasis on playability, simultaneous processing and continuous sound manipulation.",
@@ -70,7 +74,9 @@
     "url": "tap_dance_trigger_midi.html",
     "section": "fabrication",
     "tags": [
-      "diy"
+      "midi",
+      "microcontroller",
+      "interactive"
     ],
     "main_image": "assets/images/diy_devices/tap_triggers/main_tap-trigger_1600w.jpg",
     "thumb": "assets/images/diy_devices/tap_triggers/main_tap-trigger_400w.jpg",
@@ -113,6 +119,10 @@
     "month": 5,
     "url": "bigknob_hc1.html",
     "section": "fabrication",
+    "tags": [
+      "dante",
+      "signal-routing"
+    ],
     "main_image": "assets/images/diy_devices/bigknob_hc1/main_bigknob_1600w.jpg",
     "thumb": "assets/images/diy_devices/bigknob_hc1/main_bigknob_400w.jpg",
     "short_description": "A modified Mackie Passive Big Knob with an integrated DIYRE HC1 headphone amplifier.\n\nBuilt as a compact monitoring and routing utility for my home Dante setup, allowing speaker and headphone monitoring without dedicating additional Dante outputs.\n\nThe HC1 is mounted directly inside the Big Knob enclosure, with an added power switch, barrel connector, side-mounted headphone output, independent headphone volume control, and extended LED and potentiometer.\n\nThe headphone output remains independant from Mackie outputs A/B.",
@@ -143,6 +153,10 @@
     "month": 5,
     "url": "euroblock_snake_qr1.html",
     "section": "fabrication",
+    "tags": [
+      "dante",
+      "signal-routing"
+    ],
     "main_image": "assets/images/diy_devices/euroblock_snake_qr1/main_euroblock_snake_qr1_1600w.jpg",
     "thumb": "assets/images/diy_devices/euroblock_snake_qr1/main_euroblock_snake_qr1_400w.jpg",
     "short_description": "An 8-channel passive snake converting euroblock connections from a Xilica Solaro QR1 into more performance-friendly 1/4\" TRS connectors.\n\nBuilt for live use of a QR1 fitted with 4-input and 4-output analog Dante cards.",
@@ -184,6 +198,12 @@
     "month": 2,
     "url": "dls.html",
     "section": "fabrication",
+    "tags": [
+      "spatial-audio",
+      "cyclical-processing",
+      "feedback",
+      "signal-routing"
+    ],
     "main_image": "assets/images/diy_devices/dls/main_dls_1600w.jpg",
     "thumb": "assets/images/diy_devices/dls/main_dls_400w.jpg",
     "short_description": "Listener System is a portable spatial performance instrument composed of a wireless controller and multiple Listeners. The controller sends states, processing instructions, or sequences wirelessly to each Listener. It transmits no audio.\n\nEach Listener runs two processors. One receives the control signal, the other captures and processes audio locally. The Listeners do not share a sound source. Each one hears the room from its own perspective.\n\nBecause each Listener captures sound from a different point of view, none of them receive the exact same signal. At the same time, because they occupy the same architectural space, they respond to the same sonic environment. What is distributed is not the sound itself, but the processing. This creates the perception of sound moving through space.\n\nBy placing Listeners across a room or between connected spaces, architecture becomes part of the signal path.\n\nOne Listener or many. The system is scalable and portable.",
@@ -229,6 +249,11 @@
     "month": 4,
     "url": "amp_board.html",
     "section": "fabrication",
+    "tags": [
+      "spatial-audio",
+      "dante",
+      "amplification"
+    ],
     "main_image": "assets/images/diy_devices/amp_board/main_amp_1600w.jpg",
     "thumb": "assets/images/diy_devices/amp_board/main_amp_400w.jpg",
     "short_description": "6-channel amp board built for a home spatial audio setup. Powers six Realistic Minimus 7 speakers from a shared 24V PSU, converting balanced 1/4\" inputs to unbalanced. Open layout on a wooden base with elevated acrylic panel for airflow and mounting.",
@@ -255,6 +280,10 @@
     "month": 2,
     "url": "euroblock_snake.html",
     "section": "fabrication",
+    "tags": [
+      "dante",
+      "signal-routing"
+    ],
     "main_image": "assets/images/diy_devices/euroblock_snake/main_euroblock_snake_1600w.jpg",
     "thumb": "assets/images/diy_devices/euroblock_snake/main_euroblock_snake_400w.jpg",
     "short_description": "A 16-channel passive snake box converting 1/4\" TRS to 3.5mm euroblock.\n\nBuilt to interface AV equipment with musician-friendly connectors.\n\nThe format allows flexible routing. It can be used as 8 inputs / 8 outputs, or any combination depending on the system.\n\nDesigned for use with a home Dante setup",
@@ -278,12 +307,7 @@
     "month": 4,
     "url": "fume_extractor.html",
     "section": "fabrication",
-    "tags": [
-      "fabrication",
-      "utilities",
-      "diy",
-      "workspace"
-    ],
+    "tags": [],
     "relations": [
       ""
     ],
@@ -323,6 +347,10 @@
     "month": 3,
     "url": "pizzarat.html",
     "section": "fabrication",
+    "tags": [
+      "distortion",
+      "sound-design"
+    ],
     "main_image": "assets/images/diy_devices/pizzarat/main_pizzarat_1500h.jpg",
     "short_description": "If you're anything like us, every time you hear the magical crunch of train announcements in the NYC subway system, you think to yourself, “dang, I wish I could get that sweet sweet tone on my drums, bass, and vocals.” After multiple hours of meticulous research and modeling, we believe we have finally captured the true sonic essence of the MTA in an audio plugin. Don't believe us? Well, it's free, so... uhh... ok!\n\nPick your train line, adjust pizza toastiness, grab the bar, poke the rat.\n\nMade by Luke Nash, Jack Tipper and Etienne Mason.",
     "back_story": "I was in the subway listening to announcement speakers distort beyond intelligibility. I posted “someone should make an MTA distortion plugin” with a video.\n\nJack Tipper replied right away: “let’s make this for april fools lmao.”\n\nLuke Nash joined and we made it happen.",
@@ -354,6 +382,12 @@
     "month": 1,
     "url": "cycl.html",
     "section": "fabrication",
+    "tags": [
+      "granular",
+      "microcontroller",
+      "feedback",
+      "cyclical-processing"
+    ],
     "main_image": "assets/images/diy_devices/cycl/main_synth_1600w.jpg",
     "thumb": "assets/images/diy_devices/cycl/main_synth_400w.jpg",
     "short_description": "CYCL V1 is a self-contained instrument that captures and processes surrounding sound in real time. Its built-in microphone picks up musicians, audience activity, room acoustics, and even the mechanical sounds of its own controls.\n\nThe instrument continuously transforms these sounds through granular processing, rhythmic repetition, feedback, synthesis, and looping. Processed audio can be captured and returned through the signal chain, creating successive generations of sound derived from the original environment.\n\nThe instrument was designed to make this process portable and immediate, allowing complex sound processing and interaction with physical space without requiring a computer or external equipment.",
@@ -567,6 +601,12 @@
     "month": 5,
     "url": "node-1.html",
     "section": "fabrication",
+    "tags": [
+      "granular",
+      "feedback",
+      "microcontroller",
+      "cyclical-processing"
+    ],
     "main_image": "assets/images/diy_devices/node-1/main_node1_1600w.jpg",
     "thumb": "assets/images/diy_devices/node-1/main_node1_400w.jpg",
     "short_description": "Node-1 is a wall-mounted listening device. It captures ambient room sound such as voices, footsteps, and movement, and transforms it using granular textures and layered delays. It shifts through different internal states over a 30-minute cycle. A stabilizing synth voice plays slow chords that change qualities every few minutes, helping anchor the space when feedback becomes intense.",
@@ -593,12 +633,7 @@
     "month": 6,
     "url": "foreverbook.html",
     "section": "fabrication",
-    "tags": [
-      "writing",
-      "story",
-      "life",
-      "process"
-    ],
+    "tags": [],
     "relations": [],
     "main_image": "assets/images/diy_devices/book/main_book_360w.jpg",
     "short_description": "A physical edition of FOREVER IN SOUND, chapters 1–55. 102 pages. Edition of 4.",
@@ -620,11 +655,10 @@
     "url": "cymbal_controller.html",
     "section": "fabrication",
     "tags": [
-      "electronics",
-      "fabrication",
       "cymbal",
-      "performance",
-      "diy"
+      "midi",
+      "interactive",
+      "microcontroller"
     ],
     "relations": [
       "steel_cymbals"
@@ -663,10 +697,9 @@
     "url": "steelcymbals.html",
     "section": "fabrication",
     "tags": [
-      "drums",
-      "fabrication",
-      "steel",
-      "cymbal"
+      "cymbal",
+      "percussion",
+      "sound-design"
     ],
     "relations": [
       "cymbal_controller"

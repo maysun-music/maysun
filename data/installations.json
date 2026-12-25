@@ -11,7 +11,11 @@
     "thumb": "assets/images/thumbs/tift_2025_thumb.jpg",
     "main_image": "assets/images/thumbs/tift_2025_thumb.jpg",
     "url": "tift_2025.html",
-    "tags": [],
+    "tags": [
+      "interactive",
+      "microcontroller",
+      "spatial-audio"
+    ],
     "relations": [],
     "images": []
   },
@@ -25,7 +29,11 @@
     "thumb": "assets/images/thumbs/banff_3024_thumb.jpg",
     "main_image": "assets/images/thumbs/banff_3024_thumb.jpg",
     "url": "banff_2024.html",
-    "tags": [],
+    "tags": [
+      "spatial-audio",
+      "binaural",
+      "cyclical-processing"
+    ],
     "relations": []
   },
   {
@@ -40,11 +48,9 @@
     "thumb": "",
     "main_image": "",
     "tags": [
-      "installation",
-      "interactive",
       "cymbal",
-      "MIDI",
-      "spatial",
+      "midi",
+      "interactive",
       "microcontroller"
     ],
     "gallery": []
@@ -62,13 +68,10 @@
     "thumb": "",
     "main_image": "",
     "tags": [
-      "installation",
-      "interactive",
       "cymbal",
-      "MIDI",
-      "spatial",
-      "binaural",
-      "field-recording"
+      "midi",
+      "interactive",
+      "binaural"
     ],
     "gallery": [],
     "links": [

@@ -7,12 +7,9 @@
     "year": "2016",
     "month": "4",
     "tags": [
-      "album",
-      "music",
       "drums",
       "cassette",
-      "field-recording",
-      "montreal"
+      "field-recording"
     ],
     "relations": [
       "the-field-of-living",
@@ -30,12 +27,10 @@
     "year": "2016",
     "month": "10",
     "tags": [
-      "album",
-      "music",
       "drums",
       "field-recording",
-      "feedback",
-      "montreal"
+      "reamping",
+      "feedback"
     ],
     "relations": [
       "all-these-are-the-days",
@@ -53,12 +48,9 @@
     "year": "2017",
     "month": "4",
     "tags": [
-      "album",
-      "music",
       "drums",
       "field-recording",
-      "synthesis",
-      "montreal"
+      "synthesis"
     ],
     "relations": [
       "all-these-are-the-days",
@@ -77,12 +69,9 @@
     "year": "2020",
     "month": "9",
     "tags": [
-      "album",
-      "music",
       "spatial-audio",
       "binaural",
-      "room",
-      "immersive"
+      "reamping"
     ],
     "relations": [
       "waiting-spaces",
@@ -100,13 +89,10 @@
     "year": "2020",
     "month": "11",
     "tags": [
-      "album",
-      "music",
       "spatial-audio",
       "binaural",
-      "piano",
-      "synthesis",
-      "immersive"
+      "modular",
+      "synthesis"
     ],
     "relations": [
       "the-after-mountain",
@@ -124,12 +110,7 @@
     "year": "2021",
     "month": "2",
     "tags": [
-      "album",
-      "music",
-      "room",
-      "spatial-audio",
-      "memory",
-      "immersive"
+      "spatial-audio"
     ],
     "relations": [
       "sun-and-ice",
@@ -149,14 +130,10 @@
     "year": "2023",
     "month": "11",
     "tags": [
-      "album",
-      "music",
-      "piano",
+      "cyclical-processing",
+      "reamping",
       "feedback",
-      "room",
-      "granular",
-      "banff",
-      "drums"
+      "granular"
     ],
     "relations": [
       "wanderlust-ii"
@@ -172,9 +149,8 @@
     "year": "2024",
     "section": "resources",
     "tags": [
-      "samples",
-      "sound-design",
-      "sounds"
+      "sampling",
+      "sound-design"
     ],
     "relations": [
       "steel_cymbals"

@@ -159,7 +159,7 @@
       line-height: 1.2;
       text-align: right;
       opacity: .72;
-      white-space: nowrap;
+      white-space: normal;
     }
 
     .mini-node {
@@ -1609,11 +1609,12 @@
           (matrixIsFiltered ? (visible ? ' filtered' : ' not-visible') : ''));
       });
       const active = miniMap.get(id);
-      const yearLabel = active ? active.cluster : matrixYearRange;
-      document.getElementById('mini-map-year').textContent = yearLabel;
-      document.getElementById('mini-map').setAttribute('aria-label',
-        ['Relationship matrix', yearLabel].filter(Boolean).join(', '));
-      if (!active) return;
+      const yearNote = document.getElementById('mini-map-year');
+
+      if (!active) {
+        yearNote.textContent = matrixYearRange;
+        return;
+      }
       active.circle.classList.add('active');
 
       const ranked = [...(similarityMap.get(id) || new Map()).entries()]
@@ -1630,6 +1631,22 @@
           if (top.length === 5) top[4] = crossYear;
           else top.push(crossYear);
         }
+      }
+
+      const activeYear = active.year || active.cluster;
+
+      const relatedYears = [...new Set(
+        top.map(([relatedId]) => miniMap.get(relatedId)?.year)
+          .filter(year => year && year !== activeYear)
+      )].sort((a, b) => Number(b) - Number(a));
+
+      const activeLabel = document.createElement('strong');
+      activeLabel.textContent = activeYear;
+
+      yearNote.replaceChildren(activeLabel);
+
+      if (relatedYears.length) {
+        yearNote.append(', ' + relatedYears.join(', '));
       }
 
       top.forEach(([relatedId]) => {

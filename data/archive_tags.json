@@ -1,0 +1,42 @@
+{
+  "tags": [
+    "amplification",
+    "binaural",
+    "cassette",
+    "cyclical-processing",
+    "cymbal",
+    "dante",
+    "distortion",
+    "drums",
+    "feedback",
+    "field-recording",
+    "granular",
+    "improvisation",
+    "interactive",
+    "microcontroller",
+    "midi",
+    "modular",
+    "percussion",
+    "reamping",
+    "sampling",
+    "signal-routing",
+    "sound-design",
+    "spatial-audio",
+    "synthesis"
+  ],
+  "aliases": {
+    "spatial": "spatial-audio",
+    "spatial audio": "spatial-audio",
+    "cyclical": "cyclical-processing",
+    "cyclical processing": "cyclical-processing",
+    "re-amping": "reamping",
+    "field recording": "field-recording",
+    "modular synth": "modular",
+    "modular synthesis": "modular",
+    "synth": "synthesis",
+    "improv": "improvisation",
+    "microcontrollers": "microcontroller",
+    "signal routing": "signal-routing",
+    "sound design": "sound-design"
+  }
+}
