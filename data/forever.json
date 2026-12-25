@@ -31,6 +31,10 @@
     "year": "2003",
     "month": 1,
     "section": "story",
+    "tags": [
+      "cymbal",
+      "percussion"
+    ],
     "url": "forever.html#insomnia-learning",
     "main_image": null,
     "description": "I had insomnia in my teens and tried to use it as a power. I spent hours at night on forums like Drummerworld, memorizing every drummer's bio, setup, playing style, and exercises. I also became active on Cymbalholics and Ghostnote, which focused on cymbal making and drum building. \nIn 2005, YouTube came along, and I started searching for live performances, jumping from video to video. A turning point was discovering The Bad Plus. I had never seen a drummer like Dave King who placed small cymbals and objects on drums, and used kids' toys as part of his setup. On top of that, their music felt free, with constantly shifting beats, everything seeming to fall apart yet staying strongly connected. It was chaotic and structured at the same time. It felt like the music was about the bigger picture, not just the individual parts. \nThat YouTube recommendation led me into jazz, where I found my most influential drummers like Brian Blade and Dan Weiss. I also became obsessed with piano trios like Tigran Hamasyan, Shai Maestro, and Brad Mehldau. I would go deep into entire discographies, listening to them on repeat for months, trying to absorb the vocabulary. The Smalls Live audio archive became an important tool for hearing raw sessions from these musicians."
@@ -143,6 +147,11 @@
     "type": "forever in sound",
     "year": "2015",
     "section": "story",
+    "tags": [
+      "midi",
+      "sampling",
+      "drums"
+    ],
     "url": "forever.html#live-setup",
     "main_image": "https://img.youtube.com/vi/R1vzGrtb3Ig/hqdefault.jpg",
     "description": "I wanted to find a way to perform my compositions live. Since I wasn't fully satisfied with the video released the year before, I started searching for ways to free up my hands to control more sound. Quitting my bands also meant losing access to a rehearsal space. To be able to practice in my apartment, I sampled my own drum sounds from that previous studio session and loaded them into a Roland SPD-S. I combined this with a Keith McMillen 12 Step MIDI foot controller, which fit next to my hi-hat stand and allowed me to trigger full chords with a single hit. This freed my hands to focus on drums, synths, and manipulating pedals. The EHX POG2 remained, allowing me to expand layers by shifting multiple octaves with a single slider.",
@@ -159,6 +168,11 @@
     "year": "2016",
     "month": 2,
     "section": "story",
+    "tags": [
+      "cassette",
+      "drums",
+      "sound-design"
+    ],
     "url": "forever.html#ep1",
     "main_image": null,
     "description": "After leaving most of the projects I was part of, I shifted my focus to creating my own music, seeing it as a way to build a portfolio for more serious opportunities. It was also a way to develop production skills and take full control over my sound, style, and visibility. \nI recorded my first EP, All These Are the Days, using only a Zoom H6, except for the drums which were done in a studio. For this EP, I experimented with cassette tapes, scratching them with a utility knife and recording over the damaged tape. This introduced degraded sounds, artifacts from previous recordings, shifting stereo fields, and saturation. It also broke my tape machine. \nTo record drums, I went to an audio engineer friend's studio and brought back the tracks into logic. I had no knowledge of how to mix and knew nothing of plugins but figured it was more about the long run than this single project. I wanted the skills for the future. \nWorking with synths and production brought back the fun in composing. I no longer felt the pressure of harmonic, melodic, or rhythmic complexity. It became about texture, tone, and feeling.",
@@ -173,6 +187,11 @@
     "year": "2016",
     "month": 5,
     "section": "story",
+    "tags": [
+      "field-recording",
+      "reamping",
+      "distortion"
+    ],
     "url": "forever.html#ep2",
     "main_image": null,
     "description": "I immediately started working on my second EP, The Field of Living, planning the first EPs as a triptych. \nThis was when I first integrated field recordings into my music. I heard a street-cleaning truck from my window emitting a long drone and used it as the foundation for \"Dark Room\". The metallic light fixture in my apartment became the intro for \"Phases\". \"Tall Woman\" featured water from the drain outside my parents' house and streetcars from my apartment window. I saw this as a way for me to remember where I was during all of this. A kind of proof of existence by injecting space and time details into the recording. \nI also started experimenting with re-amping. Not being into plugins at the time, I looked for ways to physically alter sounds. Playing audio through my phone inside a box and mic'ing it from the outside for a muffled effect, or to create multiple versions of the same sound and layering them in the mix. Around this time, I bought external preamps, though they made little sense with my Zoom H6 as an interface. Since the Zoom was still the weak link, I ended up cranking the preamps for distortion rather than fidelity. The drums were once again recorded at my friend's studio. \nThis is also the birth of MAY SUN, as announced in the fifth track. Although not my project name yet. MAY SUN was not only a title, it was the idea that something could be beautiful if I was not in the way, \"It could be sunny if...\". It was also a name that was easier to say in both languages (Quebec French & English) than Etienne Mason. What I didn't know yet was that although my (Etienne) life and experience fed MAYSUN, with time MAYSUN started feeding back and creating experiences for Etienne, changing the source and allowing it to \"sun\".",
@@ -219,6 +238,11 @@
     "year": "2017",
     "moth": 4,
     "section": "story",
+    "tags": [
+      "drums",
+      "field-recording",
+      "sound-design"
+    ],
     "url": "forever.html#ep3",
     "main_image": null,
     "description": "With EP2 released, I started working on my third EP, Sun & Ice, final chapter of the story. I wanted to upgrade my recording setup, so I sold the Mopho X4 and purchased an RME Babyface interface. \nFor this EP, I wanted the sound to be continuous, with each song seamlessly flowing into the next. I had also started personifying the mix. Drums represented me, while synths represented life events. Mixing became an extension of composition, shaping the narrative just as much as the melodies and textures. \nWhile creating the music, I pictured walking across a frozen lake being blinded by the sun, yet still trusting the forward direction. I took this literally in Black Silver, where I recorded myself walking on ice for the full duration of the track. \nThis was the first project where I recorded everything myself, including drums. I borrowed mics from friends and recorded drums in my parents' basement. With more time to experiment, I used objects to prepare the drums. On White Peafowl, I slowly dropped a steel chain onto the snare before striking it. The drum sound was also heavily muffled, and I did not use any toms as I had to work within the limitations of the Babyface's few inputs. I create a different drum sound for each track.",
@@ -265,6 +289,10 @@
     "year": "2017",
     "month": 9,
     "section": "story",
+    "tags": [
+      "improvisation",
+      "drums"
+    ],
     "url": "forever.html#night-improvs",
     "main_image": "https://img.youtube.com/vi/zuVehMp6kX4/hqdefault.jpg",
     "description": "I committed to finding a space where I could practice and record every day. I wanted to make up for lost time. Inspired by daily vloggers on YouTube, I was confident this project would create enough visibility for me to find the right people. I would make videos every day for a year, no matter what. \nI would produce evidence of my existence faster than it could be erased. I used bright yellow and gold for the MAYSUN logo, in all caps. At the end of the videos, I would often stare directly into the camera. It was a way of saying: I exist. \nFinding a space to practice and record every day was nearly impossible. Most rehearsal spots only allowed one or two weekly time slots. I negotiated my way into a space with overnight slot, 1 a.m. to 9 a.m. The space was small and already shared by multiple projects which meant I couldn't keep my own drums there or leave anything set up. \nMy initial plan was to record a month's worth of videos before posting. This is not how it happened. \nOn the first night, I packed my gear. Cymbals, Zoom H6, laptop, Roland JU-06, MIDI controller, some mics and a camera. I skateboarded down to the studio and setup. One hour and forty-five minutes is how long it took me that first day. \nI hit record, improvised some music, packed everything up, and left. Once home, I mixed the audio, synced the video, and done. \nToo excited, I posted it immediately and captioned it: “A video a day, forever.” \nWithout a backlog of videos, I had locked myself into making one every day for real. To save on setup time, I would hide surrounding gear in darkness instead of moving instruments. I used flashlights in mic stands to focus light on me, and projected visuals with an audio reactive pedal, the ETC by Critter & Guitari. I also allowed myself to record more than one video per night so I could take breaks. I also always wore a black t-shirt so no one could tell if I was batch recording or not. \nI used desktop synths because they fit in my backpack. At that time it was a Roland JU-06 and Waldorf Blofeld. I removed the hi-hat to make more space for the KMI 12-step foot controller. \nMixing and editing myself every day made me aware of my habits and patterns. The videos became an exercise in creativity.",
@@ -299,6 +327,9 @@
     "year": "2018",
     "month": 1,
     "section": "story",
+    "tags": [
+      "modular"
+    ],
     "url": "forever.html#building-audience",
     "main_image": "https://img.youtube.com/vi/-OZbQ-47iQ0/hqdefault.jpg",
     "description": "My videos started gaining attention on Instagram. I realized engagement was stronger when targeting actual fans rather than friends or peers. Facebook had little reach unless posts were shared, while Instagram's algorithm was great at finding the right audience through hashtags. I started gaining followers from the drum and synth community. \nA few other drummers trying to grow their social media formed a group called Drummers Alliance. The idea was to like and comment on each other's videos to boost engagement. In practice, most were only there to receive likes, not to support others. The group quickly shrank to about five people but was still helpful. \nBack then, Instagram repost accounts were a major factor in growth. These curated pages had 50K–100K followers, and getting reposted by the right one could bring in 200–300 new followers overnight. This happened to me a few times. (This also no longer works with the shift to duets and the FYP.) \nHaving a permanent space allowed to refine my drum, synth, and recording setup. I added a second Sony a6000 camera for multiple angles, built DIY acoustic panels, and set up lighting so the back wall was dark enough for projections while keeping the drums visible. I moved on from the Zoom H6, and bought a Midas XL48 for eight additional channels to use with my RME Babyface. With 10 inputs, I could now fully mic my drum set and run DIs for synths. \nMy approach remained the same: complete everything. From the very first note or hit, I had to finish, produce, and post. Whether or not I liked the result could not matter. Skipping or deleting a session was not permitted. \nA rumor spread online that the Roland JU-06 was being discontinued, causing prices to triple on Reverb. I took the opportunity to sell mine and picked up a Moog Mother 32. My first semi-modular synth. It had a built-in sequencer and introduced me to modular synthesis.",
@@ -332,6 +363,11 @@
     "year": "2018",
     "month": 4,
     "section": "story",
+    "tags": [
+      "signal-routing",
+      "sampling",
+      "improvisation"
+    ],
     "url": "forever.html#refining-setup",
     "main_image": "https://img.youtube.com/vi/DY40H5Q60Ko/hqdefault.jpg",
     "description": "My setup was getting large. Multiple synths, controllers, pedals, and drums. As I started thinking about live solo shows, I shifted my focus toward making it more compact. I sold my Poly600, to help pay for a refurbished OP-1. I also wanted more interaction with visuals and picked up a Keith McMillen BopPad, which could send out CC messages to control parameters on the Critter & Guitari ETC pedal. \nI also struggled with the limitations of social media. I wanted to make long improvised sessions, but platforms were built for short content. I would post full-length versions on YouTube, but they didn't get many views. The most popular music channels leaned toward synthfluencer-style content, where people talked about new gear. I wanted to stay focused on music itself. A few companies reached out for sponsorships, but I turned them all down. I wanted to create like I create, with instruments I like. Not review gear, and especially not influence anyone to buy stuff. \nThe OP-1 was the first synth that let me record myself live and manipulate playback speed, opening up new possibilities for ambient looping based on the live sound. I also got an Eventide Pitchfactor to transform the monophonic voice of the Mother 32 into chords. At that time, I was avoiding computers in live performance and focused on recreating end-of-chain processing with hardware. I got an OTO Bam Reverb and a mixer with three FX sends, allowing me to mix my synths live and record the stereo signal in my computer. This was also about speeding up the mixing process as sounds were locked in together.",
@@ -349,6 +385,12 @@
     "year": "2018",
     "month": 6,
     "section": "story",
+    "tags": [
+      "midi",
+      "sampling",
+      "modular",
+      "percussion"
+    ],
     "url": "forever.html#sensory-percussion",
     "main_image": "https://img.youtube.com/vi/vhrwygf1C7Y/hqdefault.jpg",
     "description": "My Instagram was gaining traction in the drum world, particularly in the niche of drums and electronics. Players like Mason Self, Arthur Hnatek, and Ian Chang were part of this growing community. It was a generous and open space where people shared ideas and answered questions about gear and setups. \nAround my 250th video, a well-known drummer referred me for a major gig. It would be a two-year high-profile world tour that required playing Sensory Percussion. At the time, Sensory Percussion was still relatively new. It's a system of drum sensors that transform any drum into a highly customizable MIDI controller. \nIt felt like proof that my daily videos were leading me exactly where I needed to be. With the tour on the horizon, I immersed myself in learning everything I could about Sensory Percussion, preparing to integrate it into my playing. \nSensory Percussion allowed me to add even more layers to my sound. I built sample packs out of household objects and used them in my daily sessions, making them available on my dedicated sample Bandcamp page. I also built a custom drum set specifically for Sensory Percussion, cutting cheap toms in half and wrapping them in black sparkle. \nI could trigger samples from different drum zones while layering drones with the Mother 32 and playing the OP-1 manually. I also experimented with magnetic contact mics, sending the sound of steel percussion into effects. I wanted a setup that could go in any direction. \nWanted to continue in a more portable solution, I picked up a cheap 84hp modular rack, placed the Mother 32 inside, and impulsively ordered an Intellijel Azimuth II for panning and an Erica Synths Black Mixer for compact mixing. I didn't have a clear plan or knew anything about modular synth, but connecting modules at random let me create unpredictable, chaotic sounds while keeping my setup small and portable.",
@@ -384,6 +426,12 @@
     "year": "2019",
     "month": 1,
     "section": "story",
+    "tags": [
+      "cassette",
+      "cyclical-processing",
+      "modular",
+      "reamping"
+    ],
     "url": "forever.html#tape-cassette",
     "main_image": "https://img.youtube.com/vi/FwHDKh-v9JI/hqdefault.jpg",
     "description": "I found a Tascam Porta-05 4-track cassette recorder at a flea market and started experimenting with it without posting any videos. My focus was on pitch manipulation, inspired by Hainbach, but approached cyclically. \nI recorded five minutes of sound using my modular synth and OP-1, pitched it down an octave to double the length, and repeated the process three more times. This left me with five, ten, twenty, and forty-minute versions. Since this had to be done in real time, it forced me to sit with the playback process and think ahead, recording ideas a few octaves higher to anticipate the final form. \nAround this time, Cuckoo launched Jamuary, a daily synth video challenge, and I wanted to participate. It was the perfect opportunity to go further in this tape process. I did the pitch manipulation off camera, but performed with the results in real time, shaping them through my modular synth and adding sounds with my drums and op-1. \nHaving 20 to 40-minute tracks meant I couldn't afford to start over, and like the 365-video project, I wasn't allowed to delete anything if I didn't like the result. Every piece had to be completed and posted. It became an exercise in patience. If I felt I had already reached a peak with drums and nothing more needed to be said, I would simply sit on the floor or walk out of frame, letting the textures continue until they faded out naturally. Dealing with tape allowed me to experiment with Izotope RX to tame hiss sounds and artifacts. By the end of the month, I had recorded and published over ten hours of music. \nFor the last video, I spent the final 15 minutes slowly tearing down my drums, removing all gear, and walking around with the OP-1 in my hands, its built-in speaker playing into the room's mics. This approach of moving sound through space would unknowingly become central to my artistic process years later.",
@@ -400,6 +448,10 @@
     "year": "2019",
     "month": 2,
     "section": "story",
+    "tags": [
+      "percussion",
+      "reamping"
+    ],
     "url": "forever.html#no-drums",
     "main_image": "https://img.youtube.com/vi/QD0VZtS4UqU/hqdefault.jpg",
     "description": "I was again tempted to remove drums from my setup to make things more portable. I was aiming for more solo performances and wanted to distance myself from the Instagram Drummer label. \nDuring this dozen-video phase, I used Morfbeats instruments placed on foam, paired with a contact microphone that triggered envelopes on my synths. As before, textures were primarily driven by the OP-1, but now some sounds would only open up after a physical hit. This created a direct link between percussion and the electronics. \nI also mic'ed a Dictaphone while playing back audio at slower speeds. For monitoring, I began using a guitar amp instead of headphones, allowing room sound to leak into the microphones. This marked the beginning of recording synths in a physical environment instead of sending them direct in.",
@@ -417,6 +469,10 @@
     "year": "2019",
     "month": 4,
     "section": "story",
+    "tags": [
+      "signal-routing",
+      "sound-design"
+    ],
     "url": "forever.html#end-of-chain",
     "main_image": "https://img.youtube.com/vi/nhJhxQsGG8U/hqdefault.jpg",
     "description": "That month of cassette sessions had given me a glimpse at tape saturation and tone. I wanted to bring that kind of texture into my live performances. Still avoiding computers, I started researching stereo tape saturation pedals that offered wow and flutter. There are surprisingly not many. I landed on the Strymon Deco and placed it at the end of my signal chain, after reverb, same way I'd been using plugins like Sketch Cassette and Softube Tape in my mixes. \nI felt like the end of chain is one of those components that really makes a difference in artist's sound. I've always been drawn to the type of compression where sounds fight for space, or when a short note hits a long reverb and slowly bends out of pitch. Those moments keep me interested as a listener. They are more surprising than a direct, clean unaffected sound. \nHaving control over your blend and locking in your sound before handing it to the sound tech means less control for them, which can be a strength if you know what you're doing. I kept posting daily sessions while exploring this.",
@@ -433,6 +489,10 @@
     "year": "2019",
     "month": 5,
     "section": "story",
+    "tags": [
+      "sampling",
+      "modular"
+    ],
     "url": "forever.html#live-shows",
     "main_image": "https://img.youtube.com/vi/ZmLtlUj6Fpw/hqdefault.jpg",
     "description": "It had been almost a year of waiting for that well-known artist to confirm the tour start date. Every month, they'd say it was going to start soon and to get ready. I had even met them and the manager in person. They asked for lots of videos of me testing their music with Sensory Percussion, adapting previously released songs to this new setup. A month would pass, I'd check in again, and they'd say they needed a bit more time and the cycle of unknowing continued. \nPlanning my life became difficult. I lost all my remaining bands, except one, due to the uncertainty as I could never fully commit to future shows. I was about to leave. I was getting fed up with posting videos online and started thinking about moving back to Montreal. Playing solo shows felt like something I could focus on while waiting for the tour. In a way, I was just trying to gain a little control over my life. \nI started playing shows in DIY venues and bars. I applied to every festival I came across and submitted grant applications to try and fund my first full-length album. \nMy synth setup fit into a medium-sized hard case. I'd installed floor tom brackets to prop it up and use it as a low table for my modular synth and OP-1. A few months earlier, Qu-Bit Electronix had asked me to make samples for their Nebulae V2. I sent them in, and when they found out I didn't own the module, they surprised sent one for free (!!) \nIt became a central part of my setup. I'd load short samples that included the previous one, letting me build up layers and fill in gaps between “songs”. My setup felt solid. \nI recorded every show with a Zoom H6. I'd strap it to the top of the bass drum to capture the center of the kit, place a mic inside the kick, one on the ground, and use the two remaining inputs for my synth. It was a way to get more out of each performance. Posting full shows helped me stay active on social media while showing I exist in real life. \nOne show was in a concrete loft above a garage. Afterward, I told the people living there how lucky they were to have a space like that to host shows. They said, “If you want it, it's yours. We're leaving next month.” \nI impulsively accepted the lease. It was more expensive than anything I'd rented before, but I didn't care. I was supposed to leave the country once the tour began. This would be temporary. A space to record my album. They told me the building was empty after 6 p.m., and there were no noise limits.",
@@ -477,6 +537,11 @@
     "year": "2020",
     "month": 1,
     "section": "story",
+    "tags": [
+      "cymbal",
+      "percussion",
+      "sound-design"
+    ],
     "url": "forever.html#steel-cymbals",
     "main_image": "https://img.youtube.com/vi/g91NDgFDmeI/hqdefault.jpg",
     "description": "I had a new plan. I already had MAYSUN Music and MAYSUN Samples. I would create MAYSUN Instruments, a line of custom instruments I'd make myself. I had experience DIYing percussion, having hammered and modded cymbals since 2005. Some cymbals I reshaped, others I thinned down, cut up to make effects, or turned into stacks. I'd made tuned chimes from curtain poles, a two-octave glass marimba, and more. I thought I could make and sell these through my videos on social media. \nThe building I lived in was next to an aluminum shop, and went through their scraps to find pieces large enough for bells. I also ordered two 4x8 sheets of mild steel. Usually, steel cymbals, like Keplinger or Mongiello, are made from stainless steel, but I'd been playing Morfbeats instruments made from mild steel and liked that darker tone. \nThe loft was big enough that I built a “room” out of plastic sheets just for cymbal making. I created a jig to trace circles and cut them with a grinder. I made cymbals in sizes 24”, 26”, 28”, and 32”, and saved a 48x48 piece for later. At first, I hammered them on an anvil, but preferred using a block of wood. That way, the metal expanded instead of compressing. The sound felt great with synths and ambient textures. I was also into very dead-sounding drums at the time. These tones combined would form the sound palette for my album. \nAs a joke, I drilled a hole in the center of the 48x48 sheet of steel and placed it on a stand. It actually sounded good, a defined stick sound with a low hum. I slowly hammered it into shape over a few weeks, cut it into a circle, and it became a 48” ride.",
@@ -512,6 +577,12 @@
     "year": "2020",
     "month": 9,
     "section": "story",
+    "tags": [
+      "spatial-audio",
+      "binaural",
+      "granular",
+      "cyclical-processing"
+    ],
     "url": "forever.html#album-01",
     "main_image": null,
     "description": "The shows I had been doing the previous summer gave me a steady set, though I kept reworking the samples between each gig. I was working destructively, deleting Ableton sessions and only keeping what was loaded in the Qu-Bit Nebulae. To revisit a sample, I'd re-record it straight from the module. Granular processing of granular processing. \nThe grant I received when the pandemic hit allowed me to buy four extra monitors, six in total. I also DIY'd a binaural microphone out of a mannequin head to record in “3D”. \nI set up the speakers in a circle and moved sound through them using Ableton's surround panner. I'd simultaneously play synths through an amp further in the room, another through a lo-fi rotating speaker, and walk around with sounds playing from my phone. I wanted to be immersed and use the space as an instrument, slowly getting into sound installation territory. \nI started applying that cyclical processing to everything, feeding the recorded space back into the speaker structure while layering more on top. \nI was also wondering how I could make electronic recordings sound more like having musicians in the same room. I recreated bleed through the drum mics. While tracking drums, I'd play the tracks through the monitors at low levels as I played on top. That sound would embed into each mic. \nThe delay on the drums in \"The Time, The Time Is Spent\" was live in the room as I played. \nThe original bass in \"Circus\" overloaded my monitors, creating a popping sound. I quickly mic'd the monitors themselves to capture the cone-movement click.",
@@ -542,6 +613,11 @@
     "year": "2020",
     "month": 10,
     "section": "story",
+    "tags": [
+      "modular",
+      "sampling",
+      "improvisation"
+    ],
     "url": "forever.html#compact-systems",
     "main_image": "https://img.youtube.com/vi/NrcLu990mww/hqdefault.jpg",
     "description": "I got a UAD Apollo X6 which had a free Satelite as a promo. I needed a permanent interface at the studio to avoid hauling gear back and forth on my bike. Around that time, I was getting deeper into modular synthesis during the creation of \"The After Mountain\", but travel meant downsizing again. I switched to a 4ms Pod and replaced Nebulae V2 with the Squarp Instruments Rample. It could handle longer samples and had four outputs, I use the first two for stereo backing tracks and the two others for triggered sounds. \nI was looking for more connection between drums and synths. I started using a trigger on the kick to launch samples and events. The setup became sample-based again, like my earlier SPD-SX rig, but more compact. Since I'd been processing sounds through physical spaces, it felt logical to use those exact recordings rather than try to recreate them live. \nThe 4ms Pod and OP-1 both fit in my backpack. That was enough for a balance of structure and improvisation. Everything revolved around a single source, the bass drum.",
@@ -558,6 +634,11 @@
     "year": "2020",
     "month": 11,
     "section": "story",
+    "tags": [
+      "reamping",
+      "spatial-audio",
+      "cymbal"
+    ],
     "url": "forever.html#counter-album",
     "main_image": "https://img.youtube.com/vi/1UZ1o27catQ/hqdefault.jpg",
     "description": "I had been anticipating The After Mountain for years. I thought building an online following would help with label interest and that followers would listen once the album came out. Every label rejected it or didn't reply, and followers didn't translate into listeners. I sold two cassettes out of fifty despite having around 5,000 followers. \nOut of that came Waiting Space. A counter-album made from similar material, processed differently. Less drums, less movement. More stillness. More patience. \nIt came together in just a few weeks, a release of the creative tension built up while waiting to release the other. I used it to explore internal questions about how to blend high-fidelity drums with lo-fi ambient textures, which resulted in degrading drum sound to almost nothing. \nMost of the album was processed digitally as I spent my time in our apartment. I used DearVR Pro to spatialize sounds and recreate rooms, and Kush Pusher to emulate broken amps and saturation. I re-amped drums through the 48” ride cymbal, using a Dictaphone pressed against the steel plate and recording it with a contact mic. I did something similar with the speaker of the OP-1. \nAround that time, I also started questioning video numbering. It felt like I was chasing quantity so I stopped counting at 524. \nWanting to bridge the gap between social media and real life, I started practicing talking to a camera. After quietly releasing Waiting Space, I posted a 35-minute video walking through the process behind each track.",
@@ -591,6 +672,11 @@
     "year": "2021",
     "month": 5,
     "section": "story",
+    "tags": [
+      "reamping",
+      "modular",
+      "sound-design"
+    ],
     "url": "forever.html#documenting-process",
     "main_image": "https://img.youtube.com/vi/ypic-FdIqUg/hqdefault.jpg",
     "description": "In an attempt to move on from “Night Improv [number]”, I started organizing videos into series. \nI created a series called \"Sound Exploration\" where in a similar process as before, I'd go to the studio, record as many drum takes as I could, and bring them back home to process. I used them to experiment with asymmetric mixing, triggering modular synth, layering textures, and testing out experimental plugins like those by SonicLab. These were short videos that I used to test specific concepts. \nI also started a series called \"Creative Process\" where I'd walk through a method or idea. Things like underwater re-amping with DIY hydrophones or creative use of physical space. It was also a way to keep practicing how to speak and explain what I do. \nMaybe it's obvious by now, but instead of fighting documentation and social media, I've always tried to integrate them into another so it would not be an extra effort. It would be part of the same process.",
@@ -609,6 +695,10 @@
     "year": "2021",
     "month": 7,
     "section": "story",
+    "tags": [
+      "modular",
+      "sound-design"
+    ],
     "url": "forever.html#modular-practice",
     "main_image": "https://img.youtube.com/vi/j_pvaYFaCxk/hqdefault.jpg",
     "description": "A recurring issue at the studio I was renting was double bookings. Engineers would be scheduled at the same time I planned to record, often arriving with clients. Since I wasn't using the main control room, what I was doing was seen as secondary. I'd show up and find my gear moved, my instruments used, sometimes even missing a mic. Despite the price, nearly double that of a regular rehearsal space, it became hard to rely on. \nI eventually found another spot, half the cost, run collectively by people I knew. Booking was simple and I had a corner to myself where I could leave my drums and gear set up. The room was slightly apart from the rest in the building and quiet enough to record. It wasn't transit-accessible, but I could bike there. \nNot long after, I also moved into an apartment alone, which gave me space for a proper work desk and a permanent interface setup. I expanded my modular synth and built a DIY rack inside a suitcase. I wanted this to be my instrument. \nI rarely used the new studio. The modular rig was bulky to bike with, especially alongside my laptop and cameras, so I recorded mostly at home. These sessions were drumless, focused on glitching textures with QuBit Data Bender, shaping the final signal with Endorphin.es Golden Master, and cleaning the output using Ladik Silenzio!. The WMD Performance Mixer made it easy to send anything to effects like my OTO BAM reverb. I was preparing for when venues would reopen. \nAs a personal challenge, I started speaking after each performance. I noticed people engaged more on YouTube when someone spoke. I didn't want to fall into synthfluencer territory, so I kept it focused on my personal creative process.",
@@ -626,6 +716,11 @@
     "year": "2021",
     "month": 8,
     "section": "story",
+    "tags": [
+      "modular",
+      "sampling",
+      "drums"
+    ],
     "url": "forever.html#mutek",
     "main_image": "https://img.youtube.com/vi/LTXTFFewKHI/hqdefault.jpg",
     "description": "I was selected to perform at MUTEK Montreal 2021 on the outdoor stage. It had been a while since my last solo set, but I had been intensively developing my modular setup. To make the performance easier, I loaded album stems directly into the Rample. Some channels held full tracks, while others were melodies sliced note by note. \nThe bass drum trigger was routed through a Bernoulli gate, a probability module, so some melodic fragments would activate on the kick, but not on every hit. It gave me a sense of controlled randomness that was still locked to my playing, while allowing rhythmic freedom. \nMy OP-1 had been out of commission for a while, after I spilled liquid on it during a session. The replacement part had been out of stock for months. \nI used a KMI QuNexus to send pitch CV to Mutable Instruments Plaits for bass notes. The rhythm was dictated by the bass drum. I could select a root note with my hand, let it play with my foot, then shift to another, freeing up my hands for the drum kit. \nAfter the show, I made a video explaining that experience and how I had created a setup that was quick to assemble, easy to perform, and self-contained for monitoring.",
@@ -642,6 +737,11 @@
     "year": "2022",
     "month": 1,
     "section": "story",
+    "tags": [
+      "modular",
+      "granular",
+      "synthesis"
+    ],
     "url": "forever.html#laryngophone",
     "main_image": "https://img.youtube.com/vi/-9rqtke7IyE/hqdefault.jpg",
     "description": "I was looking for additional control over my modular synth while keeping my hands free. My bass drum had become the core of my setup to control rhythm and events, and I wanted to add a form of melodic control. \nI remembered a performance by Colin Stetson where he used contact mics on his throat, and a video from Author & Punisher where he demoed his throat mic setup. Inspired by this concept, I started researching aircraft throat mics that I could hack for Eurorack. I ended up placing two piezos inside a belt. \nA company released an audio-to-CV converter, which allowed me to double my voice with synth tones while also sending out control voltage. \nI liked the idea of my body being directly tied to the electronics. What ended up being more interesting wasn’t singing over my sounds, but how vocal gestures could modulate parameters. I had been using Instruō Arbhar to record and scatter grains, and singing internally could shift those grains or affect effect depth. \nAt the time, the module was a bit unreliable, and I eventually let go of the setup. Still, the experiment shifted how I thought about physical control of electronics.",
@@ -659,6 +759,12 @@
     "year": "2022",
     "month": 2,
     "section": "story",
+    "tags": [
+      "reamping",
+      "feedback",
+      "modular",
+      "percussion"
+    ],
     "url": "forever.html#physical-synthesis",
     "main_image": "https://img.youtube.com/vi/PI9uM20O_qM/hqdefault.jpg",
     "description": "Physical Synthesis is a company developing instruments that bridge electronics and physicality. \nTheir instrument, the Cicada, uses transducers to send sound through a wing, which is picked up by their sound board. This module can also send control voltage based on pressure, allowing for direct physical shaping of electronic sound. \nI used the Cicada in two ways. First, I placed the pressure surface upside down on my snare, letting each of its four pressure-sensitive corners send CV signals to my Eurorack to shape effect parameters. \nThe second approach involved sending sound through physical objects using the wing. With enough signal, I could make those objects resonate and hear it physically in the room. I'd mic this while experimenting with different types of bridges between the wing and mic surface to shape tone or introduce rhythm, depending on how the material responded. \nRouting sound through objects and sometimes back into itself added a kind of texture I couldn't get from electronics alone.",
@@ -678,6 +784,10 @@
     "year": "2022",
     "month": 2,
     "section": "story",
+    "tags": [
+      "reamping",
+      "sound-design"
+    ],
     "url": "forever.html#underwater",
     "main_image": null,
     "description": "For this album, I wanted to focus on texture without the pressure of adding drums or building toward a climax. Just a mood, and then out. \nIn earlier releases, I felt obligated to include drums. They are my main instrument and a part of me. I feel exposed on stage without them like I'm missing a protective shield between myself and the audience. This time, I let go of that. The first song is full drums, direct, in-your-face, as a statement. The second folds in on itself, built mostly from the snare chains, with everything else in the background. Then comes in the flood, where drums disappear entirely. \nMost rhythmic elements still came from drums, but they were mangled using Ableton Warp modes. Playing loosely within a steady structure confuses the beat algorithm and creates unstable, glitchy patterns. \nThe album had been made in the small apartment I shared. I had no desk, so everything was created directly on my laptop or through temporary setups. One night, I spilled liquid on the OP-1 mid-recording. It started looping itself in tape mode. That became Out of Your Depth. It may have created the water theme that runs through the album. \nTo embed my space into the music, I recorded in the bathroom. A small tiled space with no windows. I wanted to recreate the feeling of submersion. Sounds were reamped underwater using speakers sealed in plastic bags and captured with hydrophones. A geophone suctioned to the outside of the tub added another layer. I pitched the recordings down to exaggerate the effect, dragging everything lower, like sinking deeper. The result matched how I felt: stuck, unsure where to aim, with everything canceled. Shows, tours, residencies, still in the middle of the pandemic. \nIn 2016, my EP Sun and Ice ended with a track called Wanderlust. It captured the desire to leave. Years later, that feeling had not changed. I had somehow circled back. Instead of writing a sequel, I recreated the original piece. \nI rebuilt the synths and re-amped the new version in the bathroom, playing it back at 2x, 4x, 8x, 16x, and 32x speed, collapsing the entire song into a split second. When each version was brought back to pitch, the room's reverb stretched with it. Lush, long tails. Real reflections warped in time. \nAs the piece evolves, the sound shifts through those layers, as if the space is expanding. \nI named the album Wanderlust II. A promise made a second time.",
@@ -692,6 +802,11 @@
     "year": "2022",
     "month": 7,
     "section": "story",
+    "tags": [
+      "spatial-audio",
+      "signal-routing",
+      "percussion"
+    ],
     "url": "forever.html#satosphere",
     "main_image": "https://img.youtube.com/vi/iEFR2C4PTTE/hqdefault.jpg",
     "description": "Satosphère emailed me unexpectedly. They had seen some of the work I'd posted online and asked if I wanted to participate in a micro-festival/residency inside their 157-speaker dome. \nAt the time, I was preparing to leave music entirely. I'd been accepted into a welding course to switch careers, but it kept getting postponed due to COVID. I almost declined the invitation to avoid a possible conflict with the class. But after some thought, I said yes. \nThey invited me to visit the dome. At the end of the tour, they asked what software I used for spatialization. I hadn't even considered that. \nUp until then, I had only used DearVR for binaural headphone mixes, never for physical spatialization. They gave me a few options and I chose SPAT GRIS, a spatial mixer developed by the University of Montreal. \nSPAT GRIS allowed me to draw spatial paths and route tracks from Ableton into SPAT GRIS and into the dome. \nI had two main constraints. I wanted everything to be live, and my synth setup only output stereo. Because of that, instead of sending stems or individual sounds to different speakers, I chose to spatialize effects. All the sound came from a single source, but each effect moved independently through the space. I also reintroduced Sensory Percussion, letting me trigger any sound directly into SPAT GRIS. \nMany of the spatial instincts I'd developed in virtual mixes translated well to the dome. I liked placing high-frequency distortion near the top, low frequencies near the floor, and fragmented textures crossing the middle. I also avoided circular motions, aiming for more unpredictable paths, sound moving in all directions. \nThis experience showed me how much I enjoy playing with space in real time. I preferred being inside the sound with the audience rather than performing in front of them separated by a stage. It also forced me into using a computer live, something I had not done until then.",
@@ -709,6 +824,12 @@
     "year": "2022",
     "month": 8,
     "section": "story",
+    "tags": [
+      "spatial-audio",
+      "dante",
+      "signal-routing",
+      "percussion"
+    ],
     "url": "forever.html#spatial-audio",
     "main_image": null,
     "description": "The Satosphère residency made me see spatial audio as an important skill for the future, something worth developing as this medium was getting more accessible. It felt like the right direction to grow into, both creatively and as a way to adapt to where the field was heading. \nAfter that first residency, SAT invited me to attend many shows. This gave me the chance to observe how others approached the dome and how it felt from the inside. \nA performance that had an impact on me was by MONOCOLOR, an audiovisual artist who used the dome to create a true sense of infinite depth. It didn't feel like being inside a circular structure, it felt like drifting through expansive, open environments. That aligned with how I was trying to approach the dome during my own session and made me more aware of the potential to create an experience that extends beyond the physical room. \nAround that time, I also attended a conference called IMMERSA, focused on immersive technologies. That's where I first came into contact with XP4L, a tool designed to make spatial audio more playable. It's an intuitive Max for Live interface built around IRCAM SPAT. \nExploring XP4L gave me full control over shaping an environment. Object size, direction, room reflections, distance, linear movement, custom speaker structures. Everything can be customized in real time. \nI was invited back to Satosphère for another residency, this time working with their updated system: 94 speakers, each with its own channel. For this project, I set aside modular synths completely and focused solely on Sensory Percussion. \nI mapped specific gestures to spatial parameters, treating the dome not as a landscape, but as an extension of my pads. Harder hits would push sounds upward and add distortion. Faster rhythms would accelerate the movement of sound. A single bass drum hit would sidechain the high frequencies across the dome, pulling focus downward. \nThe residency was short, with just a few half-days, so I wasn't able to fully develop every idea, but it gave me a strong foundation and a second immersive experience to build on. \nA major challenge with electronic drumming into the space was latency. There were many programs running in series: Sensory Percussion into Ableton, into Max, back into Ableton, into Dante and finally into the speaker structure. It made tight control difficult. \nLeaving that residency, I started to rethink the issue. Maybe the answer wasn't to fight latency, but play with it. If an acoustic instrument was placed in the space, the direct sound would naturally arrive first and the spatialized version would follow, turning the dome into an extension of the instrument."
@@ -742,6 +863,12 @@
     "year": "2023",
     "month": 2,
     "section": "story",
+    "tags": [
+      "cyclical-processing",
+      "reamping",
+      "modular",
+      "sampling"
+    ],
     "url": "forever.html#cyclical-reamping",
     "main_image": "https://img.youtube.com/vi/WV95ttq6iVU/hqdefault.jpg",
     "description": "I didn't arrive at The Banff Center with a clear goal, but I knew I wanted to take advantage of having all my instruments in the same room. In Montreal, my gear had always been split. Synths were at home, drums were at the studio. Banff gave me the rare chance to connect everything in one space. \nThe first week was focused on preparing for the weekend performance. I started by experimenting with synths next to the drums, but quickly became focused on the grand piano. I had brought a MicroGranny II sampler and placed it inside. \nI would play the piano, record it with the MicroGranny's internal mic, pitch shift the sound, send it through my modular synth, add effects using FX Aid, then route everything into my audio interface and out through the PA. \nI started working in cycles. Piano into MicroGranny, MicroGranny into modular, modular into PA, and adding more piano on top of that. \nI would mix the sound in Ableton so it would sit well in the PA at every pass. I recorded drum takes over these layers too, letting sounds bleed naturally into the microphones, then sent those recordings back into the process. \nI set a goal of capturing two or three short soundscapes each night. I stayed in the music building after everyone had gone to bed to make use of the silence and extra time. After a few days, I realized I had a full album. I finalized mixing through the PA while laying down in the center of the room. A picture from that perspective became the cover. \nSound constraints shaped the recordings as well. One night, another drummer’s sound was leaking into my room. To work around it, I played a melody four octaves higher than where I was hearing it and pitched it down afterward. This pushed the bleed into sub frequency range. Their sound practically disappeared. \nI named this album Timelines as I felt I had shifted realities.",
@@ -776,6 +903,10 @@
     "year": "2023",
     "month": 10,
     "section": "story",
+    "tags": [
+      "synthesis",
+      "sampling"
+    ],
     "url": "forever.html#paris",
     "main_image": "https://img.youtube.com/vi/Mw5P1euzarc/hqdefault.jpg",
     "description": "I applied to every residency that felt like a fit and was accepted to one in Paris. \nThis was a two-month, self-directed residency in an old convent. In my proposal, I explained wanting to turn the space into a sound installation and record it to build an album. When I arrived, I realized that was not going to be possible. The walls were too thin, and I did not want to disturb the other artists in residence, most of them being writers. \nInstead, I shifted my attention to SP Tools in Max, especially FLUCOMA and concatenative synthesis. I was interested in building pads out of noise, replacing harmony with layers of dense texture. I liked how it sounded like machines struggling to assemble ambient chords from chaos, breaking apart in the process. \nI also built a corpus from hundreds of Mutable Instruments Plaits samples across six octaves to feed the concat patch and help stabilize it. \nI had hoped this would eventually lead to a live performance method, one where I could use real-time environmental sound to replace pitched material. Using the space as the main sound source. An idea for the future.",
@@ -793,6 +924,12 @@
     "year": "2024",
     "month": 1,
     "section": "story",
+    "tags": [
+      "cymbal",
+      "midi",
+      "interactive",
+      "microcontroller"
+    ],
     "url": "forever.html#ima",
     "main_image": "https://img.youtube.com/vi/SKAVROqAi9s/hqdefault.jpg",
     "description": "I was accepted into the Interactive Media Arts fellowship in New York. In my application, I described my path from drums to synths to sound design to spatial audio, and proposed a project based on an interactive cymbal MIDI controller. I interpreted “interactive” as audience involvement. I was trying to merge what I had seen at Physical Synthesis with the steel cymbals I had made a few years earlier, layered with a Sensory Percussion mindset. \nThe idea was to create a cymbal you could tilt to open effects and move sound in space, while still using it as an acoustic instrument. \nI arrived at the fellowship not fully knowing what I was getting into. They gave me a desk and access to tools. I had imagined some form of guidance, since it was hosted in an academic institution, but it was completely self-directed. I also felt intimidated being in a school setting again, especially since I’d never finished my undergraduate degree. \nBeing surrounded by students working at the \"intersection of art and technology\" opened up so many possibilities. The idea that you could code anything into anything felt infinite. Why search for the perfect MIDI controller when you could just make one? \nI got an overview of sensors and microcontrollers. I struggled trying to code this instrument and made many mistakes like buying the wrong microcontrollers, or not knowing their limitations. I began with a M5Stack Core2, following a friend’s advice, but it couldn’t appear as a MIDI device over USB. The company then recommended the M5Stack S3, which also wasn’t right for what I needed. Eventually I got an Arduino Teensy and paired it with a MPU9250 gyroscope/accelerometer chip. That finally worked. I was able to convert angle data into MIDI and send it into Ableton over USB. It wasn’t perfect, but it was reliable enough for an installation. I wrote the patch to auto-calibrate every few minutes as it would drift and lose its reference point after some time. Not stable enough for live performance, but it was a good starting point. \nI built a wooden case out of maple I had left over from a previous eurorack case build. \nI had the chance to exhibit the instrument twice. In the first installation, the cymbal controlled effects on looping tracks like delay, filter, distortion, and reverb depending on the axis. An interesting aspect was the physicality, tilting between effects felt like mixing sound with your hands. \nThe second time, I brought mics and my interface. I mounted a mic to the ceiling to capture voices, footsteps, movement, and the sounds of nearby installations. That feed was duplicated, spatialized binaurally, and routed through headphones. Visitors could tilt the cymbal and manipulate their environment in real time. \nThe moment of realization always came with delay. People first assumed they were hearing random noise, then slowly noticed their direct impact on the sound. When they understood that they were interacting with the space, or with themselves, their faces would light up. Kids especially had fun with it. \nIt felt like a direct continuation of the undercurrent in all my work: the connection between sound, space, and physicality. It also opened the door to an entirely new language, one built on microcontrollers, sensors, and the possibility of making custom electronic instruments.",
@@ -809,6 +946,10 @@
     "year": "2024",
     "month": 11,
     "section": "story",
+    "tags": [
+      "field-recording",
+      "sound-design"
+    ],
     "url": "forever.html#processing-space",
     "main_image": "https://img.youtube.com/vi/3Fx8OdXB630/hqdefault.jpg",
     "description": "Losing access to a workspace after the fellowship meant I no longer had a place to play with sound. I was also in a disruptive living situation that made it impossible to work from home. \nI started going outside. \nI bought a 360 camera so I could record quickly and discreetly. No need to frame a shot, it records everything around me and fits in the palm of my hand. It doesn’t attract attention. It also felt conceptually linked to spatial audio and my process of capturing environments, you can think of this camera as a omni-mic. \nI assembled a portable setup that included a Zoom F3 field recorder, a pair of Line Audio CM3 mics, and a Chase Bliss Habit pedal powered by a Ripcord and a USB battery. With that, I could warp and manipulate the sound of any space I was in. \nThis became a way to learn to use Habit pedal as an instrument. A minimalist replacement for the unpredictability I used to create in eurorack. Some degree of chaos, still guided by intention. Using space itself as a sound source removed the focus from synth voices and shifted the attention back to process.",
@@ -838,6 +979,12 @@
     "year": "2025",
     "month": 2,
     "section": "story",
+    "tags": [
+      "cyclical-processing",
+      "reamping",
+      "feedback",
+      "spatial-audio"
+    ],
     "url": "forever.html#cyclical-processing",
     "main_image": "https://img.youtube.com/vi/kw-JA7sAsCY/hqdefault.jpg",
     "description": "I started bringing the same mindset I used outdoors with the field recorder into live performance. Whether in stereo, quadraphonic, octophonic, or bigger multi-channel structures, I was working toward a unified approach to performance. One that adapts to any system, but always centers space itself as the instrument. \nMicrophones were placed to capture the space. Audience movement, instruments, noise, machinery hum was all processed live, reshaped, degraded, and fed back into the room and back into the system.\nInstead of deciding what sounds would be used, I focused on building the containers that would shape those sounds. This is a system I can use anywhere, as a solo artist or in collaborations. My instrument is the shaping of space. \nIt is responsive and alive.",
@@ -854,6 +1001,11 @@
     "year": "2025",
     "month": 4,
     "section": "story",
+    "tags": [
+      "interactive",
+      "reamping",
+      "improvisation"
+    ],
     "url": "forever.html#no-compromise",
     "main_image": "https://img.youtube.com/vi/bK37kpPmoK8/hqdefault.jpg",
     "description": "I took part in a program called Composer's Lab, run by New Amsterdam Records. We met weekly as a group of seven composers to talk about music and share whatever we were working on.\n\nDuring these meetings, I shared that since my album Timelines, I had recorded and fully mixed two complete albums that I never released. Not because they didn't sound good, but because I simply didn't feel it.\n\nI realized my work had always been built around creating temporary sound installations in real spaces, then extracting fragments through recording experiments and shaping them into albums afterward. The problem was that the album was never the same as being in the room, and it removed any possibility for interaction, which had become increasingly central to my process.\n\nI also shared that I no longer enjoyed the release process. Reducing ideas to a single track on a streaming platform felt disproportionately small compared to the original intention. I wondered whether it made more sense to build a virtual space instead, something you could walk through to feel the space more directly.\n\nWilliam Brittelle, who facilitated the sessions, suggested that maybe I shouldn't release albums at all. Don't compromise on the experience. Maybe the work should only exist in physical space, in that moment, and that's it. It might be harder to bring people to it in the short term, but in the long term, you would have something people need to go to physically to experience.\n\nThat idea shifted everything. Am I a musician if I don't follow the usual path of compose → record → release → tour? At the same time, it explained why I had always gravitated toward video, and why my work had connected more through documentation than through albums themselves.\n\nAccepting that I wouldn't release albums in the near future came with some grief around recording, sound design, and mixing, which are processes I genuinely enjoy. But letting go of the album as the goal allowed me to refocus on what I was already starting to do: recording spaces, processing them live, and feeding them back into the room. Real-time re-amping. Real-time room shaping. Grabbing sound from the audience, myself, and the environment, and improvising with it.\n\nThe recording and sound design weren't gone, they were just happening live now.\n\nScaling this up recreated a problem I had faced before. Carrying microphones, cables, interfaces, a computer, and instruments to every shows is not optimal. I prefer setups that are quick to set up and easy to commute with.",
@@ -870,6 +1022,12 @@
     "year": "2025",
     "month": 6,
     "section": "story",
+    "tags": [
+      "microcontroller",
+      "interactive",
+      "improvisation",
+      "cyclical-processing"
+    ],
     "url": "forever.html#daisy-seed",
     "main_image": "https://img.youtube.com/vi/YlIn9EfOoAo/hqdefault.jpg",
     "description": "Again aiming for portability, I started imagining all of this inside a single instrument. A small, custom device that could do everything, with dedicated personal DSP that would be more intentional. It would let me keep my sound shaping process, but make it compact and immediate.\n\nFor approximately a year, I worked on creating this device. Organically, I had started carving out a little space for myself in NYC and people were asking me to play more. I said yes to everything which created deadlines for usable versions and public stress-tests in different spaces and settings. After each performance, I wrote lists of issues, improvements and future ideas.\n\nI learned while playing that I needed visual feedback to know what is active. I discovered what CPU overload sounds like during an outdoor festival. I learned which button combinations made sense or were too complicated, how sensitive the microphone needed to be to work in all spaces, and why a tight barrel connector matters.\n\nPlaying different spaces with an instrument that uses space as the sound source became real research. Quiet rooms where there is nothing to capture give me more control while loud rooms where people talk loudly makes them talk even louder as they unknowingly hear their voices sent back to them. Loft shows where a party below overwhelmed my sound made attendees realize the bass sounds were not coming from me only once I stopped playing.\n\n This instrument seems to magnify space, bring awareness to existing and anchor people in their own presence.\nA fragile balance that can easily break, which fuels my improvisation.\n\nAll this creating situations that exist somewhere between performance, self-generative installation, and interactive experience.",
@@ -887,6 +1045,12 @@
     "year": "2025",
     "month": 10,
     "section": "story",
+    "tags": [
+      "dante",
+      "signal-routing",
+      "spatial-audio",
+      "amplification"
+    ],
     "relations": [
       "wireless"
     ],
@@ -909,6 +1073,10 @@
     "year": "2026",
     "month": 3,
     "section": "story",
+    "tags": [
+      "signal-routing",
+      "spatial-audio"
+    ],
     "url": "forever.html#wireless",
     "main_image": "assets/images/misc/listener_plot.jpg",
     "description": "Working as an A1 FOH, A2 and AV technician accross NYC exposed me to new tools like interpretation systems, wireless systems for stage crews, high-security infrared distribution, networked audio, and zoned routing to balconies, lobbies, monitors and restrooms.\n\nI worked across different scales, from large institutions to low-budget setups. These infrastructures started to blend into my practice. Large systems gave me access to high control and reliability while lower-budget consumer systems highlighted the benefits of having a single foolproof specific function.\n\nI found excitement in quick problem-solving situations. When a mixer failed 2 minutes before a show, I turned the monitors around, patched microphones directly into them and used their built-in preamps to create a mix. Piano, brass, vocals and percussion were distributed across a wall of speakers, each functioning as its own independent channel. My personal practice seemed particularly suited to these kinds of disaster situations.\n\nI started replicating more compact versions of these systems for myself. Distributed processing, wireless control, modular routing and devices that could communicate with each other.\n\nThe Listener System was a first attempt. Wireless units, each mounted to its own speaker, processing locally and coordinated from a single controller, creating spatial audio without fixed cabling infrastructure. This project was ultimately abandoned but it made way for a different type of routing. One to many. One source, different outputs. The speaker shapes the sound."
@@ -920,6 +1088,11 @@
     "year": "2026",
     "month": 10,
     "section": "story",
+    "tags": [
+      "signal-routing",
+      "spatial-audio",
+      "cyclical-processing"
+    ],
     "url": "forever.html#one-to-many",
     "main_image": "",
     "description": "Throughout my process, I seem to constantly come back to trying to create as much as I can from one source. Whether it’s in spatial audio, where one active microphone feeds multiple physical paths, or from my synth sending the same sound to a PA, amp, and transducer, or my compositional process of recording the same sound over and over to create different iterations of itself.\n\nI think this connects to exercises I would do as a teenager on drums, where I would try to extract as many sounds as possible from a single instrument. I spent several weeks playing with only one cymbal, one floor tom, one hi-hat, etc., imagining what would happen if I was called for a gig and only had that available.\n\nMy spatial audio interests that started in 2021 seem to be shifting towards <i>spaced out</i> audio, in the sense of using different outputs types to give sound different functions and feel. Similar to an acousmonium.\n\nRecently, I made the mistake of using a TRS-to-XLR adapter on a stereo output to send sound to an amp. I was confused as to what was happening during that show (I was performing for 2.5 hours straight), until I realized the sound was cancelling itself out. The result was a stereo difference signal (L−R), similar to the Side component in Mid/Side processing. It sounded almost like isolating the reverb and stereo effects, as sounds common to both channels, including much of the direct sound, were cancelled out.\n\nI think this opens up, or further extends, this pathway of “one to many,” adding possibilities for shaping sound through circuitry alone rather than through DSP. I will implement this in my next electronic build."
@@ -931,6 +1104,11 @@
     "year": "2026",
     "month": 12,
     "section": "story",
+    "tags": [
+      "feedback",
+      "spatial-audio",
+      "signal-routing"
+    ],
     "url": "forever.html#third-space",
     "main_image": null,
     "description": "After a little over a year as an AV technician in NYC, I started to notice how much of my previous experience was showing up in this work. Touring had taught me logistics. DIY had taught me how to work with minimal gear and troubleshoot. Being a drummer helped with load-ins, knowing how to move equipment safely and how to help others. What felt like one year of experience was actually the tip of a twenty-year accumulation.\n\nIt felt extremely validating to be seen, appreciated, endorsed and recommended. I was being trusted with site visits, system designs, and runbook rewrites. I started hearing that people felt comfortable throwing me into situations because I would always \"figure it out\".\n\nWorking with feedback as a creative tool made it fun to ring out a room and get a feel for how spaces react. My spatial audio practice helped me understand old building audio routing, where the patch points are in the walls, nobody knows what goes where, and the amps live in the cellar. It felt very similar to how I approach installations. In fact, I often felt like I was creating incognito sound installations for these institutional and corporate events. My years as an accompanist taught me how to listen to someone else’s creative intentions and translate them into technical decisions.\n\nAV was feeding back into my artistic practice, too. I was constantly being exposed to new systems, limitations, and problems I wouldn’t have created for myself. The tools started to overlap, and the systems I was learning at work became part of my vocabulary for MAYSUN.\n\nFor a long time, I thought of it as Etienne Mason feeding MAYSUN. My life and experiences were the source. What I was now realizing was that MAYSUN was feeding back into Etienne Mason. Which is very meta considering how often I feed sounds back into their source. Still two distinct channels, but there’s more and more crossbleed. A third space."
