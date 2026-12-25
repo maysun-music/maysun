@@ -508,6 +508,119 @@
       transition: background-color 3.5s ease, color 3.5s ease;
     }
 
+    /* The relationship companion is a separate pane of the existing item dialog. */
+    #overlay-connections {
+      display: none;
+    }
+
+    @media (min-width: 1180px) and (hover: hover) and (pointer: fine) {
+      body.overlay-with-connections {
+        --connections-width: 216px;
+        --connections-gap: 18px;
+        --overlay-total-width: min(92vw, calc(1120px + var(--connections-width) + var(--connections-gap)));
+        --overlay-left: calc((100vw - var(--overlay-total-width)) / 2);
+      }
+
+      body.overlay-with-connections #overlay-panel {
+        left: var(--overlay-left);
+        transform: none;
+        width: calc(var(--overlay-total-width) - var(--connections-width) - var(--connections-gap));
+      }
+
+      body.overlay-with-connections #overlay-nav {
+        left: var(--overlay-left);
+      }
+
+      body.overlay-with-connections #overlay-close {
+        right: var(--overlay-left);
+      }
+
+      body.overlay-with-connections #overlay-connections:not([hidden]) {
+        display: block;
+        position: fixed;
+        top: max(46px, 5vh);
+        right: var(--overlay-left);
+        width: var(--connections-width);
+        max-height: calc(100% - max(92px, 10vh));
+        overflow: auto;
+        overscroll-behavior: contain;
+        background: var(--color-bg);
+        color: var(--color-main);
+        padding: 18px 16px;
+        z-index: 2001;
+        scrollbar-color: var(--color-main) transparent;
+      }
+
+      body.overlay-with-connections #overlay-panel .related-items {
+        display: none;
+      }
+
+      #overlay-mini-map {
+        width: 100%;
+        display: block;
+        overflow: visible;
+      }
+
+      #overlay-connection-years {
+        display: block;
+        min-height: 1.2em;
+        margin-top: 3px;
+        font-size: 10px;
+        line-height: 1.3;
+        text-align: right;
+        opacity: .72;
+      }
+
+      #overlay-connection-list {
+        list-style: none;
+        margin: 18px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+
+      #overlay-connection-list a {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 7px;
+        align-items: baseline;
+        font-size: 12px;
+        line-height: 1.35;
+        text-decoration: none;
+      }
+
+      #overlay-connection-list a span:first-child {
+        overflow-wrap: anywhere;
+      }
+
+      #overlay-connection-list a .connection-year {
+        font-size: 10px;
+        color: var(--color-muted);
+        white-space: nowrap;
+      }
+
+      #overlay-connection-list a:hover,
+      #overlay-connection-list a:focus-visible,
+      #overlay-connection-list a.connection-hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      #overlay-mini-map .mini-node.connection-hover {
+        opacity: 1;
+        fill: var(--color-accent);
+        stroke: var(--color-main);
+        stroke-width: 1;
+      }
+
+      #overlay-mini-map .mini-connection.connection-hover {
+        opacity: 1;
+        stroke-width: 1.3;
+        stroke-dashoffset: 0;
+        animation: none;
+      }
+    }
+
     #overlay-content {
       min-width: 0;
       overflow-wrap: anywhere;
@@ -1103,13 +1216,20 @@
   </footer>
 
   <div id="overlay-backdrop" aria-hidden="true"></div>
-  <div id="overlay-nav" aria-label="Navigate items">
-    <button id="overlay-prev" type="button" aria-label="Previous item">←</button>
-    <button id="overlay-next" type="button" aria-label="Next item">→</button>
-  </div>
-  <button id="overlay-close" type="button" aria-label="Close article">×</button>
-  <div id="overlay-panel" role="dialog" aria-modal="true" aria-label="Item details" tabindex="-1">
-    <div id="overlay-content"></div>
+  <div id="overlay-dialog" role="dialog" aria-modal="true" aria-label="Item details" hidden>
+    <div id="overlay-nav" aria-label="Navigate items">
+      <button id="overlay-prev" type="button" aria-label="Previous item">←</button>
+      <button id="overlay-next" type="button" aria-label="Next item">→</button>
+    </div>
+    <button id="overlay-close" type="button" aria-label="Close article">×</button>
+    <div id="overlay-panel" tabindex="-1">
+      <div id="overlay-content"></div>
+    </div>
+    <aside id="overlay-connections" aria-label="Connected archive items" hidden>
+      <svg id="overlay-mini-map" role="img" aria-label="Relationship matrix"></svg>
+      <span id="overlay-connection-years" aria-hidden="true"></span>
+      <ul id="overlay-connection-list" aria-label="Related items"></ul>
+    </aside>
   </div>
 
   <script>
@@ -1131,6 +1251,11 @@
     const panel = document.getElementById('overlay-panel');
     const content = document.getElementById('overlay-content');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktopConnections = window.matchMedia('(min-width: 1180px) and (hover: hover) and (pointer: fine)');
+    const overlayDialog = document.getElementById('overlay-dialog');
+    const overlayConnections = document.getElementById('overlay-connections');
+    let hoveredConnectionId = null;
+    let focusedConnectionId = null;
 
     function fetchJSON(url) {
       return fetch(url).then(res => {
@@ -1617,6 +1742,47 @@
       highlightMatrix(null);
     }
 
+    function matrixConnections(id) {
+      const active = miniMap.get(id);
+      if (!active) return [];
+      const ranked = [...(similarityMap.get(id) || new Map()).entries()]
+        .filter(([relatedId]) => miniMap.has(relatedId))
+        .sort((a, b) => b[1] - a[1]);
+      const top = ranked.slice(0, 5);
+
+      // Keep the existing similarity scores, but include a genuine connection
+      // outside the active cluster when one exists and the top five are local.
+      const acrossClusters = ([relatedId]) => miniMap.get(relatedId).cluster !== active.cluster;
+      if (!top.some(acrossClusters)) {
+        const crossYear = ranked.find(acrossClusters);
+        if (crossYear) {
+          if (top.length === 5) top[4] = crossYear;
+          else top.push(crossYear);
+        }
+      }
+
+      return top;
+    }
+
+    function writeMatrixYears(yearNote, active, top) {
+      const activeYear = active.year || active.cluster;
+
+      const relatedYears = [...new Set(
+        top.map(([relatedId]) => miniMap.get(relatedId)?.year)
+          .filter(year => year && year !== activeYear)
+      )].sort((a, b) => Number(b) - Number(a));
+
+      const activeLabel = document.createElement('strong');
+      activeLabel.textContent = activeYear;
+
+      yearNote.replaceChildren(activeLabel);
+
+      if (relatedYears.length) {
+        yearNote.append(', ' + relatedYears.join(', '));
+      }
+
+    }
+
     function highlightMatrix(id) {
       if (!matrixLines) return;
       matrixLines.replaceChildren();
@@ -1634,37 +1800,9 @@
       }
       active.circle.classList.add('active');
 
-      const ranked = [...(similarityMap.get(id) || new Map()).entries()]
-        .filter(([relatedId]) => miniMap.has(relatedId))
-        .sort((a, b) => b[1] - a[1]);
-      const top = ranked.slice(0, 5);
+      const top = matrixConnections(id);
 
-      // Keep the existing similarity scores, but include a genuine connection
-      // outside the active cluster when one exists and the top five are local.
-      const acrossClusters = ([relatedId]) => miniMap.get(relatedId).cluster !== active.cluster;
-      if (!top.some(acrossClusters)) {
-        const crossYear = ranked.find(acrossClusters);
-        if (crossYear) {
-          if (top.length === 5) top[4] = crossYear;
-          else top.push(crossYear);
-        }
-      }
-
-      const activeYear = active.year || active.cluster;
-
-      const relatedYears = [...new Set(
-        top.map(([relatedId]) => miniMap.get(relatedId)?.year)
-          .filter(year => year && year !== activeYear)
-      )].sort((a, b) => Number(b) - Number(a));
-
-      const activeLabel = document.createElement('strong');
-      activeLabel.textContent = activeYear;
-
-      yearNote.replaceChildren(activeLabel);
-
-      if (relatedYears.length) {
-        yearNote.append(', ' + relatedYears.join(', '));
-      }
+      writeMatrixYears(yearNote, active, top);
 
       top.forEach(([relatedId]) => {
         const related = miniMap.get(relatedId);
@@ -1677,6 +1815,113 @@
         }));
       });
     }
+
+    function setConnectionHighlight() {
+      const id = hoveredConnectionId || focusedConnectionId;
+      overlayConnections.querySelectorAll('[data-connection-id]').forEach(el => {
+        el.classList.toggle('connection-hover', !!id && el.getAttribute('data-connection-id') === id);
+      });
+    }
+
+    function clearOverlayConnections() {
+      document.body.classList.remove('overlay-with-connections');
+      overlayConnections.hidden = true;
+      hoveredConnectionId = null;
+      focusedConnectionId = null;
+      document.getElementById('overlay-mini-map').replaceChildren();
+      document.getElementById('overlay-connection-years').textContent = '';
+      document.getElementById('overlay-connection-list').replaceChildren();
+    }
+
+    function renderOverlayConnections(item) {
+      clearOverlayConnections();
+      if (!item || !desktopConnections.matches || !miniMap.has(item.id)) return;
+
+      const active = miniMap.get(item.id);
+      const top = matrixConnections(item.id);
+      const linked = new Set(top.map(([id]) => id));
+      const map = document.getElementById('overlay-mini-map');
+      const sourceMap = document.getElementById('mini-map');
+      const years = document.getElementById('overlay-connection-years');
+      const list = document.getElementById('overlay-connection-list');
+
+      map.setAttribute('viewBox', sourceMap.getAttribute('viewBox'));
+      map.setAttribute('aria-label', 'Relationships for ' + item.title);
+      const lines = svgElement('g', {});
+      map.appendChild(lines);
+
+      top.forEach(([id]) => {
+        const related = miniMap.get(id);
+        lines.appendChild(svgElement('path', {
+          d: 'M ' + active.x + ' ' + active.y + ' L ' + related.x + ' ' + related.y,
+          pathLength: 1,
+          class: 'mini-connection',
+          'data-connection-id': id
+        }));
+
+        const record = allItems.find(entry => entry.id === id);
+        const href = record && itemHref(record);
+        if (!href) return;
+
+        const li = document.createElement('li');
+        const anchor = document.createElement('a');
+        anchor.href = href;
+        anchor.setAttribute('data-connection-id', id);
+        if (isOverlayItem(record)) anchor.dataset.overlay = 'item/' + record.id;
+        const title = document.createElement('span');
+        title.textContent = record.title;
+        const year = document.createElement('span');
+        year.className = 'connection-year';
+        year.textContent = record.year || '';
+        anchor.append(title, year);
+        li.append(anchor);
+        list.append(li);
+
+        anchor.addEventListener('mouseenter', () => {
+          hoveredConnectionId = id;
+          setConnectionHighlight();
+        });
+        anchor.addEventListener('mouseleave', () => {
+          hoveredConnectionId = null;
+          setConnectionHighlight();
+        });
+        anchor.addEventListener('focus', () => {
+          focusedConnectionId = id;
+          setConnectionHighlight();
+        });
+        anchor.addEventListener('blur', () => {
+          focusedConnectionId = null;
+          setConnectionHighlight();
+        });
+      });
+
+      miniMap.forEach((node, id) => {
+        const circle = node.circle.cloneNode(false);
+        const visible = visibleIds.has(id);
+        const classes = ['mini-node'];
+        if (matrixIsFiltered) classes.push(visible ? 'filtered' : 'not-visible');
+        if (linked.has(id)) classes.push('related');
+        if (id === item.id) classes.push('active');
+        circle.setAttribute('class', classes.join(' '));
+        circle.setAttribute('data-connection-id', id);
+        map.append(circle);
+      });
+
+      writeMatrixYears(years, active, top);
+      overlayConnections.hidden = false;
+      document.body.classList.add('overlay-with-connections');
+      overlayConnections.scrollTop = 0;
+    }
+
+    desktopConnections.addEventListener('change', () => {
+      const focusWasInConnections = overlayConnections.contains(document.activeElement);
+      if (currentOverlayItemId) {
+        renderOverlayConnections(allItems.find(item => item.id === currentOverlayItemId));
+        if (focusWasInConnections) panel.focus({ preventScroll: true });
+      } else {
+        clearOverlayConnections();
+      }
+    });
 
     syncControls();
 
@@ -2376,6 +2621,7 @@
       if (!currentOverlayKey) lastFocusedElement = document.activeElement;
       currentOverlayKey = key;
       currentOverlayItemId = id;
+      overlayDialog.hidden = false;
       document.getElementById('overlay-backdrop').classList.add('visible');
       panel.style.display = 'block';
       document.getElementById('overlay-close').style.display = 'block';
@@ -2396,6 +2642,7 @@
         renderItemOverlay(id);
         document.title = item.title + ' · MAYSUN';
       }
+      renderOverlayConnections(item);
       panel.scrollTop = 0;
       panel.focus({ preventScroll: true });
       updateOverlayNav();
@@ -2407,6 +2654,8 @@
       currentOverlayItemId = null;
       document.getElementById('overlay-backdrop').classList.remove('visible');
       panel.style.display = 'none';
+      clearOverlayConnections();
+      overlayDialog.hidden = true;
       document.getElementById('overlay-close').style.display = 'none';
       document.getElementById('overlay-nav').style.display = 'none';
       document.body.style.overflow = '';
@@ -2453,7 +2702,7 @@
       }
       if (e.key === 'Tab') {
         const selector = 'a[href], button:not([disabled]), textarea, input, iframe';
-        const focusable = Array.from(document.querySelectorAll('#overlay-panel ' + selector.split(', ').join(', #overlay-panel ') + ', #overlay-nav button:not([disabled]), #overlay-close'))
+        const focusable = Array.from(overlayDialog.querySelectorAll(selector))
           .filter(el => el.getClientRects().length);
         if (focusable.length) {
           const first = focusable[0];
