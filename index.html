@@ -969,13 +969,15 @@
       text-underline-offset: 3px;
     }
 
+    @media (max-width: 680px) {
+      .grid-item-story.grid-item-text .grid-item-link {
+        aspect-ratio: auto;
+      }
+    }
+
     @media (max-width: 350px) {
       #mini-map-container {
         width: 75px;
-      }
-
-      .grid-item {
-        grid-column: span 4;
       }
     }
 
@@ -1185,7 +1187,7 @@
       const sizes = {
         span,
         tablet: Math.min(span, 4),
-        mobile: textOnly || span === 4 ? 4 : 2
+        mobile: 2
       };
       layoutSizes.set(item.id, sizes);
       return sizes;
