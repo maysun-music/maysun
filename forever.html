@@ -9,6 +9,7 @@
   <!-- GLOBAL NAV STYLES -->
   <link rel="stylesheet" href="../styles/global.css">
   <script src="../components/nav.js"></script>
+  <script src="../archive-relations.js"></script>
 
   <style>
     * {
@@ -65,16 +66,62 @@
     }
 
     #jumpLatest {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 2px 4px;
-      border: 0.5px solid var(--color-main);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 4px 8px;
+      width: 100%;
+      margin-bottom: 6px;
+      padding: 8px;
+      border: 1px solid var(--color-line);
+      border-radius: 7px;
       background: transparent;
       color: var(--color-main);
-      font-family: Helvetica, Arial, sans-serif;
-      font-size: 8px;
+      font: inherit;
+      text-align: left;
       cursor: pointer;
     }
+
+    #jumpLatest:hover, #jumpLatest:focus-visible {
+      border-color: var(--color-main);
+      background: color-mix(in srgb, var(--color-main) 8%, transparent);
+    }
+
+    #jumpLatest .latest-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      opacity: .75;
+    }
+
+    #jumpLatest .latest-title {
+      grid-column: 1;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    #jumpLatest .latest-arrow {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      font-size: 18px;
+    }
+
+    #latestUpdated {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      opacity: .75;
+    }
+
+    #latestUpdated:empty { display: none; }
+
+    @media (max-width: 768px) {
+      #chapterLatest { display: none; }
+      .grid-nav.open #chapterLatest { display: block; margin-bottom: 14px; }
+    }
+
+    /* Keep desktop navigation, without the repeated MAYSUN logo. */
+    .menu-container > a:first-child { display: none; }
+    .menu-container { min-height: 52px; }
 
     .section {
       padding: 60px 0;
@@ -174,22 +221,28 @@
     }
 
     .grid-square.filled {
-      background: var(--color-accent);
-      border-color: var(--color-accent);
-      color: var(--color-bg);
+      background: #555c60;
+      border-color: #555c60;
+      color: var(--color-main);
     }
 
     .grid-square.active {
-      background: var(--color-main);
-      border-color: var(--color-main);
-      color: var(--color-bg);
-      outline: 1px solid var(--color-main);
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #555c60;
+      outline: 1px solid var(--color-accent);
       outline-offset: 2px;
       z-index: 10;
     }
 
+    .grid-square.filled.connection-related:not(.active) {
+      outline: 1px solid color-mix(in srgb, var(--color-main) 75%, transparent);
+      outline-offset: 1px;
+    }
+
     .grid-square:hover {
-      transform: scale(1.2);
+      outline: 1px solid var(--color-main);
+      outline-offset: 1px;
       z-index: 9;
     }
 
@@ -464,12 +517,20 @@
   <!-- Grid Navigation -->
   <div class="grid-nav" id="gridNav">
 
-    <button id="chapterToggle" aria-expanded="false" aria-controls="gridContainer">
+    <button id="chapterToggle" aria-expanded="false" aria-controls="chapterLatest gridContainer">
       <span id="currentChapter">CHAPTERS</span>
       <span id="chapterArrow">+</span>
     </button>
 
-    <div class="grid-container" id="gridContainer"></div>
+    <div id="chapterLatest">
+      <button id="jumpLatest" type="button">
+        <span class="latest-label">latest entry</span>
+        <span class="latest-title"></span>
+        <span class="latest-arrow" aria-hidden="true">↘</span>
+      </button>
+      <span id="latestUpdated"></span>
+    </div>
+    <div class="grid-container" id="gridContainer" role="group" aria-label="Chapter navigation" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></div>
 
   </div>
 
@@ -479,7 +540,6 @@
   <!-- Main Content -->
   <div class="content-container">
     <h1>FOREVER IN SOUND</h1>
-    <button id="jumpLatest">latest entry</button>
     <div id="sectionsContainer"></div>
   </div>
 
@@ -487,6 +547,8 @@
   <script>
     let sections = [];
     let players = [];
+    const chapterSimilarity = new Map();
+    let readingChapter = 0;
 
     // Load content from JSON
     fetch('../data/forever.json')
@@ -505,6 +567,7 @@
         setupScrollObserver();
         setupMobileChapterNavigation();
         setupKeyboardNavigation();
+        loadChapterRelations();
       });
 
     function renderSections() {
@@ -587,11 +650,9 @@
     function setupJumpLatest() {
       const button = document.getElementById('jumpLatest');
       if (!button || sections.length === 0) return;
-
       const latest = sections[sections.length - 1];
-
-      button.textContent = 'latest entry';
-
+      button.querySelector('.latest-title').textContent =
+        String(sections.length).padStart(2, '0') + ' · ' + latest.title.replace(/^\d+\.\s*/, '');
 
       fetch('https://api.github.com/repos/maysun-music/maysun/commits?path=data/forever.json&page=1&per_page=1')
         .then(res => res.json())
@@ -599,19 +660,67 @@
           const dateStr = commits?.[0]?.commit?.author?.date;
           if (dateStr) {
             const d = new Date(dateStr);
-            const monthNames = [
-              'January', 'February', 'March', 'April', 'May', 'June',
-              'July', 'August', 'September', 'October', 'November', 'December'
-            ];
-            button.textContent = `latest entry — ${monthNames[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+            document.getElementById('latestUpdated').textContent =
+              'updated ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
           }
         })
-        .catch(() => {
-          // API call failed or rate-limited — button just stays as "latest entry"
-        });
+        .catch(() => {});
 
       button.addEventListener('click', () => {
         navigateToChapter(latest.id);
+        closeChapterNavigation();
+      });
+    }
+
+    async function loadChapterRelations() {
+      try {
+        const fetchData = path => fetch('../data/' + path).then(res => {
+          if (!res.ok) throw new Error(path + ': ' + res.status);
+          return res.json();
+        });
+        const [diy, albums, spatial, installations, process, shows, tags] = await Promise.all([
+          fetchData('diy_makes.json'),
+          fetchData('albums.json'),
+          fetchData('spatial_templates.json'),
+          fetchData('installations.json'),
+          fetchData('creative_process.json'),
+          fetchData('shows.json'),
+          fetchData('archive_tags.json').catch(() => ({ tags: [], aliases: {} }))
+        ]);
+        configureArchiveTags(tags);
+        const archive = assembleArchiveItems(diy, albums, spatial, sections, installations, process, shows);
+        buildSimilarityMap(archive, chapterSimilarity);
+        drawChapterConnections();
+      } catch (error) {
+        console.warn('Chapter relationships are unavailable:', error);
+      }
+    }
+
+    function chapterConnections(index) {
+      const chapter = sections[index];
+      if (!chapter) return [];
+      const ids = new Map(sections.map((s, i) => [s.id, i]));
+      const ranked = [...(chapterSimilarity.get(chapter.id) || new Map()).entries()]
+        .filter(([id]) => ids.has(id))
+        .sort((a, b) => b[1] - a[1]);
+      const top = ranked.slice(0, 5);
+      const acrossYears = ([id]) => String(sections[ids.get(id)].year) !== String(chapter.year);
+      if (!top.some(acrossYears)) {
+        const across = ranked.find(acrossYears);
+        if (across) {
+          if (top.length === 5) top[4] = across;
+          else top.push(across);
+        }
+      }
+      return top.map(([id]) => ids.get(id));
+    }
+
+    function drawChapterConnections() {
+      const grid = document.getElementById('gridContainer');
+      if (!sections.length) return;
+      const related = new Set(chapterConnections(readingChapter));
+      grid.querySelectorAll('.grid-square').forEach((square, i) => {
+        square.classList.toggle('connection-related', related.has(i));
       });
     }
 
@@ -645,9 +754,10 @@
 
         grid.appendChild(square);
       });
+      drawChapterConnections();
     }
 
-    function navigateToChapter(id) {
+    function navigateToChapter(id, behavior = 'smooth') {
       const target = document.getElementById(id);
 
       if (!target) return;
@@ -655,7 +765,7 @@
       history.replaceState(null, '', '#' + id);
 
       target.scrollIntoView({
-        behavior: 'smooth',
+        behavior,
         block: 'start'
       });
     }
@@ -743,6 +853,8 @@
             `${number} / ${sections.length} · ${title}`;
 
           activeIndex = index;
+          readingChapter = index;
+          drawChapterConnections();
         }
 
         ticking = false;
@@ -761,65 +873,27 @@
     }
 
     function setupKeyboardNavigation() {
-      // Only enable on desktop
-      if (window.innerWidth <= 768) return;
+      // Use the same reading position as the selected chapter, including
+      // external keyboards on mobile. Leave text editing and media alone.
+      document.addEventListener('keydown', e => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (e.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], video, audio, iframe')) return;
+        const direction = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+        if (!direction || !sections.length) return;
 
-      let currentIndex = 0;
+        e.preventDefault();
+        const gridFocused = !!e.target.closest?.('.grid-square');
+        const nextIndex = Math.max(0, Math.min(sections.length - 1, readingChapter + direction));
+        if (nextIndex === readingChapter) return;
 
-      function updateCurrentIndex() {
-        // match your actual “reading line” near the top, not the middle
-        const headerOffset = 120; // adjust if needed (nav + padding)
-        const scrollPosition = window.scrollY + headerOffset;
-
-        let found = false;
-
-        for (let i = sections.length - 1; i >= 0; i--) {
-          const el = document.getElementById(sections[i].id);
-          if (el && el.offsetTop <= scrollPosition) {
-            currentIndex = i;
-            found = true;
-            break;
-          }
-        }
-
-        if (!found) currentIndex = 0;
-      }
-
-      // Navigate to next/previous chapter
-      function navigateChapter(direction) {
-        updateCurrentIndex();
-
-        let newIndex = currentIndex + direction;
-
-        // Clamp to valid range
-        if (newIndex < 0) newIndex = 0;
-        if (newIndex >= sections.length) newIndex = sections.length - 1;
-
-        // Scroll to new chapter
-        navigateToChapter(sections[newIndex].id);
-      }
-
-      // Listen for arrow keys
-      document.addEventListener('keydown', (e) => {
-        // Ignore if user is typing in an input/textarea
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
-        switch (e.key) {
-          case 'ArrowUp':
-          case 'ArrowLeft':
-            e.preventDefault();
-            navigateChapter(-1); // Previous chapter
-            break;
-          case 'ArrowDown':
-          case 'ArrowRight':
-            e.preventDefault();
-            navigateChapter(1); // Next chapter
-            break;
+        // Immediate keyboard navigation avoids smooth-scroll race conditions
+        // when keys are pressed repeatedly.
+        readingChapter = nextIndex;
+        navigateToChapter(sections[nextIndex].id, 'instant');
+        if (gridFocused) {
+          document.querySelector('.grid-square[data-index="' + nextIndex + '"]')?.focus({ preventScroll: true });
         }
       });
-
-      // Update current index as user scrolls
-      window.addEventListener('scroll', updateCurrentIndex);
     }
 
     function loadYouTube(placeholder) {

@@ -7,13 +7,13 @@
     "month": 9,
     "url": "speakon_box.html",
     "section": "fabrication",
-    "main_image": "assets/images/diy_devices/speakon_box/main_speakonbox_1600w.jpg",
     "tags": [
       "amplification"
     ],
+    "main_image": "assets/images/diy_devices/speakon_box/main_speakonbox_1600w.jpg",
     "thumb": "assets/images/diy_devices/speakon_box/main_speakonbox_400w.jpg",
-    "back_story": [],
-    "short_description": "A compact two-channel amplifier box for driving transducers.\n\nBuilt around a TPA3116D2 amplifier with two 1/4\" unbalanced inputs, two speakON outputs, and a combined volume and power knob. Powered by an external 12V supply, with a pink LED power indicator.",
+    "description": "A compact two-channel amplifier box for driving transducers.",
+    "technical": "Built around a TPA3116D2 amplifier with two 1/4\" unbalanced inputs, two speakON outputs, and a combined volume and power knob. Powered by an external 12V supply, with a pink LED power indicator.",
     "components": [
       "TPA3116D2 two-channel amplifier board",
       "2x 1/4\" TS connectors",
@@ -50,8 +50,7 @@
     ],
     "main_image": "assets/images/diy_devices/cyclv2/main_cycl_v2_1600w.jpg",
     "thumb": "assets/images/diy_devices/cyclv2/main_cycl_v2_400w.jpg",
-    "short_description": "CYCL V2 is the second iteration of CYCL, a standalone granular synthesizer and real-time audio processing instrument with an integrated microphone and auxiliary audio input.\n\nThis version distributes stereo audio processing across two Daisy Seed microcontrollers, with an emphasis on playability, simultaneous processing and continuous sound manipulation.",
-    "back_story": "Aug 2026: Designed a custom PCB integrating two Daisy Seed microcontrollers.\n\nSept 2026: Assembled the PCB and began testing digital audio communication over SAI2.\n\nOct 2026: Extensive SAI2 testing and collaboration with the Daisy development team contributed to changes in the open-source libDaisy library. Due to unresolved clock issues, SAI2 audio communication was put on hold in favor of a stereo analog connection between the two Seeds. The PCB retains SAI2 compatibility.\n\nDesigned and tested a dedicated preamplifier circuit for the Primo EM272 microphone capsule.\n\nDec 2026: Repurposed an old AVID audio interface enclosure to house CYCL V2 components and controls.\n\nSAI2 research and development thread: https://community.daisy.audio/t/seed-to-seed-over-sai2-one-way-audio-works-reverse-direction-always-silent/9215",
+    "description": "CYCL V2 is the second iteration of CYCL, a standalone granular synthesizer and real-time audio processing instrument with an integrated microphone and auxiliary audio input.\n\nThis version distributes stereo audio processing across two Daisy Seed microcontrollers, with an emphasis on playability, simultaneous processing and continuous sound manipulation.",
     "components": [
       "2x Daisy Seed V3",
       "Custom dual Daisy PCB",
@@ -63,6 +62,33 @@
       "2 momentary buttons",
       "2 analog toggle switches",
       "Repurposed AVID aluminum enclosure"
+    ],
+    "field_notes": [
+      {
+        "date": "2026-08",
+        "text": "Designed a custom PCB integrating two Daisy Seed microcontrollers."
+      },
+      {
+        "date": "2026-09",
+        "text": "Assembled the PCB and began testing digital audio communication over SAI2."
+      },
+      {
+        "date": "2026-10",
+        "text": "Extensive SAI2 testing and collaboration with the Daisy development team contributed to changes in the open-source libDaisy library. Due to unresolved clock issues, SAI2 audio communication was put on hold in favor of a stereo analog connection between the two Seeds. The PCB retains SAI2 compatibility."
+      },
+      {
+        "text": "Designed and tested a dedicated preamplifier circuit for the Primo EM272 microphone capsule."
+      },
+      {
+        "date": "2026-12",
+        "text": "Repurposed an old AVID audio interface enclosure to house CYCL V2 components and controls."
+      }
+    ],
+    "links": [
+      {
+        "label": "SAI2 research and development thread",
+        "url": "https://community.daisy.audio/t/seed-to-seed-over-sai2-one-way-audio-works-reverse-direction-always-silent/9215"
+      }
     ]
   },
   {
@@ -80,14 +106,9 @@
     ],
     "main_image": "assets/images/diy_devices/tap_triggers/main_tap-trigger_1600w.jpg",
     "thumb": "assets/images/diy_devices/tap_triggers/main_tap-trigger_400w.jpg",
-    "short_description": "A 4-channel system intended for tap dance that converts piezo hits into MIDI notes.\n\nBuilt for Melissa Almaguer to trigger bird songs from a Roland SP-404mkII, while visually blending with the dance board.\n\nThe receiver is powered over USB 5V, accepts four 1/4\" trigger inputs, includes a gate/sensitivity knob, and has an LED indicator.",
-    "back_story": "Built for friend Melissa Almaguer, who wanted a way to trigger sounds from a Roland SP-404 using her feet while performing.\n\nThe goal was to make triggers that could blend naturally with the dance board, and not feel like separate electronic equipment.\n\nEach trigger is made from a piezo mounted inside a small handmade plywood box with the acrylic pad over the piezo which allows to fine tune tension with a felt spacer. Reclaimed materials were used and finished with satin polyurethane. The receiver is housed in an aluminum enclosure and converts the four trigger inputs into MIDI over USB.\n\nA single knob raises the gate threshold, making the triggers less sensitive when needed. An LED on the receiver flickers when a trigger is received.",
-    "links": [
-      {
-        "label": "for Melissa Almaguer",
-        "url": "https://www.melissaalmaguer.com/"
-      }
-    ],
+    "description": "A 4-channel system intended for tap dance that converts piezo hits into MIDI notes.\n\nBuilt for Melissa Almaguer to trigger bird songs from a Roland SP-404mkII, while visually blending with the dance board.",
+    "back_story": "Built for friend Melissa Almaguer, who wanted a way to trigger sounds from a Roland SP-404 using her feet while performing.\n\nThe goal was to make triggers that could blend naturally with the dance board, and not feel like separate electronic equipment.",
+    "technical": "The receiver is powered over USB 5V, accepts four 1/4\" trigger inputs, includes a gate/sensitivity knob, and has an LED indicator.\n\nEach trigger is made from a piezo mounted inside a small handmade plywood box with the acrylic pad over the piezo which allows to fine tune tension with a felt spacer. Reclaimed materials were used and finished with satin polyurethane. The receiver is housed in an aluminum enclosure and converts the four trigger inputs into MIDI over USB.\n\nA single knob raises the gate threshold, making the triggers less sensitive when needed. An LED on the receiver flickers when a trigger is received.",
     "components": [
       "ESP32-S3",
       "10K potentiometer",
@@ -109,6 +130,12 @@
       "assets/images/diy_devices/tap_triggers/bts05_tap-trigger_900h.jpg",
       "assets/images/diy_devices/tap_triggers/bts06_tap-trigger_900h.jpg",
       "assets/images/diy_devices/tap_triggers/bts07_tap-trigger_900h.jpg"
+    ],
+    "links": [
+      {
+        "label": "for Melissa Almaguer",
+        "url": "https://www.melissaalmaguer.com/"
+      }
     ]
   },
   {
@@ -125,8 +152,9 @@
     ],
     "main_image": "assets/images/diy_devices/bigknob_hc1/main_bigknob_1600w.jpg",
     "thumb": "assets/images/diy_devices/bigknob_hc1/main_bigknob_400w.jpg",
-    "short_description": "A modified Mackie Passive Big Knob with an integrated DIYRE HC1 headphone amplifier.\n\nBuilt as a compact monitoring and routing utility for my home Dante setup, allowing speaker and headphone monitoring without dedicating additional Dante outputs.\n\nThe HC1 is mounted directly inside the Big Knob enclosure, with an added power switch, barrel connector, side-mounted headphone output, independent headphone volume control, and extended LED and potentiometer.\n\nThe headphone output remains independant from Mackie outputs A/B.",
-    "back_story": "I was looking for a way to add headphone monitoring to my home Dante system without dedicating additional analog outputs to it.\n\nI found a Mackie Big Knob on Facebook Marketplace for cheap and initially planned to use output A for speakers and output B for headphones. This would have required a headphone amp.\n\nAs ergonomics are important to me, I did not want another box in my setup and, after opening the Big Knob, I realized there was enough space inside the enclosure to integrate a headphone amplifier directly into the unit. I started looking at DIY kits and found the DIYRE HC1.\n\nThe HC1 PCB was mounted internally, with extended wiring for the volume control, power switch, barrel connector, and LED. The side panels of the Big Knob were sanded, painted, and sealed with polyurethane.\n\nOriginally, I planned to tap the audio signal post mono/stereo switch inside the Mackie, but realized this point was post-volume knob on the Big Knob. I preferred keeping headphone volume independent from Mackie outputs A/B.\n\n Headphones remain independent from outputs A/B which can be switched, muted, dimmed and have their own volume control.\n\nAlthough originally built for monitoring and mixing, the system can also function as a compact live routing utility.\n\nFor example, a sound source can feed the inputs while Output A feeds the PA and Output B feeds a second pair of speakers elsewhere in the room. The headphone amplifier can simultaneously feed a small amp with independent volume control. This allows transitions between localized sound, full-room amplification, and distant speaker pairs without relying on a computer with tactile buttons.",
+    "description": "A modified Mackie Passive Big Knob with an integrated DIYRE HC1 headphone amplifier.\n\nBuilt as a compact monitoring and routing utility for my home Dante setup, allowing speaker and headphone monitoring without dedicating additional Dante outputs.",
+    "back_story": "I was looking for a way to add headphone monitoring to my home Dante system without dedicating additional analog outputs to it.\n\nI found a Mackie Big Knob on Facebook Marketplace for cheap and initially planned to use output A for speakers and output B for headphones. This would have required a headphone amp.\n\nAs ergonomics are important to me, I did not want another box in my setup and, after opening the Big Knob, I realized there was enough space inside the enclosure to integrate a headphone amplifier directly into the unit. I started looking at DIY kits and found the DIYRE HC1.",
+    "technical": "The HC1 is mounted directly inside the Big Knob enclosure, with an added power switch, barrel connector, side-mounted headphone output, independent headphone volume control, and extended LED and potentiometer.\n\nThe headphone output remains independant from Mackie outputs A/B.\n\nThe HC1 PCB was mounted internally, with extended wiring for the volume control, power switch, barrel connector, and LED. The side panels of the Big Knob were sanded, painted, and sealed with polyurethane.\n\nOriginally, I planned to tap the audio signal post mono/stereo switch inside the Mackie, but realized this point was post-volume knob on the Big Knob. I preferred keeping headphone volume independent from Mackie outputs A/B.\n\n Headphones remain independent from outputs A/B which can be switched, muted, dimmed and have their own volume control.\n\nAlthough originally built for monitoring and mixing, the system can also function as a compact live routing utility.\n\nFor example, a sound source can feed the inputs while Output A feeds the PA and Output B feeds a second pair of speakers elsewhere in the room. The headphone amplifier can simultaneously feed a small amp with independent volume control. This allows transitions between localized sound, full-room amplification, and distant speaker pairs without relying on a computer with tactile buttons.",
     "components": [
       "Mackie Big Knob - Passive",
       "DIYRE HC1 headphone amplifier kit",
@@ -159,8 +187,9 @@
     ],
     "main_image": "assets/images/diy_devices/euroblock_snake_qr1/main_euroblock_snake_qr1_1600w.jpg",
     "thumb": "assets/images/diy_devices/euroblock_snake_qr1/main_euroblock_snake_qr1_400w.jpg",
-    "short_description": "An 8-channel passive snake converting euroblock connections from a Xilica Solaro QR1 into more performance-friendly 1/4\" TRS connectors.\n\nBuilt for live use of a QR1 fitted with 4-input and 4-output analog Dante cards.",
-    "back_story": "I built this snake to make a Xilica Solaro QR1 more practical for live music performance.\n\nThe QR1 is fitted with 4-channel analog input and output Dante cards using euroblock connectors, which are common in AV installations but inconvenient for quick patching on stage.\n\nThe snake is housed in a small aluminum enclosure with panel-mounted jacks and a rubber grommet for strain relief. It allows the QR1 to function as a traditional live audio interface while keeping the flexibility of a Dante-based system.",
+    "description": "An 8-channel passive snake converting euroblock connections from a Xilica Solaro QR1 into more performance-friendly 1/4\" TRS connectors.\n\nBuilt for live use of a QR1 fitted with 4-input and 4-output analog Dante cards.",
+    "back_story": "I built this snake to make a Xilica Solaro QR1 more practical for live music performance.\n\nThe QR1 is fitted with 4-channel analog input and output Dante cards using euroblock connectors, which are common in AV installations but inconvenient for quick patching on stage.",
+    "technical": "The snake is housed in a small aluminum enclosure with panel-mounted jacks and a rubber grommet for strain relief. It allows the QR1 to function as a traditional live audio interface while keeping the flexibility of a Dante-based system.",
     "components": [
       "Xilica Solaro QR1",
       "Aluminum enclosure",
@@ -174,18 +203,16 @@
       "assets/images/diy_devices/euroblock_snake_qr1/bts03_euroblock_snake_qr1_900h.jpg",
       "assets/images/diy_devices/euroblock_snake_qr1/bts04_euroblock_snake_qr1_900h.jpg"
     ],
-    "in_use": "tbd",
     "field_notes": [
       {
-        "date": "08/30/26",
+        "date": "2026-08-30",
         "text": "Cable length revealed interference. Started troubleshooting and redesign."
       },
       {
-        "date": "09/09/26",
+        "date": "2026-09-09",
         "text": "2-inch cable run from TRS to euroblock gives a clean signal."
       },
       {
-        "date": "XX/XX/XX",
         "text": "Updated to euroblock-to-RJ45 connections."
       }
     ]
@@ -206,7 +233,7 @@
     ],
     "main_image": "assets/images/diy_devices/dls/main_dls_1600w.jpg",
     "thumb": "assets/images/diy_devices/dls/main_dls_400w.jpg",
-    "short_description": "Listener System is a portable spatial performance instrument composed of a wireless controller and multiple Listeners. The controller sends states, processing instructions, or sequences wirelessly to each Listener. It transmits no audio.\n\nEach Listener runs two processors. One receives the control signal, the other captures and processes audio locally. The Listeners do not share a sound source. Each one hears the room from its own perspective.\n\nBecause each Listener captures sound from a different point of view, none of them receive the exact same signal. At the same time, because they occupy the same architectural space, they respond to the same sonic environment. What is distributed is not the sound itself, but the processing. This creates the perception of sound moving through space.\n\nBy placing Listeners across a room or between connected spaces, architecture becomes part of the signal path.\n\nOne Listener or many. The system is scalable and portable.",
+    "description": "Listener System is a portable spatial performance instrument composed of a wireless controller and multiple Listeners. The controller sends states, processing instructions, or sequences wirelessly to each Listener. It transmits no audio.\n\nEach Listener runs two processors. One receives the control signal, the other captures and processes audio locally. The Listeners do not share a sound source. Each one hears the room from its own perspective.\n\nBecause each Listener captures sound from a different point of view, none of them receive the exact same signal. At the same time, because they occupy the same architectural space, they respond to the same sonic environment. What is distributed is not the sound itself, but the processing. This creates the perception of sound moving through space.\n\nBy placing Listeners across a room or between connected spaces, architecture becomes part of the signal path.\n\nOne Listener or many. The system is scalable and portable.",
     "back_story": "The system extends from my studio practice of routing sound through physical environments, recording the result, and feeding it back into the same space. I built CYCL to replicate that cyclical process live using a microphone as its primary sound source. Listener System expands this logic across multiple spaces. Instead of a single instrument hearing the room, several independent nodes capture different points of view within the same architectural container. The room feeds back into itself, and the processing moves wirelessly through space.",
     "components_tx": [
       "ESP32 WROOM-32E",
@@ -256,8 +283,9 @@
     ],
     "main_image": "assets/images/diy_devices/amp_board/main_amp_1600w.jpg",
     "thumb": "assets/images/diy_devices/amp_board/main_amp_400w.jpg",
-    "short_description": "6-channel amp board built for a home spatial audio setup. Powers six Realistic Minimus 7 speakers from a shared 24V PSU, converting balanced 1/4\" inputs to unbalanced. Open layout on a wooden base with elevated acrylic panel for airflow and mounting.",
+    "description": "6-channel amp board built for a home spatial audio setup.",
     "back_story": "My room becoming a spatial audio system, built around a secondhand Dante network, six Realistic Minimus 7 speakers, and a DIY euroblock snake. The last missing piece was amplification. Rather than purchasing a 6-channel amp, three stereo TPA3116D2 boards were combined into one as a more economical solution.",
+    "technical": "Powers six Realistic Minimus 7 speakers from a shared 24V PSU, converting balanced 1/4\" inputs to unbalanced. Open layout on a wooden base with elevated acrylic panel for airflow and mounting.",
     "components": [
       "3x TPA3116D2 stereo amp modules",
       "6x 1/4\" Switchcraft style TRS connectors",
@@ -286,8 +314,8 @@
     ],
     "main_image": "assets/images/diy_devices/euroblock_snake/main_euroblock_snake_1600w.jpg",
     "thumb": "assets/images/diy_devices/euroblock_snake/main_euroblock_snake_400w.jpg",
-    "short_description": "A 16-channel passive snake box converting 1/4\" TRS to 3.5mm euroblock.\n\nBuilt to interface AV equipment with musician-friendly connectors.\n\nThe format allows flexible routing. It can be used as 8 inputs / 8 outputs, or any combination depending on the system.\n\nDesigned for use with a home Dante setup",
-    "back_story": "Many AV devices have Dante capability but built around euroblock connectors, which can be impractical for frequent patching. These units seem to be undervalued at the moment on the second-hand market despite the fact that they have Dante cards.\n\nAfter finding a few units with analog-to-Dante channel at very low cost, I built this snake box to make it more useful to my personal use.\n\nThe box is currently used with a Xilica Solaro FR1 and QR1 as part of a modular home Dante system.",
+    "description": "A 16-channel passive snake box converting 1/4\" TRS to 3.5mm euroblock.\n\nBuilt to interface AV equipment with musician-friendly connectors.\n\nThe format allows flexible routing. It can be used as 8 inputs / 8 outputs, or any combination depending on the system.\n\nDesigned for use with a home Dante setup",
+    "back_story": "Many AV devices have Dante capability but built around euroblock connectors, which can be impractical for frequent patching. These units seem to be undervalued at the moment on the second-hand market despite the fact that they have Dante cards.\n\nAfter finding a few units with analog-to-Dante channel at very low cost, I built this snake box to make it more useful to my personal use.",
     "components": [
       "Aluminum enclosure",
       "16x 1/4\" TRS connectors",
@@ -297,7 +325,8 @@
     "gallery": [
       "assets/images/diy_devices/euroblock_snake/bts01_euroblock_snake_900h.jpg",
       "assets/images/diy_devices/euroblock_snake/bts02_euroblock_snake_900h.jpg"
-    ]
+    ],
+    "in_use": "The box is currently used with a Xilica Solaro FR1 and QR1 as part of a modular home Dante system."
   },
   {
     "id": "fume_extractor",
@@ -308,12 +337,9 @@
     "url": "fume_extractor.html",
     "section": "fabrication",
     "tags": [],
-    "relations": [
-      ""
-    ],
     "main_image": "assets/images/diy_devices/fume_extractor/main_fume_1600w.jpg",
     "thumb": "assets/images/diy_devices/fume_extractor/main_fume_400w.jpg",
-    "short_description": "Compact DIY fume extractor built around a 120mm fan with activated carbon filtration. Intended for low sound operation and a minimal footprint for soldering work",
+    "description": "Compact DIY fume extractor built around a 120mm fan with activated carbon filtration. Intended for low sound operation and a minimal footprint for soldering work",
     "back_story": "Needed a small, quiet fume extractor that wouldn’t take over my desk. I could not find a commercial options that wasn't too large, loud, or overpriced. I built a custom version using reused acrylic and simple hardware.",
     "components": [
       "120mm 1350rpm fan",
@@ -352,8 +378,13 @@
       "sound-design"
     ],
     "main_image": "assets/images/diy_devices/pizzarat/main_pizzarat_1500h.jpg",
-    "short_description": "If you're anything like us, every time you hear the magical crunch of train announcements in the NYC subway system, you think to yourself, “dang, I wish I could get that sweet sweet tone on my drums, bass, and vocals.” After multiple hours of meticulous research and modeling, we believe we have finally captured the true sonic essence of the MTA in an audio plugin. Don't believe us? Well, it's free, so... uhh... ok!\n\nPick your train line, adjust pizza toastiness, grab the bar, poke the rat.\n\nMade by Luke Nash, Jack Tipper and Etienne Mason.",
+    "description": "If you're anything like us, every time you hear the magical crunch of train announcements in the NYC subway system, you think to yourself, “dang, I wish I could get that sweet sweet tone on my drums, bass, and vocals.” After multiple hours of meticulous research and modeling, we believe we have finally captured the true sonic essence of the MTA in an audio plugin. Don't believe us? Well, it's free, so... uhh... ok!\n\nPick your train line, adjust pizza toastiness, grab the bar, poke the rat.\n\nMade by Luke Nash, Jack Tipper and Etienne Mason.",
     "back_story": "I was in the subway listening to announcement speakers distort beyond intelligibility. I posted “someone should make an MTA distortion plugin” with a video.\n\nJack Tipper replied right away: “let’s make this for april fools lmao.”\n\nLuke Nash joined and we made it happen.",
+    "gallery": [
+      "assets/images/diy_devices/pizzarat/bts01_pizzarat_700h.jpg",
+      "assets/images/diy_devices/pizzarat/bts02_pizzarat_700h.jpg",
+      "assets/images/diy_devices/pizzarat/bts03_pizzarat_700h.jpg"
+    ],
     "links": [
       {
         "label": "Download PizzaRat here",
@@ -367,11 +398,6 @@
         "label": "Jack Tipper's website",
         "url": "https://www.aotustudios.com/"
       }
-    ],
-    "gallery": [
-      "assets/images/diy_devices/pizzarat/bts01_pizzarat_700h.jpg",
-      "assets/images/diy_devices/pizzarat/bts02_pizzarat_700h.jpg",
-      "assets/images/diy_devices/pizzarat/bts03_pizzarat_700h.jpg"
     ]
   },
   {
@@ -390,7 +416,9 @@
     ],
     "main_image": "assets/images/diy_devices/cycl/main_synth_1600w.jpg",
     "thumb": "assets/images/diy_devices/cycl/main_synth_400w.jpg",
-    "short_description": "CYCL V1 is a self-contained instrument that captures and processes surrounding sound in real time. Its built-in microphone picks up musicians, audience activity, room acoustics, and even the mechanical sounds of its own controls.\n\nThe instrument continuously transforms these sounds through granular processing, rhythmic repetition, feedback, synthesis, and looping. Processed audio can be captured and returned through the signal chain, creating successive generations of sound derived from the original environment.\n\nThe instrument was designed to make this process portable and immediate, allowing complex sound processing and interaction with physical space without requiring a computer or external equipment.",
+    "description": "CYCL V1 is a self-contained instrument that captures and processes surrounding sound in real time. Its built-in microphone picks up musicians, audience activity, room acoustics, and even the mechanical sounds of its own controls.\n\nThe instrument continuously transforms these sounds through granular processing, rhythmic repetition, feedback, synthesis, and looping. Processed audio can be captured and returned through the signal chain, creating successive generations of sound derived from the original environment.\n\nThe instrument was designed to make this process portable and immediate, allowing complex sound processing and interaction with physical space without requiring a computer or external equipment.",
+    "back_story": "After years of using physical space as part of my recording process, I began looking for a way to reconnect with space in a live context, and to reamp sound through a room in real time. I had moved through many setups, including hardware synths, modular systems, samplers, and working entirely in a DAW, but none of them allowed this process to happen simply or directly in performance. I designed this instrument to be a portable, self-contained way to work with space live, without relying on external gear. It replaces the typical chain of microphone, interface, computer, DAW, and cabling, making it easier to improvise and collaborate.",
+    "technical": "The plywood enclosure also becomes part of the instrument's sound. Mechanical vibrations from the potentiometers and switches travel through the wooden body and are picked up by the built-in microphone, making the physical interaction with the instrument part of the processing system.\n\nAn 8×8 LED matrix display provides real-time visual feedback, indicating the active effect, CPU load, loop lengths, beat-repeat speeds, SunGrain tempo, per-effect gain, and input and output meters.",
     "diagram": "assets/images/diy_devices/cycl/cyclv1_diagram.png",
     "signal_flow": "CYCL has two audio inputs: a built-in MAX9814 microphone connected to Input 1, and an auxiliary input passing through an op-amp into Input 2. A dedicated potentiometer crossfades between these sources.\n\nThe selected input can be captured in a looper and/or routed through one of three Beat Repeat processors before entering the effects section.\n\nThe effects section combines granular pitch shifting, rhythmic modulation, feedback, and reverb. A separate four-voice synthesizer provides an additional sound source.\n\nAt any point, the final sound can be captured by BounceLooper and returned to the beginning of the processing chain, allowing repeated transformations of the same material.",
     "effects": [
@@ -427,8 +455,6 @@
         "description": "BounceLooper was developed as a workaround to processing limitations.\n\nPressing BounceLooper switch captures the previous two seconds of audio and plays them back at half speed upon release, producing a four-second loop. If button is held, it will freeze and repeat a short grain until released (to then become the slower loop). All other processing is reset once doing this, freeing the CPU for a new round.\n\nThe bounced audio returns to the first summing stage, where it can be processed again. Repeated bouncing progressively lowers the pitch and stretches the original material.\n\nAfter several generations, low-frequency content can extend into the infrasonic range. It is not heard but its interaction with the final compressor and limiter creates dropouts that also affect newly introduced sounds. The result resembles the progressive degradation and instability of repeatedly processed tape recordings."
       }
     ],
-    "description_after": "An 8×8 LED matrix display provides real-time visual feedback, indicating the active effect, CPU load, loop lengths, beat-repeat speeds, SunGrain tempo, per-effect gain, and input and output meters.",
-    "back_story": "After years of using physical space as part of my recording process, I began looking for a way to reconnect with space in a live context, and to reamp sound through a room in real time. I had moved through many setups, including hardware synths, modular systems, samplers, and working entirely in a DAW, but none of them allowed this process to happen simply or directly in performance. I designed this instrument to be a portable, self-contained way to work with space live, without relying on external gear. It replaces the typical chain of microphone, interface, computer, DAW, and cabling, making it easier to improvise and collaborate.\n\nThe plywood enclosure also becomes part of the instrument's sound. Mechanical vibrations from the potentiometers and switches travel through the wooden body and are picked up by the built-in microphone, making the physical interaction with the instrument part of the processing system.",
     "components": [
       "Daisy Seed Microcontroller",
       "MAX9814 Microphone",
@@ -468,127 +494,127 @@
     ],
     "field_notes": [
       {
-        "date": "05/22/25",
+        "date": "2025-05-22",
         "text": "First feedback tests with Daisy POD"
       },
       {
-        "date": "05/25/25",
+        "date": "2025-05-25",
         "text": "Starting to design first granular state."
       },
       {
-        "date": "06/15/25",
+        "date": "2025-06-15",
         "text": "DSP signal path restructure."
       },
       {
-        "date": "06/17/25",
+        "date": "2025-06-17",
         "text": "Working MAX9814 microphone into effects path."
       },
       {
-        "date": "06/18/25",
+        "date": "2025-06-18",
         "text": "Added SunPulse synth engine."
       },
       {
-        "date": "06/22/25",
+        "date": "2025-06-22",
         "text": "Added sound reactive LED. Updated synth voice."
       },
       {
-        "date": "07/15/25",
+        "date": "2025-07-15",
         "text": "Mapped knobs to synth engine controls."
       },
       {
-        "date": "07/16/25",
+        "date": "2025-07-16",
         "text": "Added Beat Repeat and chord changes."
       },
       {
-        "date": "07/22/25",
+        "date": "2025-07-22",
         "text": "Created Low Shifter granular state."
       },
       {
-        "date": "07/25/25",
+        "date": "2025-07-25",
         "text": "Created High Shifter granular state."
       },
       {
-        "date": "07/28/25",
+        "date": "2025-07-28",
         "text": "Renamed Dual-octave shifters, processing calibrated."
       },
       {
-        "date": "07/28/25",
+        "date": "2025-07-28",
         "text": "Fixed clipping issues."
       },
       {
-        "date": "07/29/25",
+        "date": "2025-07-29",
         "text": "Separated shifters into independent processors again."
       },
       {
-        "date": "07/29/25",
+        "date": "2025-07-29",
         "text": "Synth engine CPU crashing fix."
       },
       {
-        "date": "07/29/25",
+        "date": "2025-07-29",
         "text": "Added DotStar LED matrix."
       },
       {
-        "date": "07/30/25",
+        "date": "2025-07-30",
         "text": "Added logic for two simultaneous effects maximum to avoid CPU crashing."
       },
       {
-        "date": "08/01/25",
+        "date": "2025-08-01",
         "text": "Beat Repeat changed to Beat Repeat A/B/C."
       },
       {
-        "date": "09/06/25",
+        "date": "2025-09-06",
         "text": "Redesigned Dotstar LED matrix"
       },
       {
-        "date": "09/16/25",
+        "date": "2025-09-16",
         "text": "Simplified SunCrystals granular state for better CPU management."
       },
       {
-        "date": "11/13/25",
+        "date": "2025-11-13",
         "text": "Added volume meters."
       },
       {
-        "date": "11/15/25",
+        "date": "2025-11-15",
         "text": "SunCrystals granular state full redesign."
       },
       {
-        "date": "11/26/25",
+        "date": "2025-11-26",
         "text": "SunSynth fix and additional note scales redesign."
       },
       {
-        "date": "12/08/25",
+        "date": "2025-12-08",
         "text": "High Shifter synth clipping fix and control update."
       },
       {
-        "date": "12/10/25",
+        "date": "2025-12-10",
         "text": "Effects gain staging redesign."
       },
       {
-        "date": "12/22/25",
+        "date": "2025-12-22",
         "text": "Added BounceLooper."
       },
       {
-        "date": "12/23/25",
+        "date": "2025-12-23",
         "text": "Added mute to BounceLooper when switch is pressed."
       },
       {
-        "date": "12/30/25",
+        "date": "2025-12-30",
         "text": "DotStar update."
       },
       {
-        "date": "12/31/25",
+        "date": "2025-12-31",
         "text": "Fixed click sounds in bounce."
       },
       {
-        "date": "01/02/26",
+        "date": "2026-01-02",
         "text": "Added envelop follower."
       },
       {
-        "date": "01/16/26",
+        "date": "2026-01-16",
         "text": "SunCrystals 2 rework."
       },
       {
-        "date": "06/04/26",
+        "date": "2026-06-04",
         "text": "Removed envelop follower mode"
       }
     ]
@@ -609,7 +635,7 @@
     ],
     "main_image": "assets/images/diy_devices/node-1/main_node1_1600w.jpg",
     "thumb": "assets/images/diy_devices/node-1/main_node1_400w.jpg",
-    "short_description": "Node-1 is a wall-mounted listening device. It captures ambient room sound such as voices, footsteps, and movement, and transforms it using granular textures and layered delays. It shifts through different internal states over a 30-minute cycle. A stabilizing synth voice plays slow chords that change qualities every few minutes, helping anchor the space when feedback becomes intense.",
+    "description": "Node-1 is a wall-mounted listening device. It captures ambient room sound such as voices, footsteps, and movement, and transforms it using granular textures and layered delays. It shifts through different internal states over a 30-minute cycle. A stabilizing synth voice plays slow chords that change qualities every few minutes, helping anchor the space when feedback becomes intense.",
     "back_story": "Node-1 is the foundation for CYCL. I was looking for a way to shape room sound into soundscapes. Reactive, but also generative. With multiple nodes, any space becomes a spatial listening system.",
     "components": [
       "Daisy Seed microcontroller",
@@ -634,9 +660,8 @@
     "url": "foreverbook.html",
     "section": "fabrication",
     "tags": [],
-    "relations": [],
     "main_image": "assets/images/diy_devices/book/main_book_360w.jpg",
-    "short_description": "A physical edition of FOREVER IN SOUND, chapters 1–55. 102 pages. Edition of 4.",
+    "description": "A physical edition of FOREVER IN SOUND, chapters 1–55. 102 pages. Edition of 4.",
     "back_story": "My grandmother wanted to read Forever in Sound as a book instead of on her phone. I adapted the website into a physical edition and gave it to her for her 90th birthday. I made three additional copies for my family and myself.",
     "gallery": [
       "assets/images/diy_devices/book/bts01_book_900h.JPG",
@@ -665,8 +690,9 @@
     ],
     "main_image": "assets/images/diy_devices/gyro/main_gyro_1600w.jpg",
     "thumb": "assets/images/diy_devices/gyro/main_gyro_400w.jpg",
-    "short_description": "This device uses a Teensy 4.1 and MPU9250 to turn cymbal motion into 4 continuous MIDI CC signals (Y+, Y–, X+, X–), allowing real-time control of spatialization, textures, and other effects. The unit recalibrates its center when still, includes switches to mute CC channels for easier mapping in Ableton, and features a sensitivity knob for scaling data. It appears as USB-Device to any DAW. Paired with a hand-hammered steel cymbal from a previous DIY project, the system enables tactile, gesture-based modulation while performing.",
+    "description": "This device uses a Teensy 4.1 and MPU9250 to turn cymbal motion into 4 continuous MIDI CC signals (Y+, Y–, X+, X–), allowing real-time control of spatialization, textures, and other effects. Paired with a hand-hammered steel cymbal from a previous DIY project, the system enables tactile, gesture-based modulation while performing.",
     "back_story": "I wanted a more tactile way to control sound. Something portable, expressive, and performable. Using only a cymbal and a laptop, I could shape spatial textures and effects from an acoustic source in real time. This paired naturally with a steel cymbal I shaped and hand-hammered in 2021, turning it into both an acoustic and electronic instrument.",
+    "technical": "The unit recalibrates its center when still, includes switches to mute CC channels for easier mapping in Ableton, and features a sensitivity knob for scaling data. It appears as USB-Device to any DAW.",
     "components": [
       "Arduino Teensy 4.1 microcontroller",
       "MPU9250 gyroscope/accelerometer",
@@ -706,8 +732,8 @@
     ],
     "main_image": "assets/images/diy_devices/steelcymbals/main_cymbal_1600w.jpg",
     "thumb": "assets/images/diy_devices/steelcymbals/main_cymbal_400w.jpg",
-    "short_description": "A series of hand-made steel cymbals built from 22-gauge mild steel sheets, ranging from 8” to 48”. Each piece is cut, formed, and hammered by hand, resulting in a dark tone distinct from traditional b20 bronze cymbals.\n\nThe largest piece, a 48” cymbal, was later cut into an oval shape to facilitate transport.",
-    "back_story": "I have been modifying cymbals since my teens, reshaping, cutting, and sanding them to get specific sounds. This project came from the idea of starting a MAYSUN Instruments line (which never happened due to life/pandemic) that would blend in well with electronics. I ordered sheets of mild steel, cut them into blanks, and started experimenting with hammering. Early versions were shaped on an anvil, but I moved to wood to let the metal expand instead of compress.\n\nSteel blended well with my ambient synth work. It had a darker tone and shorter sustain. After making a few cymbals in sizes 14”, 18”, 24”, and 32”, I was left with a 48×48 sheet. From curiosity, I drilled a hole in the center and started shaping it. Over a few weeks, it became a 48” cymbal with a defined stick sound and a low, gong-like breathing tone underneath.\n\nI plan to continue this project one day.",
+    "description": "A series of hand-made steel cymbals built from 22-gauge mild steel sheets, ranging from 8” to 48”. Each piece is cut, formed, and hammered by hand, resulting in a dark tone distinct from traditional b20 bronze cymbals.\n\nThe largest piece, a 48” cymbal, was later cut into an oval shape to facilitate transport.",
+    "back_story": "I have been modifying cymbals since my teens, reshaping, cutting, and sanding them to get specific sounds. This project came from the idea of starting a MAYSUN Instruments line (which never happened due to life/pandemic) that would blend in well with electronics. I ordered sheets of mild steel, cut them into blanks, and started experimenting with hammering. Early versions were shaped on an anvil, but I moved to wood to let the metal expand instead of compress.\n\nSteel blended well with my ambient synth work. It had a darker tone and shorter sustain. After making a few cymbals in sizes 14”, 18”, 24”, and 32”, I was left with a 48×48 sheet. From curiosity, I drilled a hole in the center and started shaping it. Over a few weeks, it became a 48” cymbal with a defined stick sound and a low, gong-like breathing tone underneath.",
     "components": [
       "2 sheets of 4×8 ft, 22-gauge mild steel"
     ],
@@ -730,6 +756,7 @@
       "assets/images/diy_devices/steelcymbals/bts09_cymbal_900h.jpg",
       "assets/images/diy_devices/steelcymbals/bts10_cymbal_900h.jpg",
       "assets/images/diy_devices/steelcymbals/bts11_cymbal_900h.jpg"
-    ]
+    ],
+    "future": "I plan to continue this project one day."
   }
 ]
