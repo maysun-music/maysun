@@ -151,6 +151,17 @@
       pointer-events: none;
     }
 
+    #mini-map-year {
+      display: block;
+      margin-top: 3px;
+      min-height: 1.2em;
+      font-size: 10px;
+      line-height: 1.2;
+      text-align: right;
+      opacity: .72;
+      white-space: nowrap;
+    }
+
     .mini-node {
       fill: var(--color-main);
       opacity: .36;
@@ -172,6 +183,8 @@
 
     .mini-node.active {
       fill: var(--color-main);
+      stroke: var(--color-main);
+      stroke-width: .75;
       opacity: 1;
     }
 
@@ -181,9 +194,9 @@
       stroke-linecap: round;
       opacity: .85;
       fill: none;
-      stroke-dasharray: 180;
-      stroke-dashoffset: 180;
-      animation: connect 2.5s ease forwards;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: connect 1.5s ease forwards;
     }
 
     @keyframes connect {
@@ -310,6 +323,20 @@
       row-gap: 0;
       align-items: start;
       grid-auto-flow: row;
+    }
+
+    .year-items.filtered-items {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: clamp(16px, 2.4vw, 30px);
+    }
+
+    .filtered-items .grid-item {
+      grid-column: span 1;
+      padding-bottom: 18px;
+    }
+
+    .filtered-items .grid-item-story.grid-item-text .grid-item-link {
+      aspect-ratio: auto;
     }
 
     .grid-item {
@@ -818,7 +845,17 @@
       }
     }
 
+    @media (max-width: 1280px) {
+      .year-items.filtered-items {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 1050px) {
+      .year-items.filtered-items {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
       .year-items {
         grid-template-columns: repeat(8, minmax(0, 1fr));
       }
@@ -857,6 +894,11 @@
         width: 94px;
       }
 
+      #mini-map-year {
+        font-size: 9px;
+        margin-top: 2px;
+      }
+
       #site-nav {
         margin-top: 20px;
         gap: 6px 14px;
@@ -891,6 +933,10 @@
 
       .year-items {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .year-items.filtered-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .grid-item {
@@ -1019,6 +1065,7 @@
         </div>
         <div id="mini-map-container">
           <svg id="mini-map" role="img" aria-label="Relationship matrix"></svg>
+          <span id="mini-map-year" aria-hidden="true"></span>
         </div>
       </div>
       <nav id="site-nav" aria-label="Main navigation">
@@ -1271,7 +1318,7 @@
       });
     });
 
-    function createIndexItem(item, idx) {
+    function createIndexItem(item, idx, filtered = false) {
       const el = document.createElement('article');
       const thumb = imageSource(item);
       const title = item.title || '';
@@ -1304,7 +1351,9 @@
         // Use existing high-resolution fabrication assets on large screens.
         if (item.thumb && item.main_image && /_400w\./i.test(item.thumb) && /_1600w\./i.test(item.main_image)) {
           img.srcset = `${item.thumb} 400w, ${item.main_image} 1600w`;
-          img.sizes = `(max-width: 680px) ${sizes.mobile / 4 * 90}vw, (max-width: 1050px) ${sizes.tablet / 8 * 94}vw, ${sizes.span / 12 * 94}vw`;
+          img.sizes = filtered
+            ? '(max-width: 680px) 45vw, (max-width: 1050px) 30vw, (max-width: 1280px) 23vw, 18vw'
+            : `(max-width: 680px) ${sizes.mobile / 4 * 90}vw, (max-width: 1050px) ${sizes.tablet / 8 * 94}vw, ${sizes.span / 12 * 94}vw`;
         }
         img.addEventListener('error', () => {
           // If a source is unavailable, keep the real title and text accessible.
@@ -1333,7 +1382,9 @@
 
       const meta = document.createElement('p');
       meta.className = 'grid-item-type';
-      meta.textContent = item.type || '';
+      meta.textContent = filtered
+        ? [item.type, item.year].filter(Boolean).join(' · ')
+        : item.type || '';
 
 
       if (!thumb || item.section === 'story') {
@@ -1354,11 +1405,23 @@
       }
       el.appendChild(link);
 
-      el.addEventListener('mouseenter', () => highlightMatrix(item.id));
-      el.addEventListener('mouseleave', () => highlightMatrix(null));
-      el.addEventListener('focusin', () => highlightMatrix(item.id));
+      el.addEventListener('mouseenter', () => {
+        hoveredMatrixId = item.id;
+        highlightMatrix(item.id);
+      });
+      el.addEventListener('mouseleave', () => {
+        if (hoveredMatrixId === item.id) hoveredMatrixId = null;
+        highlightMatrix(focusedMatrixId);
+      });
+      el.addEventListener('focusin', () => {
+        focusedMatrixId = item.id;
+        highlightMatrix(item.id);
+      });
       el.addEventListener('focusout', e => {
-        if (!el.contains(e.relatedTarget)) highlightMatrix(null);
+        if (!el.contains(e.relatedTarget)) {
+          if (focusedMatrixId === item.id) focusedMatrixId = null;
+          highlightMatrix(hoveredMatrixId);
+        }
       });
       return el;
     }
@@ -1378,6 +1441,9 @@
 
     function renderItems(items, q) {
       currentDisplayedItems = items;
+      const filtered = Boolean(activeSection || q);
+      hoveredMatrixId = null;
+      focusedMatrixId = null;
       mosaicObserver.disconnect();
       grid.replaceChildren();
       document.getElementById('search-meta').textContent = items.length + (items.length === 1 ? ' item' : ' items');
@@ -1391,25 +1457,35 @@
       }
 
       const fragment = document.createDocumentFragment();
-      let currentYear = null;
-      let group;
-      items.forEach((item, index) => {
-        const year = String(item.year || '');
-        if (year !== currentYear) {
-          currentYear = year;
-          const section = document.createElement('section');
-          section.className = 'year-group';
-          const marker = document.createElement('h2');
-          marker.className = 'year-marker';
-          marker.textContent = year;
-          section.appendChild(marker);
-          group = document.createElement('div');
-          group.className = 'year-items';
-          section.appendChild(group);
-          fragment.appendChild(section);
-        }
-        group.appendChild(createIndexItem(item, index));
-      });
+
+      if (filtered) {
+        // Keep the sorted result set continuous: no year headings or randomized widths.
+        const group = document.createElement('div');
+        group.className = 'year-items filtered-items';
+        items.forEach((item, index) => group.appendChild(createIndexItem(item, index, true)));
+        fragment.appendChild(group);
+      } else {
+        // Restore the original year divisions and saved mosaic widths.
+        let currentYear = null;
+        let group;
+        items.forEach((item, index) => {
+          const year = String(item.year || '');
+          if (year !== currentYear) {
+            currentYear = year;
+            const section = document.createElement('section');
+            section.className = 'year-group';
+            const marker = document.createElement('h2');
+            marker.className = 'year-marker';
+            marker.textContent = year;
+            section.appendChild(marker);
+            group = document.createElement('div');
+            group.className = 'year-items';
+            section.appendChild(group);
+            fragment.appendChild(section);
+          }
+          group.appendChild(createIndexItem(item, index));
+        });
+      }
       grid.appendChild(fragment);
       grid.querySelectorAll('.grid-item').forEach(item => {
         resizeMosaicItem(item);
@@ -1417,11 +1493,14 @@
       });
     }
 
-    // A stable matrix of actual records. Searching only changes the active subset.
+    // A stable matrix of actual records, grouped by chronology.
     const svgNS = 'http://www.w3.org/2000/svg';
     let matrixLines = null;
     let visibleIds = new Set();
     let matrixIsFiltered = false;
+    let matrixYearRange = '';
+    let hoveredMatrixId = null;
+    let focusedMatrixId = null;
     function svgElement(name, attributes) {
       const el = document.createElementNS(svgNS, name);
       for (const [key, val] of Object.entries(attributes)) el.setAttribute(key, val);
@@ -1430,20 +1509,77 @@
 
     function buildMatrix() {
       const matrix = document.getElementById('mini-map');
-      const columns = 20, step = 10;
-      const rows = Math.max(1, Math.ceil(allItems.length / columns));
-      matrix.setAttribute('viewBox', `0 0 ${columns * step} ${rows * step}`);
+      const yearNote = document.getElementById('mini-map-year');
+      const step = 8, clusterGap = 5, bandGap = 5;
+      const rowsPerBand = Math.max(3, Math.round(Math.sqrt(allItems.length / 8)));
+      const groups = new Map();
+
+      // allItems is newest first; the map reads oldest to newest, left to right.
+      [...allItems].reverse().forEach(item => {
+        const year = Number(item.year);
+        const label = year >= 1990 && year <= 2015
+          ? '1990–2015'
+          : String(item.year || 'Undated');
+        if (!groups.has(label)) groups.set(label, []);
+        groups.get(label).push(item);
+      });
+
+      const clusters = [...groups].map(([label, items]) => {
+        const columns = Math.ceil(items.length / rowsPerBand);
+        return { label, items, columns, rows: Math.ceil(items.length / columns), width: columns * step };
+      });
+
+      const bandWidth = band => band.reduce((width, cluster, i) =>
+        width + cluster.width + (i ? clusterGap : 0), 0);
+
+      // Choose the split that keeps the two bands as compact and balanced as possible.
+      let bands = clusters.length ? [clusters] : [];
+      if (clusters.length > 1) {
+        let bestWidth = Infinity;
+        for (let i = 1; i < clusters.length; i++) {
+          const first = clusters.slice(0, i);
+          const second = clusters.slice(i);
+          const width = Math.max(bandWidth(first), bandWidth(second));
+          if (width < bestWidth) {
+            bestWidth = width;
+            bands = [first, second];
+          }
+        }
+      }
+
+      const width = Math.max(step, ...bands.map(bandWidth));
+      const heights = bands.map(band => Math.max(...band.map(cluster => cluster.rows)) * step);
+      const height = Math.max(step, heights.reduce((sum, h, i) => sum + h + (i ? bandGap : 0), 0));
+      matrix.setAttribute('viewBox', `0 0 ${width} ${height}`);
       matrix.replaceChildren();
       miniMap.clear();
       matrixLines = svgElement('g', {});
       matrix.appendChild(matrixLines);
-      allItems.forEach((item, i) => {
-        const x = 5 + (i % columns) * step;
-        const y = 5 + Math.floor(i / columns) * step;
-        const circle = svgElement('circle', { cx: x, cy: y, r: 2.85, class: 'mini-node' });
-        miniMap.set(item.id, { circle, x, y });
-        matrix.appendChild(circle);
+
+      let bandY = 0;
+      bands.forEach((band, bandIndex) => {
+        let clusterX = 0;
+        band.forEach(cluster => {
+          cluster.items.forEach((item, i) => {
+            const x = clusterX + step / 2 + (i % cluster.columns) * step;
+            const y = bandY + step / 2 + Math.floor(i / cluster.columns) * step;
+            const circle = svgElement('circle', { cx: x, cy: y, r: 2.45, class: 'mini-node' });
+            miniMap.set(item.id, { circle, x, y, year: String(item.year || ''), cluster: cluster.label });
+            matrix.appendChild(circle);
+          });
+          clusterX += cluster.width + clusterGap;
+        });
+        bandY += heights[bandIndex] + bandGap;
       });
+
+      const years = allItems.map(item => Number(item.year)).filter(year => Number.isFinite(year) && year > 0);
+      matrixYearRange = years.length
+        ? (Math.min(...years) === Math.max(...years)
+          ? String(years[0])
+          : `${Math.min(...years)}–${Math.max(...years)}`)
+        : '';
+      yearNote.textContent = matrixYearRange;
+      matrix.setAttribute('aria-label', ['Relationship matrix', matrixYearRange].filter(Boolean).join(', '));
     }
 
     function updateMatrix(items) {
@@ -1461,17 +1597,36 @@
           (matrixIsFiltered ? (visible ? ' filtered' : ' not-visible') : ''));
       });
       const active = miniMap.get(id);
+      const yearLabel = active ? active.cluster : matrixYearRange;
+      document.getElementById('mini-map-year').textContent = yearLabel;
+      document.getElementById('mini-map').setAttribute('aria-label',
+        ['Relationship matrix', yearLabel].filter(Boolean).join(', '));
       if (!active) return;
       active.circle.classList.add('active');
-      const top = [...(similarityMap.get(id) || new Map()).entries()]
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 5);
+
+      const ranked = [...(similarityMap.get(id) || new Map()).entries()]
+        .filter(([relatedId]) => miniMap.has(relatedId))
+        .sort((a, b) => b[1] - a[1]);
+      const top = ranked.slice(0, 5);
+
+      // Keep the existing similarity scores, but include a genuine connection
+      // outside the active cluster when one exists and the top five are local.
+      const acrossClusters = ([relatedId]) => miniMap.get(relatedId).cluster !== active.cluster;
+      if (!top.some(acrossClusters)) {
+        const crossYear = ranked.find(acrossClusters);
+        if (crossYear) {
+          if (top.length === 5) top[4] = crossYear;
+          else top.push(crossYear);
+        }
+      }
+
       top.forEach(([relatedId]) => {
         const related = miniMap.get(relatedId);
         if (!related) return;
         related.circle.classList.add('related');
         matrixLines.appendChild(svgElement('path', {
           d: `M ${active.x} ${active.y} L ${related.x} ${related.y}`,
+          pathLength: 1,
           class: 'mini-connection'
         }));
       });

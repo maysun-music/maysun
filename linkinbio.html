@@ -2,216 +2,217 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Link In Bio</title>
-  <link rel="icon" href="assets/images/logos/m_favicon.ico" type="image/x-icon" />
-  <style>
-    :root {
-      --color-bg: #586e7c;
-      --color-main: #f0f1ed;
-      --color-accent: #d1e2d8;
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link In Bio</title>
+    <link rel="icon" href="assets/images/logos/m_favicon.ico" type="image/x-icon" />
+    <style>
+        :root {
+            --color-bg: #586e7c;
+            --color-main: #f0f1ed;
+            --color-accent: #d1e2d8;
+        }
 
-    body {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      background-color: var(--color-bg);
-      color: var(--color-main);
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      overflow-y: auto;
-    }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
 
-    .grain-overlay {
-      position: fixed;
-      inset: 0;
-      background-image: url("assets/images/misc/grain.gif");
-      background-repeat: repeat;
-      opacity: 0.05;
-      pointer-events: none;
-      z-index: 9999;
-      mix-blend-mode: soft-light;
-    }
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: url("assets/images/misc/grain.gif");
+            background-repeat: repeat;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: soft-light;
+        }
 
 
-    .mobile-menu {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
-      padding: 24px 16px;
-      text-align: center;
-    }
+        .mobile-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 24px 16px;
+            text-align: center;
+        }
 
-    .mobile-menu h1 {
-      font-size: clamp(2.8rem, 12vw, 4rem);
-      font-weight: 800;
-      letter-spacing: -0.055em;
-      line-height: 1;
-      margin: 10px 0 24px;
-    }
+        .mobile-menu h1 {
+            font-size: clamp(2.8rem, 12vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.055em;
+            line-height: 1;
+            margin: 10px 0 24px;
+        }
 
-    .mobile-menu a,
-    #bio-section summary {
-      display: block;
-      padding: 4px 0;
-      color: var(--color-main);
-      text-decoration: none;
-      font-size: clamp(1.4rem, 5vw, 2.2rem);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition: opacity 0.2s ease, transform 0.1s ease;
-    }
+        .mobile-menu a,
+        #bio-section summary {
+            display: block;
+            padding: 4px 0;
+            color: var(--color-main);
+            text-decoration: none;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
 
-    #upcoming-links a {
-      padding: 2;
-    }
+        #upcoming-links a {
+            padding: 2;
+        }
 
-    .mobile-menu a:hover,
-    .mobile-menu a:active,
-    #bio-section summary:hover,
-    #bio-section summary:active {
-      opacity: 0.6;
-      transform: scale(0.97);
-    }
+        .mobile-menu a:hover,
+        .mobile-menu a:active,
+        #bio-section summary:hover,
+        #bio-section summary:active {
+            opacity: 0.6;
+            transform: scale(0.97);
+        }
 
-    /* upcoming block */
+        /* upcoming block */
 
-    #upcoming-links {
-      width: 100%;
-      max-width: 420px;
-      margin-bottom: 28px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(240, 241, 237, 0.2);
-      text-align: left;
-    }
+        #upcoming-links {
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 28px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(240, 241, 237, 0.2);
+            text-align: left;
+        }
 
-    #upcoming-links a {
-      display: block;
-      color: var(--color-accent);
-      margin: 0px 0;
-      font-size: clamp(1rem, 3.5vw, 1.3rem);
-      font-weight: 600;
-    }
+        #upcoming-links a {
+            display: block;
+            color: var(--color-accent);
+            margin: 0px 0;
+            font-size: clamp(1rem, 3.5vw, 1.3rem);
+            font-weight: 600;
+        }
 
-    /* small note */
+        /* small note */
 
-    .browser-note {
-      width: 100%;
-      max-width: 420px;
-      margin: calc(24px - 0.7rem) 0 0.5em;
-      font-size: 0.7rem;
-      opacity: 0.5;
-      text-align: left;
-    }
+        .browser-note {
+            width: 100%;
+            max-width: 420px;
+            margin: calc(24px - 0.7rem) 0 0.5em;
+            font-size: 0.7rem;
+            opacity: 0.5;
+            text-align: left;
+        }
 
-    #bio-section {
-      width: 100%;
-      max-width: 420px;
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(240, 241, 237, 0.2);
-    }
+        #bio-section {
+            width: 100%;
+            max-width: 420px;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(240, 241, 237, 0.2);
+        }
 
-    #bio-section summary {
-      display: list-item;
-      list-style-position: inside;
-      cursor: pointer;
-      text-align: center;
-    }
+        #bio-section summary {
+            display: list-item;
+            list-style-position: inside;
+            cursor: pointer;
+            text-align: center;
+        }
 
-    #bio-section summary::marker {
-      font-size: 0.65em;
-    }
+        #bio-section summary::marker {
+            font-size: 0.65em;
+        }
 
-    #bio-content {
-      text-align: left;
-      font-size: 0.85rem;
-      line-height: 1.6;
-      opacity: 0.7;
-    }
-  </style>
+        #bio-content {
+            text-align: left;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            opacity: 0.7;
+        }
+    </style>
 </head>
 
 <body>
-  <div class="grain-overlay"></div>
-  <div class="mobile-menu visible" id="mobileMenu">
-    <p class="browser-note">Tap “•••” and “Open in browser” for best experience.</p>
-    <h1>MAYSUN</h1>
-    <div id="upcoming-links" hidden>
-      <!-- Upcoming shows will appear here -->
-    </div>
-    <a href="https://www.maysun.zip#home" target="_blank" rel="noopener">WEBSITE</a>
-    <a href="https://maysunmusic.bandcamp.com/">BANDCAMP</a>
-    <a href="https://www.youtube.com/@MAYSUNmusic">YOUTUBE</a>
-    <a href="mailto:maysun.booking@gmail.com">CONTACT</a>
-    <div style="opacity:0.4; margin: 10px 0;">⇣</div>
-    <a href="https://www.maysun.zip/forever.html">FOREVER IN SOUND</a>
+    <div class="grain-overlay"></div>
+    <div class="mobile-menu visible" id="mobileMenu">
+        <p class="browser-note">Tap “•••” and “Open in browser” for best experience.</p>
+        <h1>MAYSUN</h1>
 
-    <details id="bio-section">
-      <summary>BIOGRAPHY</summary>
-      <div id="bio-content"></div>
-    </details>
+        <div id="upcoming-links" hidden>
+            <!-- Upcoming shows will appear here -->
+        </div>
+        <a href="https://www.maysun.zip#home" target="_blank" rel="noopener">WEBSITE</a>
+        <a href="https://maysunmusic.bandcamp.com/">BANDCAMP</a>
+        <a href="https://www.youtube.com/@MAYSUNmusic">YOUTUBE</a>
+        <a href="mailto:maysun.booking@gmail.com">CONTACT</a>
+        <div style="opacity:0.4; margin: 10px 0;">⇣</div>
+        <a href="https://www.maysun.zip/forever.html">FOREVER IN SOUND</a>
+
+        <details id="bio-section">
+            <summary>BIOGRAPHY</summary>
+            <div id="bio-content"></div>
+        </details>
+
+        <script>
+            fetch('data/biography.json')
+                .then(r => r.json())
+                .then(data => {
+                    const el = document.getElementById('bio-content');
+                    [...data.bio].forEach(p => {
+                        const para = document.createElement('p');
+                        para.style.marginBottom = '0.8em';
+                        para.textContent = p;
+                        el.appendChild(para);
+                    });
+                });
+        </script>
+    </div>
 
     <script>
-      fetch('data/biography.json')
-        .then(r => r.json())
-        .then(data => {
-          const el = document.getElementById('bio-content');
-          [...data.bio].forEach(p => {
-            const para = document.createElement('p');
-            para.style.marginBottom = '0.8em';
-            para.textContent = p;
-            el.appendChild(para);
-          });
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const container = document.getElementById('upcoming-links');
+            mobileMenu.classList.add('visible');
+
+            fetch('data/shows.json')
+                .then(response => response.json())
+                .then(shows => {
+                    const upcoming = shows
+                        .filter(show => show.type === "upcoming")
+                        .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+                    if (upcoming.length === 0) return;
+
+                    container.hidden = false;
+
+                    upcoming.forEach(show => {
+                        const [year, month, day] = show.date.split('-').map(Number);
+                        const dateObj = new Date(year, month - 1, day); // month is 0-based
+                        const dateFormatted = dateObj.toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric'
+                        }).toUpperCase();
+
+                        const link = document.createElement('a');
+                        link.href = show.url;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                        link.textContent = `${dateFormatted} @ ${show.venue}`;
+                        container.appendChild(link);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching shows:', error);
+                    const msg = document.createElement('div');
+                    msg.textContent = 'Error loading shows.';
+                    container.appendChild(msg);
+                    container.hidden = false;
+                });
         });
     </script>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const mobileMenu = document.getElementById('mobileMenu');
-      const container = document.getElementById('upcoming-links');
-      mobileMenu.classList.add('visible');
-
-      fetch('data/shows.json')
-        .then(response => response.json())
-        .then(shows => {
-          const upcoming = shows
-            .filter(show => show.type === "upcoming")
-            .sort((a, b) => new Date(a.date) - new Date(b.date));
-
-          if (upcoming.length === 0) return;
-
-          container.hidden = false;
-
-          upcoming.forEach(show => {
-            const [year, month, day] = show.date.split('-').map(Number);
-            const dateObj = new Date(year, month - 1, day); // month is 0-based
-            const dateFormatted = dateObj.toLocaleDateString('en-US', {
-              month: 'short',
-              day: 'numeric'
-            }).toUpperCase();
-
-            const link = document.createElement('a');
-            link.href = show.url;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            link.textContent = `${dateFormatted} @ ${show.venue}`;
-            container.appendChild(link);
-          });
-        })
-        .catch(error => {
-          console.error('Error fetching shows:', error);
-          const msg = document.createElement('div');
-          msg.textContent = 'Error loading shows.';
-          container.appendChild(msg);
-          container.hidden = false;
-        });
-    });
-  </script>
 </body>
 
 </html>
