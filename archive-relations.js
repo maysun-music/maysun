@@ -122,6 +122,12 @@
 
     function buildSimilarityMap(allItems, similarityMap) {
       similarityMap.clear();
+      // The first dated CYCL V1 development note marks the start of its era.
+      // This is a contextual relationship, not a claim about the gear at each show.
+      const cyclStart = (allItems.find(item => item.id === 'cycl')?.field_notes || [])
+        .map(note => note.date)
+        .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date || ''))
+        .sort()[0];
       const freq = new Map();
       const facts = allItems.map(item => {
         const tokens = relationTokens(archiveProse(item));
@@ -134,7 +140,9 @@
           titleWords: relationTokens(cleanTitle(item)),
           family: instrumentFamily(item), venue: venueName(item),
           media: mediaKeys(item), tags: new Set(archiveTags(item)),
-          explicit: new Set((Array.isArray(item.relations) ? item.relations : []).filter(Boolean)) };
+          explicit: new Set((Array.isArray(item.relations) ? item.relations : []).filter(Boolean)),
+          showDay: item.section === 'shows' ? Date.parse(item.date) : NaN,
+          cyclEra: item.section === 'shows' && !!cyclStart && item.date >= cyclStart };
       });
       const n = Math.max(facts.length, 1);
       const weight = word => Math.log(1 + n / (1 + freq.get(word)));
@@ -213,10 +221,14 @@
           const thematicText = titleConcept || rareConcept ||
             (sharedConcepts.length >= 2 && shared.length >= 3 && plainScore >= .065) ||
             (sharedConcepts.length >= 1 && shared.length >= 4 && plainScore >= .09);
-          if (!(exactMedia || exactVenue || sameFamily || explicit || exactTitle || titleMention || sharedProject || technicalMatch || solidText || taggedText || thematicText || broadMatch)) continue;
+          const showPair = Number.isFinite(a.showDay) && Number.isFinite(b.showDay);
+          const cyclEraLink = (a.item.id === 'cycl' && b.cyclEra) || (b.item.id === 'cycl' && a.cyclEra);
+          // Prefer nearby performances, with an additional boost within the same era.
+          const showBoost = showPair ? .35 + 1.15 / (1 + Math.abs(a.showDay - b.showDay) / 86400000 / 120) + (a.cyclEra === b.cyclEra ? .20 : 0) : 0;
+          if (!(exactMedia || exactVenue || sameFamily || explicit || exactTitle || titleMention || sharedProject || technicalMatch || solidText || taggedText || thematicText || broadMatch || showPair || cyclEraLink)) continue;
           const score = (exactMedia ? 12 : 0) + (exactVenue ? 5 : 0) +
             (sameFamily ? 2.5 : 0) + (exactTitle ? 2 : 0) +
-            (titleMention ? 1.5 : 0) + (sharedProject ? 1.8 : 0) + (technicalMatch ? .55 : 0) + (explicit ? .8 : 0) + Math.max(textScore, plainScore, broadScore * .9) + tagBoost + conceptBoost;
+            (titleMention ? 1.5 : 0) + (sharedProject ? 1.8 : 0) + (technicalMatch ? .55 : 0) + (explicit ? .8 : 0) + Math.max(textScore, plainScore, broadScore * .9) + tagBoost + conceptBoost + showBoost + (cyclEraLink ? 2.4 : 0);
           similarityMap.get(a.item.id).set(b.item.id, score);
           similarityMap.get(b.item.id).set(a.item.id, score);
         }
