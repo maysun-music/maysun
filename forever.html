@@ -82,7 +82,8 @@
       cursor: pointer;
     }
 
-    #jumpLatest:hover, #jumpLatest:focus-visible {
+    #jumpLatest:hover,
+    #jumpLatest:focus-visible {
       border-color: var(--color-main);
       background: color-mix(in srgb, var(--color-main) 8%, transparent);
     }
@@ -112,16 +113,29 @@
       opacity: .75;
     }
 
-    #latestUpdated:empty { display: none; }
+    #latestUpdated:empty {
+      display: none;
+    }
 
     @media (max-width: 768px) {
-      #chapterLatest { display: none; }
-      .grid-nav.open #chapterLatest { display: block; margin-bottom: 14px; }
+      #chapterLatest {
+        display: none;
+      }
+
+      .grid-nav.open #chapterLatest {
+        display: block;
+        margin-bottom: 14px;
+      }
     }
 
     /* Keep desktop navigation, without the repeated MAYSUN logo. */
-    .menu-container > a:first-child { display: none; }
-    .menu-container { min-height: 52px; }
+    .menu-container>a:first-child {
+      display: none;
+    }
+
+    .menu-container {
+      min-height: 52px;
+    }
 
     .section {
       padding: 60px 0;
@@ -530,7 +544,8 @@
       </button>
       <span id="latestUpdated"></span>
     </div>
-    <div class="grid-container" id="gridContainer" role="group" aria-label="Chapter navigation" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></div>
+    <div class="grid-container" id="gridContainer" role="group" aria-label="Chapter navigation"
+      aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></div>
 
   </div>
 
@@ -592,9 +607,12 @@
           html += `<div class="video-row-2up">${vids}</div>`;
         }
 
-        // Bandcamp embed
+        // Bandcamp embed or link
         if (section.media?.bandcamp_embed) {
           html += section.media.bandcamp_embed;
+        }
+        if (section.media?.bandcamp) {
+          html += `<p><a href="${section.media.bandcamp}" target="_blank" rel="noopener noreferrer" style="color: inherit;">View on Bandcamp ↗</a></p>`;
         }
 
         // Audio
@@ -664,7 +682,7 @@
               'updated ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
           }
         })
-        .catch(() => {});
+        .catch(() => { });
 
       button.addEventListener('click', () => {
         navigateToChapter(latest.id);

@@ -650,8 +650,27 @@
     }
   },
   {
+    "id": "sharing-source-material",
+    "title": "38. PATREON",
+    "type": "forever in sound",
+    "year": "2021",
+    "section": "story",
+    "tags": [
+      "sampling",
+      "field-recording",
+      "sound-design"
+    ],
+    "url": "forever.html#sharing-source-material",
+    "main_image": null,
+    "description": "At this time, I started experimenting with Patreon again, trying to create a way to share stems and sounds from my albums and videos (and make passive income as a musician). I even offered the possibility of recording drum tracks for people remotely, every month. I was hoping to reach a community of people creating music during that isolated time. While I did gain a small number of subscribers, I started feeling guilty about not releasing enough material, and I also did not want to create specifically for that platform. Knowing people were still paying every month added pressure, and I eventually closed that page.\n\nYears before, in 2018, I had quietly started a Bandcamp page where I would upload samples I created for myself for anyone to use for free. I was mainly making these for Sensory Percussion, the SPD-SX or modular synth samplers. Rather than polished, ready-to-play sample packs, these were more raw and made to be source material for manipulation and experimentation.\n\nI've continued doing this through the years, uploading new material every so often. Even without promoting the page, this has been more successful than my Patreon.",
+    "media": {
+      "bandcamp": "https://maysunsamples.bandcamp.com/",
+      "bandcamp_embed": "<iframe style=\"border: 0; width: 400px; height: 472px;\" src=\"https://bandcamp.com/EmbeddedPlayer/album=718281990/size=large/bgcol=ffffff/linkcol=0687f5/artwork=small/transparent=true/\" seamless><a href=\"https://maysunsamples.bandcamp.com/album/autoharp\">Autoharp by MAYSUN SAMPLES</a></iframe>"
+    }
+  },
+  {
     "id": "21-setups",
-    "title": "38. 21 SETUPS",
+    "title": "39. 21 SETUPS",
     "type": "forever in sound",
     "year": "2020",
     "month": 11,
@@ -667,7 +686,7 @@
   },
   {
     "id": "documenting-process",
-    "title": "39. DOCUMENTING PROCESS",
+    "title": "40. DOCUMENTING PROCESS",
     "type": "forever in sound",
     "year": "2021",
     "month": 5,
@@ -690,7 +709,7 @@
   },
   {
     "id": "modular-practice",
-    "title": "40. MODULAR PRACTICE",
+    "title": "41. MODULAR PRACTICE",
     "type": "forever in sound",
     "year": "2021",
     "month": 7,
@@ -711,7 +730,7 @@
   },
   {
     "id": "mutek",
-    "title": "41. MUTEK",
+    "title": "42. MUTEK",
     "type": "forever in sound",
     "year": "2021",
     "month": 8,
@@ -732,7 +751,7 @@
   },
   {
     "id": "laryngophone",
-    "title": "42. LARYNGOPHONE",
+    "title": "43. LARYNGOPHONE",
     "type": "forever in sound",
     "year": "2022",
     "month": 1,
@@ -754,7 +773,7 @@
   },
   {
     "id": "physical-synthesis",
-    "title": "43. PHYSICAL SYNTHESIS",
+    "title": "44. PHYSICAL SYNTHESIS",
     "type": "forever in sound",
     "year": "2022",
     "month": 2,
@@ -779,7 +798,7 @@
   },
   {
     "id": "underwater",
-    "title": "44. LP3: UNDERWATER AND REMAKES",
+    "title": "45. LP3: UNDERWATER AND REMAKES",
     "type": "forever in sound",
     "year": "2022",
     "month": 2,
@@ -797,7 +816,7 @@
   },
   {
     "id": "satosphere",
-    "title": "45. SATOSPHÈRE",
+    "title": "46. SATOSPHÈRE",
     "type": "forever in sound",
     "year": "2022",
     "month": 7,
@@ -819,7 +838,7 @@
   },
   {
     "id": "spatial-audio",
-    "title": "46. SPATIAL AUDIO",
+    "title": "47. SPATIAL AUDIO",
     "type": "forever in sound",
     "year": "2022",
     "month": 8,
@@ -836,7 +855,7 @@
   },
   {
     "id": "leaving-music",
-    "title": "47. LEAVING MUSIC",
+    "title": "48. LEAVING MUSIC",
     "type": "forever in sound",
     "year": "2022",
     "month": 11,
@@ -847,7 +866,7 @@
   },
   {
     "id": "banff-center",
-    "title": "48. BMIR 2023",
+    "title": "49. BMIR 2023",
     "type": "forever in sound",
     "year": "2023",
     "month": 1,
@@ -858,7 +877,7 @@
   },
   {
     "id": "cyclical-reamping",
-    "title": "49. LP4: A ROOM WITHIN A ROOM",
+    "title": "50. LP4: A ROOM WITHIN A ROOM",
     "type": "forever in sound",
     "year": "2023",
     "month": 2,
@@ -881,7 +900,7 @@
   },
   {
     "id": "new-york",
-    "title": "50. NEW YORK",
+    "title": "51. NEW YORK",
     "type": "forever in sound",
     "year": "2023",
     "month": 3,
@@ -898,7 +917,7 @@
   },
   {
     "id": "paris",
-    "title": "51. PARIS & CONCATENATIVE SYNTHESIS",
+    "title": "52. PARIS & CONCATENATIVE SYNTHESIS",
     "type": "forever in sound",
     "year": "2023",
     "month": 10,
@@ -919,7 +938,7 @@
   },
   {
     "id": "ima",
-    "title": "52. INTERACTIVE MEDIA ARTS",
+    "title": "53. INTERACTIVE MEDIA ARTS",
     "type": "forever in sound",
     "year": "2024",
     "month": 1,
@@ -941,7 +960,7 @@
   },
   {
     "id": "processing-space",
-    "title": "53. PROCESSING SPACE",
+    "title": "54. PROCESSING SPACE",
     "type": "forever in sound",
     "year": "2024",
     "month": 11,
@@ -962,7 +981,7 @@
   },
   {
     "id": "streaming",
-    "title": "54. AWAY FROM STREAMING",
+    "title": "55. AWAY FROM STREAMING",
     "type": "forever in sound",
     "year": "2025",
     "month": 1,
@@ -974,7 +993,7 @@
   },
   {
     "id": "cyclical-processing",
-    "title": "55. CYCLICAL PROCESSING",
+    "title": "56. CYCLICAL PROCESSING",
     "type": "forever in sound",
     "year": "2025",
     "month": 2,
@@ -996,7 +1015,7 @@
   },
   {
     "id": "no-compromise",
-    "title": "56. NO COMPROMISE ON EXPERIENCE",
+    "title": "57. NO COMPROMISE ON EXPERIENCE",
     "type": "forever in sound",
     "year": "2025",
     "month": 4,
@@ -1017,7 +1036,7 @@
   },
   {
     "id": "daisy-seed",
-    "title": "57. DAISY SEED",
+    "title": "58. DAISY SEED",
     "type": "forever in sound",
     "year": "2025",
     "month": 6,
@@ -1040,7 +1059,7 @@
   },
   {
     "id": "av-tech",
-    "title": "58. A/V Technician",
+    "title": "59. A/V Technician",
     "type": "forever in sound",
     "year": "2025",
     "month": 10,
@@ -1068,7 +1087,7 @@
   },
   {
     "id": "wireless",
-    "title": "59. Wireless",
+    "title": "60. Wireless",
     "type": "forever in sound",
     "year": "2026",
     "month": 3,
@@ -1083,7 +1102,7 @@
   },
   {
     "id": "one-to-many",
-    "title": "60. One to Many",
+    "title": "61. One to Many",
     "type": "forever in sound",
     "year": "2026",
     "month": 10,
@@ -1099,7 +1118,7 @@
   },
   {
     "id": "third-space",
-    "title": "61. The Third Space",
+    "title": "62. The Third Space",
     "type": "forever in sound",
     "year": "2026",
     "month": 12,
@@ -1111,6 +1130,6 @@
     ],
     "url": "forever.html#third-space",
     "main_image": null,
-    "description": "After a little over a year as an AV technician in NYC, I started to notice how much of my previous experience was showing up in this work. Touring had taught me logistics. DIY had taught me how to work with minimal gear and troubleshoot. Being a drummer helped with load-ins, knowing how to move equipment safely and how to help others. What felt like one year of experience was actually the tip of a twenty-year accumulation.\n\nIt felt extremely validating to be seen, appreciated, endorsed and recommended. I was being trusted with site visits, system designs, and runbook rewrites. I started hearing that people felt comfortable throwing me into situations because I would always \"figure it out\".\n\nWorking with feedback as a creative tool made it fun to ring out a room and get a feel for how spaces react. My spatial audio practice helped me understand old building audio routing, where the patch points are in the walls, nobody knows what goes where, and the amps live in the cellar. It felt very similar to how I approach installations. In fact, I often felt like I was creating incognito sound installations for these institutional and corporate events. My years as an accompanist taught me how to listen to someone else’s creative intentions and translate them into technical decisions.\n\nAV was feeding back into my artistic practice, too. I was constantly being exposed to new systems, limitations, and problems I wouldn’t have created for myself. The tools started to overlap, and the systems I was learning at work became part of my vocabulary for MAYSUN.\n\nFor a long time, I thought of it as Etienne Mason feeding MAYSUN. My life and experiences were the source. What I was now realizing was that MAYSUN was feeding back into Etienne Mason. Which is very meta considering how often I feed sounds back into their source. Still two distinct channels, but there’s more and more crossbleed. A third space."
+    "description": "After a little over a year as an AV technician in NYC, I started to notice how much of my previous experience was relevant to this work. Touring had taught me logistics. DIY had taught me to be resourceful with constraints and how to troubleshoot calmly. Being a drummer helped with space, sound and how to be alert to others. My years as an accompanist taught me how to listen to someone else’s creative intentions and translate them into technical decisions. What I was seeing as one year of experience as Live sound engineer and stage crew was actually the tip of a twenty-year accumulation.\n\nIt felt extremely validating to be seen, appreciated, endorsed and recommended. I was being asked for site visits, trusted with system designs and runbook rewrites. Word was spreading that I could be thrown into any situation and I would probably \"figure it out & make it work”.\n\nWorking with feedback as a creative tool made me comfortable ringing out a room or dealing with monitors. Spatial audio helped me navigate old building audio routing, venue sound distribution and how they affect each other. My documentation practice was useful to communicate needs, issues and precise event reports. I often felt like I was creating secret sound installations in parallel of these institutional and corporate events.\n\nAV was feeding back into my artistic practice, too. I was constantly being exposed to new systems, tools, workflows, and situations I would not have created for myself. Everything started to overlap, and the systems I was learning at work became part of my vocabulary for MAYSUN.\n\nFor a long time, I thought of it as Etienne Mason feeding MAYSUN. My life events (Etienne) were the source for the music (MAYSUN). What I was now realizing was that MAYSUN was feeding back into Etienne Mason and affecting those life events. Very meta considering my process. At the moment, I still see two distinct channels, but there is more and more crossbleed. A third space."
   }
 ]
