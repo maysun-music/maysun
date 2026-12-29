@@ -758,5 +758,54 @@
       "assets/images/diy_devices/steelcymbals/bts11_cymbal_900h.jpg"
     ],
     "future": "I plan to continue this project one day."
+  },
+  {
+    "id": "glass_marimba",
+    "title": "GLASS MARIMBA",
+    "type": "instrument",
+    "year": "2015",
+    "section": "fabrication",
+    "tags": [
+      "percussion",
+      "sampling"
+    ],
+    "main_image": "assets/images/diy_devices/glass_marimba/main_glassmarimba_1080w.jpg",
+    "description": "A handmade two-octave glass marimba, built from pieces of glass and a discarded mirror.",
+    "back_story": "My mother worked for a glass company at the time. I had seen drummer Robbie Kuster use a glass marimba in a video and thought I could probably make one myself.",
+    "technical": "I cut the glass using a borrowed glass cutter, scoring and snapping each piece. I broke many pieces in the process, but that simply meant I could use them for higher pitches. I then ground each piece into tune with a Dremel, using a strobe tuner for accuracy.\n\nI managed to get almost two octaves out of the glass I had, missing only the lowest and highest C. I found a mirror in a Montreal alley and cut it down to make the two missing notes.\n\nOnce the notes were tuned, I built wooden frames with felt and rubber-covered nails to hold the glass pieces in place.",
+    "components": [
+      "Glass",
+      "Reclaimed mirror",
+      "Wood",
+      "Felt",
+      "Nails",
+      "Rubber"
+    ],
+    "tools": [
+      "Glass cutter",
+      "Dremel",
+      "Strobe tuner"
+    ],
+    "gallery": [
+      "assets/images/diy_devices/glass_marimba/bts01_glassmarimba_1080h.jpg",
+      "assets/images/diy_devices/glass_marimba/bts02_glassmarimba_1080h.jpg",
+      "assets/images/diy_devices/glass_marimba/bts03_glassmarimba_1080h.jpg"
+    ],
+    "field_notes": [
+      {
+        "date": "2019",
+        "text": "Recorded and released a sample pack of the instrument. That same year, following a collaboration with Hainbach, I sent him the higher octave, thinking he would enjoy using it for tape manipulation at half speed."
+      },
+      {
+        "date": "2023",
+        "text": "Sent the lower octave to a musician in Washington, DC."
+      }
+    ],
+    "links": [
+      {
+        "label": "Glass Marimba sample pack",
+        "url": "https://maysunsamples.bandcamp.com/album/glass-marimba"
+      }
+    ]
   }
 ]
