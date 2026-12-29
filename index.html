@@ -2291,7 +2291,7 @@
             ? ' · ' + new Date(post.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
           const source = /^https?:\/\/(?:www\.)?instagram\.com\//i.test(post.url || '')
             ? linksHTML([{ url: post.url, label: 'Original Instagram post ↗' }]) : '';
-          return `<details class="performance-notes" open><summary>Performance notes${escapeHTML(postDate)}</summary>
+          return `<details class="performance-notes" open><summary>Performance notes</summary>
             <div class="article-prose">${renderRichText(post.caption)}${source}</div></details>`;
         }).join('');
         content.innerHTML = `${articleHeader(item, [item.city])}
