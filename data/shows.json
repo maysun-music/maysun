@@ -5,7 +5,15 @@
     "venue": "NYU Silver Center",
     "city": "New York, NY, USA",
     "type": "past",
-    "url": null
+    "url": null,
+    "youtube_url": "https://youtu.be/8a3jxVg6PbM",
+    "instagram_posts": [
+      {
+        "date": "2026-12-28",
+        "caption": "From the NYU Silver Center performance.\n\nThis space has 8 speakers in a circular structure.\nThis was my first performance using a mixer (Ui24R) as the heart of my setup.\n\nI configured two types of routing: local sound distribution to a small amp and a transducer, and spatial sound distribution via Ableton and XP4L.\nAny of my inputs (synth, two SM57s and a Geofón) could be sent anywhere, including six processing paths in Ableton, each with predefined spatial movements across the space.\n\nThis allowed me to focus on improvising with the sound sources and the physical space, while quickly controlling the routing from my phone (controls the mixer).\n\nThank you Jenn Grossman ( @jenn8grossman ) for organizing and performing, and Mike Clemow ( @mikeclemow ) for also sharing sound works.\n\n#MAYSUN #SoundArt #SpatialAudio #LiveElectronics #SoundPerformance",
+        "url": null
+      }
+    ]
   },
   {
     "date": "2026-10-31",

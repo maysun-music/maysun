@@ -742,6 +742,18 @@
       max-width: 70ch;
     }
 
+    .performance-notes {
+      margin: 0 0 20px;
+      max-width: 70ch;
+      border-top: 1px solid var(--color-muted);
+    }
+
+    .performance-notes summary {
+      padding: 12px 0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
     #overlay-content p,
     #overlay-content li {
       font-size: 15px;
@@ -982,16 +994,25 @@
       margin: 0 0 24px;
     }
 
-    .drift-word {
-      display: inline-block;
-      transition: transform 60s ease-in-out, opacity 40s ease-in-out;
+    .show-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--color-muted);
     }
 
-    .past-show-item:focus-within .drift-word,
-    .past-show-item:hover .drift-word {
-      transform: none !important;
-      opacity: 1 !important;
-      transition: transform .4s ease, opacity .4s ease;
+    #overlay-content .show-meta a {
+      color: var(--color-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    #overlay-content .show-meta a:hover,
+    #overlay-content .show-meta a:focus-visible {
+      color: var(--color-main);
     }
 
     @media (min-width: 1800px) {
@@ -1200,10 +1221,6 @@
         stroke-dashoffset: 0;
       }
 
-      .drift-word {
-        transform: none !important;
-        opacity: 1 !important;
-      }
     }
   </style>
 </head>
@@ -1323,6 +1340,9 @@
     }
 
     function formatItemDate(item) {
+      if (item.section === 'shows' && /^\d{4}-\d{2}-\d{2}$/.test(item.date || '')) {
+        return new Date(item.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const year = String(item.year || '');
       return item.month && months[item.month - 1] ? `${months[item.month - 1]} ${year}` : year;
@@ -1342,9 +1362,14 @@
       return cut.slice(0, lastSpace > limit * .75 ? lastSpace : limit).trimEnd() + '…';
     }
 
+    function isYoutubeHref(href) {
+      return /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)(?:[/?#]|$)/i.test(href || '');
+    }
+
     function isOverlayItem(item) {
       return ['albums', 'fabrication', 'resources'].includes(item.section) ||
-        (item.type === 'installation' && !item.url);
+        (item.type === 'installation' && !item.url) ||
+        (item.section === 'shows' && showInstagramPosts(item).length > 0);
     }
 
     function itemHref(item) {
@@ -1468,6 +1493,9 @@
         link.href = href;
         if (isOverlayItem(item)) {
           link.dataset.overlay = 'item/' + item.id;
+        } else if (isYoutubeHref(href)) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
         }
       }
 
@@ -1858,6 +1886,10 @@
         anchor.href = href;
         anchor.setAttribute('data-connection-id', id);
         if (isOverlayItem(record)) anchor.dataset.overlay = 'item/' + record.id;
+        else if (isYoutubeHref(href)) {
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+        }
         const title = document.createElement('span');
         title.textContent = record.title;
         const year = document.createElement('span');
@@ -1984,12 +2016,6 @@
   `
     };
 
-
-    function driftText(text) {
-      return escapeHTML(text).split(/\s+/).map(w =>
-        `<span class="drift-word">${w}</span>`
-      ).join(' ');
-    }
 
     function pad2(n) { return String(n).padStart(2, '0'); }
 
@@ -2120,11 +2146,14 @@
               const date = formatDate(s.date);
               const collab = s.collaborators ? ` · ${s.collaborators}` : '';
 
-              const line1 = `<div style="font-size:12px; color:var(--color-muted);">${driftText(date + ' — ' + s.city)}</div>`;
-              const line2 = `<div style="font-size:15px; color:var(--color-main); line-height:1.45; margin:0;">${driftText(s.venue + collab)}</div>`; const inner = `${line1}${line2}`;
-              const linked = s.url
-                ? `<a href="${s.url}" target="_blank" style="text-decoration:none;">${inner}</a>`
-                : inner;
+              const title = `<div style="font-size:15px; color:var(--color-main); line-height:1.45; margin:0;">${escapeHTML(s.venue + collab)}</div>`;
+              const hasNotes = isPast && showInstagramPosts(s).length > 0 && /^\d{4}-\d{2}-\d{2}$/.test(s.date);
+              const itemId = hasNotes ? showArchiveId(s) : '';
+              const linked = hasNotes
+                ? `<a href="#item/${encodeURIComponent(itemId)}" data-overlay="item/${escapeHTML(itemId)}" style="text-decoration:none;">${title}</a>`
+                : s.url
+                  ? `<a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${title}</a>`
+                  : title;
 
               const hasValidDate = /^\d{4}-\d{2}-\d{2}$/.test(s.date);
               const calendarButtons = (!isPast && hasValidDate) ? `
@@ -2134,19 +2163,14 @@
                 </div>
               ` : '';
 
-              const videoLink = s.youtube_url
-                ? `<div style="margin-top:4px;">
-                    <a href="${escapeHTML(s.youtube_url)}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       style="font-size:11px; opacity:0.7;">
-                      Watch performance
-                    </a>
-                   </div>`
+              const videoLink = isYoutubeHref(s.youtube_url)
+                ? `<a href="${escapeHTML(s.youtube_url)}" target="_blank" rel="noopener noreferrer">Watch performance</a>`
                 : '';
-
-              const cls = isPast ? 'class="past-show-item"' : '';
-              return `<div ${cls} style="margin-bottom:16px;">${linked}${videoLink}${calendarButtons}</div>`;
+              const notesLink = hasNotes
+                ? `<a href="#item/${encodeURIComponent(itemId)}" data-overlay="item/${escapeHTML(itemId)}">Read performance notes</a>`
+                : '';
+              const meta = `<div class="show-meta"><span>${escapeHTML(date + ' · ' + s.city)}</span>${videoLink}${notesLink}</div>`;
+              return `<div style="margin-bottom:16px;">${meta}${linked}${calendarButtons}</div>`;
             }).join('');
           }
 
@@ -2161,37 +2185,11 @@
         ${renderList(past, true)}
       `;
 
-          if (!motion.matches) setTimeout(startShowsDrift, 50);
         }).catch(err => {
           console.error('Could not load shows:', err);
           if (currentOverlayKey === 'shows') content.innerHTML = '<h2>Shows</h2><p>Could not load shows. Please try again.</p>';
         });
 
-    }
-
-    function startShowsDrift() {
-      if (motion.matches || currentOverlayKey !== 'shows') return;
-      const words = document.querySelectorAll('#overlay-content .past-show-item .drift-word');
-      if (!words.length) return;
-
-      setTimeout(() => {
-        if (currentOverlayKey !== 'shows') return;
-        const panel = document.getElementById('overlay-panel');
-        const panelRect = panel.getBoundingClientRect();
-
-        const cx = panelRect.left + panelRect.width * 0.62;
-        const cy = panelRect.top + panelRect.height * 0.62;
-
-        words.forEach(span => {
-          const rect = span.getBoundingClientRect();
-
-          const dx = cx - (rect.left + rect.width / 2) + (Math.random() - 0.5) * 180;
-          const dy = cy - (rect.top + rect.height / 2) + (Math.random() - 0.5) * 100;
-
-          span.style.transform = `translate(${dx}px, ${dy}px)`;
-          span.style.opacity = (0.35 + Math.random() * 0.25).toFixed(2);
-        });
-      }, 50);
     }
 
 
@@ -2260,8 +2258,10 @@
         <div class="related-grid">
           ${related.map(r => {
         const src = imageSource(r);
-        const data = isOverlayItem(r) ? ` data-overlay="item/${escapeHTML(r.id)}"` : '';
-        return `<a class="related-link" href="${escapeHTML(itemHref(r))}"${data}>
+        const href = itemHref(r);
+        const data = isOverlayItem(r) ? ` data-overlay="item/${escapeHTML(r.id)}"` :
+          isYoutubeHref(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a class="related-link" href="${escapeHTML(href)}"${data}>
               ${src ? `<img src="${escapeHTML(src)}" alt="" loading="lazy">` : ''}
               ${escapeHTML(r.title)}<small>${escapeHTML([r.type, r.year].filter(Boolean).join(' · '))}</small>
             </a>`;
@@ -2279,6 +2279,25 @@
       const relatedBlock = relatedHTML(item);
       const embed = item.media?.bandcamp_embed ? `<div class="article-embed">${item.media.bandcamp_embed}</div>` : '';
       const mainImage = item.main_image ? `<img class="overlay-media article-cover" src="${escapeHTML(item.main_image)}" alt="${escapeHTML(item.title)}">` : '';
+
+      if (item.section === 'shows') {
+        const video = isYoutubeHref(item.youtube_url)
+          ? linksHTML([{ url: item.youtube_url, label: 'Watch performance on YouTube ↗' }]) : '';
+        const coverSrc = imageSource(item);
+        const cover = coverSrc
+          ? `<img class="overlay-media article-cover" src="${escapeHTML(coverSrc)}" alt="${escapeHTML(item.title)}">` : '';
+        const notes = showInstagramPosts(item).map(post => {
+          const postDate = post.date && /^\d{4}-\d{2}-\d{2}$/.test(post.date)
+            ? ' · ' + new Date(post.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+          const source = /^https?:\/\/(?:www\.)?instagram\.com\//i.test(post.url || '')
+            ? linksHTML([{ url: post.url, label: 'Original Instagram post ↗' }]) : '';
+          return `<details class="performance-notes" open><summary>Performance notes${escapeHTML(postDate)}</summary>
+            <div class="article-prose">${renderRichText(post.caption)}${source}</div></details>`;
+        }).join('');
+        content.innerHTML = `${articleHeader(item, [item.city])}
+          ${video}${cover}${notes}${relatedBlock}`;
+        return;
+      }
 
       if (item.type === 'installation') {
         content.innerHTML = `${articleHeader(item, [item.location])}
@@ -2404,7 +2423,8 @@
       if (id && !item) return;
       if (item && !isOverlayItem(item)) {
         const url = itemHref(item);
-        if (url) window.location.href = url;
+        if (isYoutubeHref(url)) window.open(url, '_blank', 'noopener,noreferrer');
+        else if (url) window.location.href = url;
         return;
       }
       if (!id && !['shows', 'bio', 'contact'].includes(key)) return;

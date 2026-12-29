@@ -36,7 +36,8 @@
         item.title, item.description, item.short_description, item.description_after,
         item.back_story, item.technical, item.in_use, item.future,
         item.field_notes, item.components, item.components_tx, item.components_rx,
-        item.effects, item.signal_flow, item.tools, item.venue, item.collaborators
+        item.effects, item.signal_flow, item.tools, item.venue, item.collaborators,
+        showInstagramPosts(item).map(post => post.caption)
       ].map(textFields).join(' ').replace(/<[^>]*>/g, ' ');
     }
 
@@ -237,19 +238,39 @@
 
 
 
+    function showInstagramPosts(show) {
+      return Array.isArray(show.instagram_posts)
+        ? show.instagram_posts.filter(post => post && typeof post.caption === 'string' && post.caption.trim())
+        : [];
+    }
+
+    function showYoutubeId(show) {
+      return show.youtube_url?.match(
+        /(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})(?=$|[?&#/])/
+      )?.[1] || '';
+    }
+
+    function showArchiveId(show) {
+      const youtubeId = showYoutubeId(show);
+      if (show.id) return show.id;
+      if (youtubeId) return 'show-' + youtubeId;
+      const slug = [show.venue, show.city, show.collaborators].map(normalize)
+        .filter(Boolean).join(' ').replace(/ /g, '-');
+      return 'show-' + show.date + '-' + slug;
+    }
+
     function assembleArchiveItems(diy, albums, spatial, forever, installations, process, shows) {
       const showItems = shows.flatMap(show => {
-        const youtubeId = show.youtube_url?.match(
-          /(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})(?=$|[?&#/])/
-        )?.[1];
+        const youtubeId = showYoutubeId(show);
+        const instagramPosts = showInstagramPosts(show);
 
-        if (show.type !== 'past' || !youtubeId ||
+        if (show.type !== 'past' || (!youtubeId && !instagramPosts.length) ||
           !/^\d{4}-\d{2}-\d{2}$/.test(show.date)) return [];
 
         const [year, month] = show.date.split('-').map(Number);
 
         return [{
-          id: `show-${youtubeId}`,
+          id: showArchiveId(show),
           title: [show.venue, show.collaborators].filter(Boolean).join(' · '),
           type: 'live performance',
           section: 'shows',
@@ -260,8 +281,10 @@
           venue: show.venue || '',
           collaborators: show.collaborators || '',
           city: show.city || '',
-          media: { youtube: [youtubeId] },
-          url: show.youtube_url
+          media: { youtube: youtubeId ? [youtubeId] : [] },
+          instagram_posts: instagramPosts,
+          youtube_url: youtubeId ? show.youtube_url : '',
+          url: youtubeId ? show.youtube_url : ''
         }];
       });
 
