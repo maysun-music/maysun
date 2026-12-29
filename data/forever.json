@@ -114,8 +114,27 @@
     }
   },
   {
+    "id": "drum-cart",
+    "title": "09. DRUMS ON WHEELS",
+    "type": "forever in sound",
+    "year": "2012",
+    "section": "story",
+    "tags": [
+      "drums"
+    ],
+    "url": "forever.html#drum-cart",
+    "main_image": "assets/images/misc/FIS_08_cart_01.jpg",
+    "description": "As I started playing more and more shows in Montreal, I realized how complicated it was to get around with drums. I had given up my car as it was inconvenient in the city, and was relying on taxis to get around. Venues didn't always tell you where to load in. A taxi could drop me off at the front door only for me to be told later to enter through the back. I'd have to move seven or eight bags a few feet at a time until everything made it around the building.\n\nThe Rock N Roller R2 became my car. I added ratchet straps to keep everything in place and started taking my drums on buses and the subway. A recurring issue with cabs was that drivers would get furious when I asked to load my drums into the trunk. They would demand extra cash to compensate for the load, or damage my equipment by angrily throwing it onto the street once we reached the destination. (This became easier when Uber appeared years later.). I would sometimes walk for up to an hour in the snow to get to a gig and save on taxi fees.\n\nI made a point of not losing money before even playing a show. It was particularly frustrating to come home with less money than I had when I left, which happened often, while the other musicians could simply take the bus. The cart was my way of continuing to play these shows while losing less money. In hindsight, I probably shouldn't have been playing some of these shows at all.\n\nI remember pushing the cart up hills, sliding down slopes, getting stuck in snowbanks and walking in the rain with trash bags over my cases. I was particularly rough with my drums, but somehow I justified it all for the greater good of music.",
+    "media": {
+      "images": [
+        "assets/images/misc/FIS_09_cart_01.jpg",
+        "assets/images/misc/FIS_09_cart_02.jpg"
+      ]
+    }
+  },
+  {
     "id": "creative-limitations",
-    "title": "09. CREATIVE LIMITATIONS",
+    "title": "10. CREATIVE LIMITATIONS",
     "type": "forever in sound",
     "year": "2014",
     "month": 1,
@@ -132,7 +151,7 @@
   },
   {
     "id": "turning-point",
-    "title": "10. TURNING POINT",
+    "title": "11. TURNING POINT",
     "type": "forever in sound",
     "year": "2015",
     "month": 4,

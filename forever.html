@@ -518,6 +518,35 @@
         color: #1b2024;
       }
     }
+
+    .chapter-year {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      opacity: .8;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 1100px) {
+      .content-container {
+        width: 966px;
+      }
+
+      .content-container h1 {
+        margin-left: 66px;
+      }
+
+      .section {
+        position: relative;
+        padding-left: 66px;
+      }
+
+      .chapter-year {
+        position: absolute;
+        left: 0;
+        top: 70px;
+        margin: 0;
+      }
+    }
   </style>
 </head>
 
@@ -604,7 +633,7 @@
         div.className = 'section';
         div.id = section.id;
 
-        let html = `<h2 class="section-title">${section.title}</h2>`;
+        let html = `${section.year ? `<div class="chapter-year">${section.year}</div>` : ''}<h2 class="section-title">${section.title}</h2>`;
         html += (section.description || '').split('\n').map(p => `<p>${p}</p>`).join('');
 
         // YouTube videos
@@ -663,18 +692,6 @@
         });
       });
     }
-
-    // // handle anchor scroll AFTER content exists
-    // if (window.location.hash) {
-    //   const id = window.location.hash.substring(1);
-
-    //   setTimeout(() => {
-    //     const el = document.getElementById(id);
-    //     if (el) {
-    //       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    //     }
-    //   }, 50);
-    // }
 
     function setupJumpLatest() {
       const button = document.getElementById('jumpLatest');
