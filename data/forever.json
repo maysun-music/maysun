@@ -18,10 +18,10 @@
     "month": 1,
     "section": "story",
     "url": "forever.html#early-years",
-    "main_image": "assets/images/misc/first_drums.jpg",
+    "main_image": "assets/images/forever_pics/02_drums.jpg",
     "description": "There are videos of me banging on pots and pans at age 2, but it is around age 8 that I started asking for a drum set. I felt a special connection to the instrument after a college jazz band performed at my school, and I could feel the bass drum in my chest. I thought this was a calling from the instrument itself that only I could hear. Two years later, my parents gifted me a snare, a hi-hat, and a cardboard box, which my father rigged with a bass drum pedal. \nWe had a family computer in the room next to the play area, and when I was 12, my parents let me run an audio extension cable so the cheap Logitech computer mic could reach the ceiling above the drums. This became my first recording setup, where I would layer drums over electric piano using Audacity. \nI wasn't drawn to any specific style of music, but I knew I loved the feeling of sound. The music that filled my household was mostly '70s funk and the soundtracks from our weekly movie rentals. I was especially drawn to cinematic scores and later realized that many of them were composed by Philip Glass.",
     "media": {
-      "image": "assets/images/misc/first_drums.jpg"
+      "image": "assets/images/forever_pics/02_drums.jpg"
     }
   },
   {
@@ -74,10 +74,10 @@
     "month": 5,
     "section": "story",
     "url": "forever.html#patio-door",
-    "main_image": "assets/images/misc/factory.jpg",
+    "main_image": "assets/images/forever_pics/06_factory.jpg",
     "description": "Near the end of my CEGEP program, I applied to two universities. I was rejected from the one I wanted to attend and accepted at the other. I decided to take a sabbatical year to save money and re-audition. \nI returned to the patio door factory where I had worked summers, now as a full-time employee. I took every overtime shift I could. Two extra hours in the morning, two at night, and some weekends. I treated the job like an learning an instrument, trying to optimize every motion. I became very fast. Eventually, overtime turned from optional to expected. \nThe work damaged my hands. I started getting electric shocks from hammering cheap plastic parts around glass. Turning round doorknobs or tying my shoes made my hands spasm. I was also gigging at night, and gripping sticks became increasingly difficult. \nThe factory usually laid off workers for the winter, starting with those who asked. I asked. But every week, they said “just a few more days,” again and again. My hands were getting worse, and I started to fear that the job I took to support my music would end up costing me exactly that. One night, ready to quit, I asked again to be cut. They said, “We’re keeping you all winter.” I felt the anger rise in my body, until they added, “Just kidding. You can go.” \nI got really sick right after, having pushed my body too far. My hands needed time to heal. I couldn’t properly prepare for the audition, but my attitude certainly changed. \nThe year before, I had played like what I thought the jury wanted to hear. This time, I played like my full self and was accepted. I think that assertive energy came from not wanting to ever go back to that patio door place.",
     "media": {
-      "image": "assets/images/misc/factory.jpg"
+      "image": "assets/images/forever_pics/06_factory.jpg"
     }
   },
   {
@@ -123,12 +123,12 @@
       "drums"
     ],
     "url": "forever.html#drum-cart",
-    "main_image": "assets/images/misc/FIS_09_cart_01.jpg",
+    "main_image": "assets/images/forever_pics/09_cart01.jpg",
     "description": "As I started playing more and more shows in Montreal, I realized how complicated it was to get around with drums. I had given up my car as it was inconvenient in the city, and was relying on taxis to get around. Venues didn't always tell you where to load in. A taxi could drop me off at the front door only for me to be told later to enter through the back. I'd have to move seven or eight bags a few feet at a time until everything made it around the building.\n\nThe Rock N Roller R2 became my car. I added ratchet straps to keep everything in place and started taking my drums on buses and the subway. A recurring issue with cabs was that drivers would get furious when I asked to load my drums into the trunk. They would demand extra cash to compensate for the load, or damage my equipment by angrily throwing it onto the street once we reached the destination. (This became easier when Uber appeared years later.). I would sometimes walk for up to an hour in the snow to get to a gig and save on taxi fees.\n\nI made a point of not losing money before even playing a show. It was particularly frustrating to come home with less money than I had when I left, which happened often, while the other musicians could simply take the bus. The cart was my way of continuing to play these shows while losing less money. In hindsight, I probably shouldn't have been playing some of these shows at all.\n\nI remember pushing the cart up hills, sliding down slopes, getting stuck in snowbanks and walking in the rain with trash bags over my cases. I was particularly rough with my drums, but somehow I justified it all for the greater good of music.",
     "media": {
       "images": [
-        "assets/images/misc/FIS_09_cart_01.jpg",
-        "assets/images/misc/FIS_09_cart_02.jpg"
+        "assets/images/forever_pics/09_cart01.jpg",
+        "assets/images/forever_pics/09_cart02.jpg"
       ]
     }
   },
@@ -700,7 +700,7 @@
       "sound-design"
     ],
     "url": "forever.html#sharing-source-material",
-    "main_image": "assets/images/misc/FIS_39_patreon.jpg",
+    "main_image": "assets/images/forever_pics/40_patreon.jpg",
     "description": "At this time, I started experimenting with Patreon again, trying to create a way to share stems and sounds from my albums and videos (and make passive income as a musician). I even offered the possibility of recording drum tracks for people remotely, every month. I was hoping to reach a community of people creating music during that isolated time. While I did gain a small number of subscribers, I started feeling guilty about not releasing enough material, and I also did not want to create specifically for that platform. Knowing people were still paying every month added pressure, and I eventually closed that page.\n\nYears before, in 2018, I had quietly started a Bandcamp page where I would upload samples I created for myself for anyone to use for free. I was mainly making these for Sensory Percussion, the SPD-SX or modular synth samplers. Rather than polished, ready-to-play sample packs, these were more raw and made to be source material for manipulation and experimentation.\n\nI've continued doing this through the years, uploading new material every so often. Even without promoting the page, this has been more successful than my Patreon.",
     "media": {
       "bandcamp": "https://maysunsamples.bandcamp.com/",
@@ -1116,10 +1116,10 @@
     "main_image": null,
     "media": {
       "images": [
-        "assets/images/forever_pics/058/058_900h_pic01.jpg",
-        "assets/images/forever_pics/058/058_900h_pic04.jpg",
-        "assets/images/forever_pics/058/058_900h_pic05.jpg",
-        "assets/images/forever_pics/058/058_900h_pic06.jpg"
+        "assets/images/forever_pics/61_av01.jpg",
+        "assets/images/forever_pics/61_av04.jpg",
+        "assets/images/forever_pics/61_av05.jpg",
+        "assets/images/forever_pics/61_av06.jpg"
       ]
     },
     "description": "Adapting to life in NYC, AV technician work seemed like a natural fit. To improve my chances, I went through several online certifications. Working through those allowed me to learn specific equipment in detail. I was surprised to discover beamforming technology, customizable DSP processing similar to DAWs and MAXmsp, distributed speaker systems, modular patch points, and microphones with adjustable and pickup zones. All this to make conference calls and meetings seamless for the client.\n\nI started wondering what happens to this equipment once companies change systems. Does it get thrown out? Sit in storage? I had been very lucky with New York trash finds.\n\nA set of Xilica Solaro units appeared on Facebook Marketplace for $175, walking distance from where I lived, both loaded with Dante cards. Twelve analog inputs and twelve analog outputs total. These were used to route sound in a coffee shop that closed down. In music-marketed equipment, this alone would cost well over $1200. Searching further online, it seemed like almost nobody was buying second hand corporate AV gear. Musicians didn't seem to look for these, possibly because of the connector types or the more obscure company names, making Dante-enabled systems surprisingly inexpensive.\n\nI built a Euroblock to RJ45 snake, assembled a compact amplifier system, and installed six passive Realistic Minimus 7 speakers throughout my room. Being on a network meant routing and processing could be modified from anywhere that reaches the switch.\n\nI set up connexion points to the network from my desk and my bed to have different work and listening perspectives.\n\nMy room effectively became a permanent sound installation and testing site for playback, capture, and processing."
@@ -1136,7 +1136,7 @@
       "spatial-audio"
     ],
     "url": "forever.html#wireless",
-    "main_image": "assets/images/misc/listener_plot.jpg",
+    "main_image": "assets/images/forever_pics/62_listener.jpg",
     "description": "Working as an A1 FOH, A2 and AV technician accross NYC exposed me to new tools like interpretation systems, wireless systems for stage crews, high-security infrared distribution, networked audio, and zoned routing to balconies, lobbies, monitors and restrooms.\n\nI worked across different scales, from large institutions to low-budget setups. These infrastructures started to blend into my practice. Large systems gave me access to high control and reliability while lower-budget consumer systems highlighted the benefits of having a single foolproof specific function.\n\nI found excitement in quick problem-solving situations. When a mixer failed 2 minutes before a show, I turned the monitors around, patched microphones directly into them and used their built-in preamps to create a mix. Piano, brass, vocals and percussion were distributed across a wall of speakers, each functioning as its own independent channel. My personal practice seemed particularly suited to these kinds of disaster situations.\n\nI started replicating more compact versions of these systems for myself. Distributed processing, wireless control, modular routing and devices that could communicate with each other.\n\nThe Listener System was a first attempt. Wireless units, each mounted to its own speaker, processing locally and coordinated from a single controller, creating spatial audio without fixed cabling infrastructure. This project was ultimately abandoned but it made way for a different type of routing. One to many. One source, different outputs. The speaker shapes the sound."
   },
   {
