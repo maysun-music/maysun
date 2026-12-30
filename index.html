@@ -1760,7 +1760,7 @@
         bandY += heights[bandIndex] + bandGap;
       });
 
-      const years = allItems.map(item => Number(item.year)).filter(year => Number.isFinite(year) && year > 0);
+      const years = gridItems.map(item => Number(item.year)).filter(year => Number.isFinite(year) && year > 0);
       matrixYearRange = years.length
         ? (Math.min(...years) === Math.max(...years)
           ? String(years[0])
@@ -1982,6 +1982,7 @@
     ]).then(([diy, albums, spatial, forever, installations, biography, process, shows, residencies, archiveTagConfig]) => {
       biographyData = biography;
       residenciesData = residencies;
+      configureArchiveTags(archiveTagConfig);
 
       allItems = assembleArchiveItems(diy, albums, spatial, forever, installations, process, shows);
       gridItems = allItems.filter(item => item.section !== 'shows' || showYoutubeId(item));
