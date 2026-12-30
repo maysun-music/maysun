@@ -1,1031 +1,1174 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forever In Sound</title>
-
-  <!-- GLOBAL NAV STYLES -->
-  <link rel="stylesheet" href="../styles/global.css">
-  <script src="../components/nav.js"></script>
-  <script src="../archive-relations.js"></script>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --color-bg: #586e7c;
-      --color-main: #f0f1ed;
-      --color-accent: #d1e2d8;
-      --color-line: color-mix(in srgb, var(--color-main) 35%, transparent);
-    }
-
-    body {
-      font-family: Helvetica, Arial, sans-serif;
-      background: var(--color-bg);
-      color: var(--color-main);
-      overflow-x: hidden;
-      width: 100%;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    /* Main content area */
-    .content-container {
-      width: 100%;
-      margin: 0 auto;
-      padding: 80px 20px 20px 20px;
-      box-sizing: border-box;
-    }
-
-    /* Desktop: add grid offset and max width */
-    @media (min-width: 769px) {
-      .content-container {
-        width: 900px;
-        max-width: calc(100% - 150px);
-        padding: 40px;
-        margin: 0 auto;
-        padding-right: calc(40px + 150px);
-        /* leaves room for the fixed grid */
-      }
-    }
-
-    h1 {
-      font-size: clamp(34px, 5vw, 62px);
-      font-weight: 800;
-      line-height: .95;
-      letter-spacing: -.055em;
-      margin-bottom: 20px;
-    }
-
-    #jumpLatest {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 4px 8px;
-      width: 100%;
-      margin-bottom: 6px;
-      padding: 8px;
-      border: 1px solid var(--color-line);
-      border-radius: 7px;
-      background: transparent;
-      color: var(--color-main);
-      font: inherit;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    #jumpLatest:hover,
-    #jumpLatest:focus-visible {
-      border-color: var(--color-main);
-      background: color-mix(in srgb, var(--color-main) 8%, transparent);
-    }
-
-    #jumpLatest .latest-label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      opacity: .75;
-    }
-
-    #jumpLatest .latest-title {
-      grid-column: 1;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    #jumpLatest .latest-arrow {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      font-size: 18px;
-    }
-
-    #latestUpdated {
-      display: block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      opacity: .75;
-    }
-
-    #latestUpdated:empty {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      #chapterLatest {
-        display: none;
-      }
-
-      .grid-nav.open #chapterLatest {
-        display: block;
-        margin-bottom: 14px;
-      }
-    }
-
-    /* Keep desktop navigation, without the repeated MAYSUN logo. */
-    .menu-container>a:first-child {
-      display: none;
-    }
-
-    .menu-container {
-      min-height: 52px;
-    }
-
-    .section {
-      padding: 60px 0;
-      min-height: 50vh;
-    }
-
-    .section-title {
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 600;
-      letter-spacing: -.035em;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-
-    .section p {
-      margin-bottom: 1em;
-      line-height: 1.6;
-    }
-
-    html,
-    body {
-      overflow-x: hidden;
-      width: 100%;
-    }
-
-    #sectionsContainer,
-    .section {
-      overflow-x: hidden;
-    }
-
-    /* Force Bandcamp (and any other) iframes that have inline width:400px to fit mobile */
-    iframe {
-      width: 100% !important;
-      max-width: 100% !important;
-      display: block;
-      margin: 2em 0;
-    }
-
-    /* YouTube iframe positioning */
-    .youtube-placeholder iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100% !important;
-      height: 100% !important;
-      margin: 0 !important;
-      border: 0;
-    }
-
-    /* Keep images from overflowing */
-    .photo {
-      width: 100%;
-      height: auto;
-      max-width: 600px;
-    }
-
-
-    /* Grid Navigation - Desktop only */
-    .grid-nav {
-      position: fixed;
-      right: 0;
-      top: 60px;
-      width: 150px;
-      height: calc(100vh - 60px);
-      background: var(--color-bg);
-      padding: 20px 30px 20px 10px;
-      overflow-y: auto;
-      z-index: 500;
-    }
-
-    .grid-container {
-      display: grid;
-      grid-template-columns: repeat(5, 25px);
-      gap: 2px;
-      margin-top: 20px;
-    }
-
-    .grid-square {
-      width: 25px;
-      height: 25px;
-      border: 1px solid var(--color-line);
-      background: transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      color: var(--color-main);
-      padding: 0;
-    }
-
-    .grid-square:not(.filled) {
-      opacity: .3;
-    }
-
-    .grid-square.filled {
-      background: #555c60;
-      border-color: #555c60;
-      color: var(--color-main);
-    }
-
-    .grid-square.active {
-      background: var(--color-accent);
-      border-color: var(--color-accent);
-      color: #555c60;
-      outline: 1px solid var(--color-accent);
-      outline-offset: 2px;
-      z-index: 10;
-    }
-
-    .grid-square.filled.connection-related:not(.active) {
-      outline: 1px solid color-mix(in srgb, var(--color-main) 75%, transparent);
-      outline-offset: 1px;
-    }
-
-    .grid-square:hover {
-      outline: 1px solid var(--color-main);
-      outline-offset: 1px;
-      z-index: 9;
-    }
-
-    /* Tooltip */
-    .tooltip {
-      position: fixed;
-      background: var(--color-main);
-      color: var(--color-bg);
-      padding: 8px 12px;
-      font-size: 11px;
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      max-width: 200px;
-    }
-
-    .tooltip.visible {
-      opacity: 1;
-    }
-
-    /* Media - Images, Videos, Audio */
-    .photo {
-      max-width: 600px;
-      margin: 2em 0;
-      display: block;
-    }
-
-    .video-row-2up {
-      display: flex;
-      gap: 10px;
-      margin: 2em 0;
-      flex-wrap: wrap;
-    }
-
-    .youtube-placeholder {
-      position: relative;
-      flex: 1;
-      min-width: 300px;
-      max-width: 400px;
-      background: black;
-      cursor: pointer;
-      overflow: hidden;
-      aspect-ratio: 16/9;
-    }
-
-    .youtube-placeholder img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .play-button {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 68px;
-      height: 48px;
-      background: url('https://img.icons8.com/ios-filled/100/ffffff/play-button-circled.png') no-repeat center;
-      background-size: contain;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-
-    .audio-track {
-      margin: 2em 0;
-    }
-
-    .track-top-line {
-      font-style: italic;
-      margin-bottom: 0.5em;
-    }
-
-    .track-instruments {
-      font-size: 0.65rem;
-      font-style: italic;
-      color: var(--color-main);
-      opacity: 0.6;
-      margin-bottom: 0.5em;
-    }
-
-    .custom-audio-wrapper {
-      border: 1px solid var(--color-main);
-      padding: 0;
-      display: block;
-      max-width: 320px;
-      width: 100%;
-    }
-
-    .custom-audio-wrapper audio {
-      width: 100%;
-      height: 36px;
-      display: block;
-    }
-
-    /* Mobile: hide grid, full width content */
-    .photo-gallery {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 2em 0;
-    }
-
-    .photo-gallery .photo {
-      width: 100%;
-      max-width: 100%;
-      margin: 0;
-    }
-
-    @media (max-width: 768px) {
-      .photo-gallery {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-
-      .content-container {
-        width: 100%;
-        padding: 80px 20px 20px 20px;
-        max-width: 100%;
-      }
-
-      .video-row-2up {
-        flex-direction: column;
-      }
-
-      .youtube-placeholder {
-        min-width: 100%;
-      }
-    }
-
-    /* Tablet: adjust content width to avoid grid overlap
-    @media (min-width: 769px) and (max-width: 1200px) {
-      .content-container {
-        width: calc(100% - 200px);
-        max-width: 600px;
-      }
-    } */
-
-    .grain-overlay {
-      position: fixed;
-      inset: 0;
-      background-image: url("../assets/images/misc/grain.gif");
-      background-repeat: repeat;
-      opacity: 0.02;
-      pointer-events: none;
-      z-index: 9999;
-      mix-blend-mode: soft-light;
-    }
-
-    /* Chapter navigation */
-
-    #chapterToggle {
-      display: none;
-    }
-
-    .section {
-      scroll-margin-top: 90px;
-    }
-
-    .grid-nav {
-      width: 170px;
-      padding: 20px 20px 20px 10px;
-    }
-
-    .grid-container {
-      grid-template-columns: repeat(5, 25px);
-      gap: 5px;
-    }
-
-    @media (max-width: 768px) {
-
-      .content-container {
-        padding-bottom: 100px;
-      }
-
-      .grid-nav {
-        display: block;
-        position: fixed;
-        top: auto;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: auto;
-        max-height: 65vh;
-        padding: 0 20px env(safe-area-inset-bottom, 0px);
-        background: var(--color-bg);
-        border-top: 1px solid var(--color-line);
-        overflow-y: auto;
-        z-index: 900;
-      }
-
-      #chapterToggle {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        width: 100%;
-        min-height: 48px;
-        padding: 12px 0;
-        background: transparent;
-        border: 0;
-        color: var(--color-main);
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 12px;
-        text-align: left;
-        cursor: pointer;
-      }
-
-      #currentChapter {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      #chapterArrow {
-        font-size: 20px;
-        flex-shrink: 0;
-      }
-
-      .grid-container {
-        display: none;
-        grid-template-columns: repeat(8, minmax(0, 1fr));
-        gap: 6px;
-        margin: 0 0 20px;
-      }
-
-      .grid-nav.open .grid-container {
-        display: grid;
-      }
-
-      .grid-square {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1;
-        font-size: 12px;
-      }
-
-      .grid-square:hover {
-        transform: none;
-      }
-
-      .tooltip {
-        display: none;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .grid-nav:not(.open) {
-        background: #cb6a24;
-        border-top-color: #cb6a24;
-      }
-
-      .grid-nav:not(.open) #chapterToggle {
-        color: #1b2024;
-      }
-    }
-
-    .chapter-year {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 20px;
-      opacity: .8;
-      margin-bottom: 8px;
-    }
-
-    @media (min-width: 1100px) {
-      .content-container {
-        width: 966px;
-      }
-
-      .content-container h1 {
-        margin-left: 66px;
-      }
-
-      .section {
-        position: relative;
-        padding-left: 66px;
-      }
-
-      .chapter-year {
-        position: absolute;
-        left: 0;
-        top: 70px;
-        margin: 0;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="grain-overlay"></div>
-
-  <script>
-    window.toggleMobileMenu = function () {
-      const menu = document.getElementById('mobileMenu');
-      if (menu) {
-        menu.classList.toggle('visible');
-      }
-    };
-
-    const navReady = fetch('../components/nav.html')
-      .then(res => res.text())
-      .then(html => {
-        document.body.insertAdjacentHTML('afterbegin', html);
-      });
-  </script>
-
-  <!-- Grid Navigation -->
-  <div class="grid-nav" id="gridNav">
-
-    <button id="chapterToggle" aria-expanded="false" aria-controls="chapterLatest gridContainer">
-      <span id="currentChapter">CHAPTERS</span>
-      <span id="chapterArrow">+</span>
-    </button>
-
-    <div id="chapterLatest">
-      <button id="jumpLatest" type="button">
-        <span class="latest-label">latest entry</span>
-        <span class="latest-title"></span>
-        <span class="latest-arrow" aria-hidden="true">↘</span>
-      </button>
-      <span id="latestUpdated"></span>
-    </div>
-    <div class="grid-container" id="gridContainer" role="group" aria-label="Chapter navigation"
-      aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></div>
-
-  </div>
-
-  <!-- Tooltip -->
-  <div class="tooltip" id="tooltip"></div>
-
-  <!-- Main Content -->
-  <div class="content-container">
-    <h1>FOREVER IN SOUND</h1>
-    <div id="sectionsContainer"></div>
-  </div>
-
-  <script src="https://www.youtube.com/iframe_api"></script>
-  <script>
-    let sections = [];
-    let players = [];
-    const chapterSimilarity = new Map();
-    let readingChapter = 0;
-
-    // Load content from JSON
-    fetch('../data/forever.json')
-      .then(res => res.json())
-      .then(data => {
-        sections = data;
-        renderSections();
-        setupJumpLatest();
-
-        renderGrid();
-        setupScrollObserver();
-        setupMobileChapterNavigation();
-        setupKeyboardNavigation();
-        restoreInitialChapter();
-        loadChapterRelations();
-      });
-
-    function restoreInitialChapter() {
-      if (!window.location.hash) return;
-      let id;
-      try {
-        id = decodeURIComponent(window.location.hash.slice(1));
-      } catch {
-        return;
-      }
-
-      const target = document.getElementById(id);
-      const chapters = [...document.querySelectorAll('#sectionsContainer > .section')];
-      const index = chapters.indexOf(target);
-      if (index < 0) return;
-
-      const previous = chapters.slice(0, index);
-      const controller = new AbortController();
-      let active = true;
-
-      function align() {
-        if (active) target.scrollIntoView({ behavior: 'instant', block: 'start' });
-      }
-
-      // Keep the target aligned while earlier images change chapter heights.
-      const observer = new ResizeObserver(align);
-      previous.forEach(chapter => observer.observe(chapter));
-      observer.observe(document.querySelector('.content-container'));
-
-      function stop() {
-        active = false;
-        observer.disconnect();
-        controller.abort();
-      }
-
-      // Never pull the reader back once they start moving around.
-      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange']) {
-        window.addEventListener(event, stop, {
-          once: true, passive: true, signal: controller.signal
-        });
-      }
-
-      align();
-
-      const images = previous.flatMap(chapter => [...chapter.querySelectorAll('img')]);
-      const pending = images.filter(img => !img.complete).map(img => img.decode());
-      Promise.allSettled([navReady, document.fonts?.ready, ...pending]).then(() => {
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          align();
-          stop();
-        }));
-      });
-    }
-
-    function renderSections() {
-      const container = document.getElementById('sectionsContainer');
-
-      sections.forEach(section => {
-        const div = document.createElement('div');
-        div.className = 'section';
-        div.id = section.id;
-
-        let html = `${section.year ? `<div class="chapter-year">${section.year}</div>` : ''}<h2 class="section-title">${section.title}</h2>`;
-        html += (section.description || '').split('\n').map(p => `<p>${p}</p>`).join('');
-
-        // YouTube videos
-        if (section.media?.youtube) {
-          const vids = section.media.youtube.map(id => `
-            <div class="youtube-placeholder" data-id="${id}">
-              <img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="YouTube thumbnail">
-              <div class="play-button"></div>
-            </div>
-          `).join('');
-          html += `<div class="video-row-2up">${vids}</div>`;
-        }
-
-        // Bandcamp embed or link
-        if (section.media?.bandcamp_embed) {
-          html += section.media.bandcamp_embed;
-        }
-        if (section.media?.bandcamp) {
-          html += `<p><a href="${section.media.bandcamp}" target="_blank" rel="noopener noreferrer" style="color: inherit;">View on Bandcamp ↗</a></p>`;
-        }
-
-        // Audio
-        if (section.media?.audio) {
-          html += `
-            <div class="audio-track">
-              <div class="track-top-line"><i>${section.media.audioTitle || 'Audio'}</i></div>
-              ${section.media.instruments ? `<div class="track-instruments">${section.media.instruments}</div>` : ''}
-              <div class="custom-audio-wrapper">
-                <audio controls preload="none" controlsList="nodownload">
-                  <source src="${section.media.audio}" type="audio/mpeg">
-                </audio>
-              </div>
-            </div>
-          `;
-        }
-
-        // Image
-        // Image (only if no YouTube)
-        // Image
-        if (section.media?.images?.length) {
-          html += `<div class="photo-gallery">` +
-            section.media.images.map(src =>
-              `<img class="photo" src="${src}" alt="${section.title}">`
-            ).join('') +
-            `</div>`;
-        } else if (!section.media?.youtube && section.main_image) {
-          html += `<img class="photo" src="${section.main_image}" alt="${section.title}">`;
-        }
-
-        div.innerHTML = html;
-        container.appendChild(div);
-
-        // Setup YouTube lazy loading
-        div.querySelectorAll('.youtube-placeholder').forEach(placeholder => {
-          placeholder.addEventListener('click', () => loadYouTube(placeholder));
-        });
-      });
-    }
-
-    function setupJumpLatest() {
-      const button = document.getElementById('jumpLatest');
-      if (!button || sections.length === 0) return;
-      const latest = sections[sections.length - 1];
-      button.querySelector('.latest-title').textContent =
-        String(sections.length).padStart(2, '0') + ' · ' + latest.title.replace(/^\d+\.\s*/, '');
-
-      fetch('https://api.github.com/repos/maysun-music/maysun/commits?path=data/forever.json&page=1&per_page=1')
-        .then(res => res.json())
-        .then(commits => {
-          const dateStr = commits?.[0]?.commit?.author?.date;
-          if (dateStr) {
-            const d = new Date(dateStr);
-            document.getElementById('latestUpdated').textContent =
-              'updated ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-          }
-        })
-        .catch(() => { });
-
-      button.addEventListener('click', () => {
-        navigateToChapter(latest.id);
-        closeChapterNavigation();
-      });
-    }
-
-    async function loadChapterRelations() {
-      try {
-        const fetchData = path => fetch('../data/' + path).then(res => {
-          if (!res.ok) throw new Error(path + ': ' + res.status);
-          return res.json();
-        });
-        const [diy, albums, spatial, installations, process, shows, tags] = await Promise.all([
-          fetchData('diy_makes.json'),
-          fetchData('albums.json'),
-          fetchData('spatial_templates.json'),
-          fetchData('installations.json'),
-          fetchData('creative_process.json'),
-          fetchData('shows.json'),
-          fetchData('archive_tags.json').catch(() => ({ tags: [], aliases: {} }))
-        ]);
-        configureArchiveTags(tags);
-        const archive = assembleArchiveItems(diy, albums, spatial, sections, installations, process, shows);
-        buildSimilarityMap(archive, chapterSimilarity);
-        drawChapterConnections();
-      } catch (error) {
-        console.warn('Chapter relationships are unavailable:', error);
-      }
-    }
-
-    function chapterConnections(index) {
-      const chapter = sections[index];
-      if (!chapter) return [];
-      const ids = new Map(sections.map((s, i) => [s.id, i]));
-      const ranked = [...(chapterSimilarity.get(chapter.id) || new Map()).entries()]
-        .filter(([id]) => ids.has(id))
-        .sort((a, b) => b[1] - a[1]);
-      const top = ranked.slice(0, 5);
-      const acrossYears = ([id]) => String(sections[ids.get(id)].year) !== String(chapter.year);
-      if (!top.some(acrossYears)) {
-        const across = ranked.find(acrossYears);
-        if (across) {
-          if (top.length === 5) top[4] = across;
-          else top.push(across);
-        }
-      }
-      return top.map(([id]) => ids.get(id));
-    }
-
-    function drawChapterConnections() {
-      const grid = document.getElementById('gridContainer');
-      if (!sections.length) return;
-      const related = new Set(chapterConnections(readingChapter));
-      grid.querySelectorAll('.grid-square').forEach((square, i) => {
-        square.classList.toggle('connection-related', related.has(i));
-      });
-    }
-
-    function renderGrid() {
-      const grid = document.getElementById('gridContainer');
-      grid.innerHTML = '';
-
-      sections.forEach((section, i) => {
-        const square = document.createElement('button');
-
-        square.type = 'button';
-        square.className = 'grid-square filled';
-        square.dataset.index = i;
-        square.dataset.id = section.id;
-        square.dataset.title = section.title;
-        square.textContent = i + 1;
-        square.setAttribute('aria-label', section.title);
-
-        square.addEventListener('click', () => {
-          navigateToChapter(section.id);
-          closeChapterNavigation();
-        });
-
-        square.addEventListener('mouseenter', e => {
-          if (window.innerWidth > 768) {
-            showTooltip(e, section.title);
-          }
-        });
-
-        square.addEventListener('mouseleave', hideTooltip);
-
-        grid.appendChild(square);
-      });
-      drawChapterConnections();
-    }
-
-    function navigateToChapter(id, behavior = 'smooth') {
-      const target = document.getElementById(id);
-
-      if (!target) return;
-
-      history.replaceState(null, '', '#' + id);
-
-      target.scrollIntoView({
-        behavior,
-        block: 'start'
-      });
-    }
-
-    function setupMobileChapterNavigation() {
-      const toggle = document.getElementById('chapterToggle');
-      const nav = document.getElementById('gridNav');
-      const arrow = document.getElementById('chapterArrow');
-
-      toggle.addEventListener('click', () => {
-        const isOpen = nav.classList.toggle('open');
-
-        toggle.setAttribute('aria-expanded', String(isOpen));
-        arrow.textContent = isOpen ? '−' : '+';
-      });
-    }
-
-    function closeChapterNavigation() {
-      document.getElementById('gridNav').classList.remove('open');
-
-      document.getElementById('chapterToggle')
-        .setAttribute('aria-expanded', 'false');
-
-      document.getElementById('chapterArrow').textContent = '+';
-    }
-
-    function showTooltip(e, title) {
-      const tooltip = document.getElementById('tooltip');
-      const rect = e.target.getBoundingClientRect();
-      tooltip.textContent = title;
-      tooltip.style.right = (window.innerWidth - rect.left + 10) + 'px';
-      tooltip.style.top = rect.top + 'px';
-      tooltip.classList.add('visible');
-    }
-
-    function hideTooltip() {
-      document.getElementById('tooltip').classList.remove('visible');
-    }
-
-    function setupScrollObserver() {
-      const chapterElements = sections.map(section =>
-        document.getElementById(section.id)
-      );
-
-      const squares = document.querySelectorAll('.grid-square');
-      const currentChapter = document.getElementById('currentChapter');
-
-      let activeIndex = -1;
-      let ticking = false;
-
-      function updateActiveChapter() {
-        const readingLine = 140;
-        let index = 0;
-
-        for (let i = chapterElements.length - 1; i >= 0; i--) {
-          if (
-            chapterElements[i] &&
-            chapterElements[i].getBoundingClientRect().top <= readingLine
-          ) {
-            index = i;
-            break;
-          }
-        }
-
-        if (
-          window.scrollY + window.innerHeight >=
-          document.documentElement.scrollHeight - 10
-        ) {
-          index = sections.length - 1;
-        }
-
-        if (index !== activeIndex) {
-          squares.forEach(square => {
-            square.classList.remove('active');
-            square.removeAttribute('aria-current');
-          });
-
-          squares[index]?.classList.add('active');
-          squares[index]?.setAttribute('aria-current', 'location');
-
-          const number = String(index + 1).padStart(2, '0');
-          const title = sections[index].title.replace(/^\d+\.\s*/, '');
-
-          currentChapter.textContent =
-            `${number} / ${sections.length} · ${title}`;
-
-          activeIndex = index;
-          readingChapter = index;
-          drawChapterConnections();
-        }
-
-        ticking = false;
-      }
-
-      window.addEventListener('scroll', () => {
-        if (!ticking) {
-          requestAnimationFrame(updateActiveChapter);
-          ticking = true;
-        }
-      }, { passive: true });
-
-      window.addEventListener('resize', updateActiveChapter);
-
-      updateActiveChapter();
-    }
-
-    function setupKeyboardNavigation() {
-      // Use the same reading position as the selected chapter, including
-      // external keyboards on mobile. Leave text editing and media alone.
-      document.addEventListener('keydown', e => {
-        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-        if (e.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], video, audio, iframe')) return;
-        const direction = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
-        if (!direction || !sections.length) return;
-
-        e.preventDefault();
-        const gridFocused = !!e.target.closest?.('.grid-square');
-        const nextIndex = Math.max(0, Math.min(sections.length - 1, readingChapter + direction));
-        if (nextIndex === readingChapter) return;
-
-        // Immediate keyboard navigation avoids smooth-scroll race conditions
-        // when keys are pressed repeatedly.
-        readingChapter = nextIndex;
-        navigateToChapter(sections[nextIndex].id, 'instant');
-        if (gridFocused) {
-          document.querySelector('.grid-square[data-index="' + nextIndex + '"]')?.focus({ preventScroll: true });
-        }
-      });
-    }
-
-    function loadYouTube(placeholder) {
-      const id = placeholder.dataset.id;
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube.com/embed/${id}?enablejsapi=1`;
-      iframe.frameBorder = '0';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      iframe.width = '100%';
-      iframe.style.height = '100%';
-      placeholder.innerHTML = '';
-      placeholder.appendChild(iframe);
-
-      setTimeout(() => {
-        const player = new YT.Player(iframe, {
-          events: { 'onStateChange': onPlayerStateChange }
-        });
-        players.push(player);
-      }, 100);
-    }
-
-    function onPlayerStateChange(event) {
-      if (event.data === YT.PlayerState.PLAYING) {
-        players.forEach(player => {
-          if (player !== event.target && player.pauseVideo) {
-            player.pauseVideo();
-          }
-        });
-      }
-    }
-
-    function onYouTubeIframeAPIReady() {
-      // API ready callback
-    }
-
-  </script>
-
-</body>
-
-</html>
+[
+  {
+    "id": "introduction",
+    "title": "01. INTRODUCTION",
+    "type": "forever in sound",
+    "year": "1990",
+    "month": 4,
+    "section": "story",
+    "url": "forever.html#introduction",
+    "main_image": null,
+    "description": "This page is a backwards journal. An evolving archive of everything I’ve created and how it shaped the artist I am today. Part reflection, part guide, it traces my process, the tools I’ve used, and the events that have influenced my work. \nOver the years, my research and experiments have pushed me to explore different aspects of sound, immersive experiences, performance, and instrument design. Most of all, they have taught me how to generate ideas quickly, remove filters, and embrace imperfection."
+  },
+  {
+    "id": "early-years",
+    "title": "02. EARLY YEARS",
+    "type": "forever in sound",
+    "year": "2000",
+    "month": 1,
+    "section": "story",
+    "url": "forever.html#early-years",
+    "main_image": "assets/images/misc/first_drums.jpg",
+    "description": "There are videos of me banging on pots and pans at age 2, but it is around age 8 that I started asking for a drum set. I felt a special connection to the instrument after a college jazz band performed at my school, and I could feel the bass drum in my chest. I thought this was a calling from the instrument itself that only I could hear. Two years later, my parents gifted me a snare, a hi-hat, and a cardboard box, which my father rigged with a bass drum pedal. \nWe had a family computer in the room next to the play area, and when I was 12, my parents let me run an audio extension cable so the cheap Logitech computer mic could reach the ceiling above the drums. This became my first recording setup, where I would layer drums over electric piano using Audacity. \nI wasn't drawn to any specific style of music, but I knew I loved the feeling of sound. The music that filled my household was mostly '70s funk and the soundtracks from our weekly movie rentals. I was especially drawn to cinematic scores and later realized that many of them were composed by Philip Glass.",
+    "media": {
+      "image": "assets/images/misc/first_drums.jpg"
+    }
+  },
+  {
+    "id": "insomnia-learning",
+    "title": "03. INSOMNIA LEARNING",
+    "type": "forever in sound",
+    "year": "2003",
+    "month": 1,
+    "section": "story",
+    "tags": [
+      "cymbal",
+      "percussion"
+    ],
+    "url": "forever.html#insomnia-learning",
+    "main_image": null,
+    "description": "I had insomnia in my teens and tried to use it as a power. I spent hours at night on forums like Drummerworld, memorizing every drummer's bio, setup, playing style, and exercises. I also became active on Cymbalholics and Ghostnote, which focused on cymbal making and drum building. \nIn 2005, YouTube came along, and I started searching for live performances, jumping from video to video. A turning point was discovering The Bad Plus. I had never seen a drummer like Dave King who placed small cymbals and objects on drums, and used kids' toys as part of his setup. On top of that, their music felt free, with constantly shifting beats, everything seeming to fall apart yet staying strongly connected. It was chaotic and structured at the same time. It felt like the music was about the bigger picture, not just the individual parts. \nThat YouTube recommendation led me into jazz, where I found my most influential drummers like Brian Blade and Dan Weiss. I also became obsessed with piano trios like Tigran Hamasyan, Shai Maestro, and Brad Mehldau. I would go deep into entire discographies, listening to them on repeat for months, trying to absorb the vocabulary. The Smalls Live audio archive became an important tool for hearing raw sessions from these musicians."
+  },
+  {
+    "id": "composition-recording",
+    "title": "04. COMPOSITION, RECORDING & VIDEOS",
+    "type": "forever in sound",
+    "year": "2006",
+    "month": 1,
+    "section": "story",
+    "url": "forever.html#composition-recording",
+    "main_image": null,
+    "description": "Around 2006, my parents bought a MacBook for the family. It had GarageBand, iMovie, and a webcam. It had everything I needed to start documenting my drumming. I shared videos on the forums I frequented to get feedback on my playing. \nI later bought a cheap M-Audio interface off eBay, paired with MXL 990 and 2001 microphones. By 2007, I was writing and recording full compositions, layering drums, piano, and bass. \nLater, I found Jack Conte's VideoSongs on YouTube. He was one of the first people creating music sessions from his home studio, performing every instrument with no lip-syncing or hidden sounds. His high output and creative video approach stood out to me. His music leaned more pop than what I typically allowed myself to listen to, but I loved the intricate harmonies, raw sound, and how the production process was fully visible.",
+    "media": {
+      "audio": "assets/songs/old/everything_is_something.mp3",
+      "audioTitle": "Everything Is Something (2010)",
+      "instruments": "drums, electronic piano, and electric bass"
+    }
+  },
+  {
+    "id": "school",
+    "title": "05. SCHOOL",
+    "type": "forever in sound",
+    "year": "2007",
+    "month": 9,
+    "section": "story",
+    "url": "forever.html#school",
+    "main_image": null,
+    "description": "Despite my jazz mindset, I enrolled in a three-year CEGEP (college) program for pop music. This trained musicians to learn quickly, sight-read with confidence, and write efficient lead sheets. Most graduates aimed to become TV set musicians, play in top 40 bands, or work cruise ship gigs. \nMy playing was soft and textural, and I was obsessed with odd meters, odd groupings, and quintuplets. None of which were popular with people in that program. Since I had already covered most of the drum curriculum in private lessons between ages 16 and 17, my drum teachers let me guide my own studies, giving me opportunities outside the standard curriculum. \nThey placed me in the Big Band and the Musical Theatre pit orchestra, making my degree more intensive. While the program was designed to prepare students for the industry, I planned to continue my studies at a university."
+  },
+  {
+    "id": "patio-door",
+    "title": "06. FACTORY WORK & AUDITIONS",
+    "type": "forever in sound",
+    "year": "2011",
+    "month": 5,
+    "section": "story",
+    "url": "forever.html#patio-door",
+    "main_image": "assets/images/misc/factory.jpg",
+    "description": "Near the end of my CEGEP program, I applied to two universities. I was rejected from the one I wanted to attend and accepted at the other. I decided to take a sabbatical year to save money and re-audition. \nI returned to the patio door factory where I had worked summers, now as a full-time employee. I took every overtime shift I could. Two extra hours in the morning, two at night, and some weekends. I treated the job like an learning an instrument, trying to optimize every motion. I became very fast. Eventually, overtime turned from optional to expected. \nThe work damaged my hands. I started getting electric shocks from hammering cheap plastic parts around glass. Turning round doorknobs or tying my shoes made my hands spasm. I was also gigging at night, and gripping sticks became increasingly difficult. \nThe factory usually laid off workers for the winter, starting with those who asked. I asked. But every week, they said “just a few more days,” again and again. My hands were getting worse, and I started to fear that the job I took to support my music would end up costing me exactly that. One night, ready to quit, I asked again to be cut. They said, “We’re keeping you all winter.” I felt the anger rise in my body, until they added, “Just kidding. You can go.” \nI got really sick right after, having pushed my body too far. My hands needed time to heal. I couldn’t properly prepare for the audition, but my attitude certainly changed. \nThe year before, I had played like what I thought the jury wanted to hear. This time, I played like my full self and was accepted. I think that assertive energy came from not wanting to ever go back to that patio door place.",
+    "media": {
+      "image": "assets/images/misc/factory.jpg"
+    }
+  },
+  {
+    "id": "after-school",
+    "title": "07. AFTER SCHOOL",
+    "type": "forever in sound",
+    "year": "2012",
+    "month": 9,
+    "section": "story",
+    "url": "forever.html#after-school",
+    "main_image": "https://img.youtube.com/vi/tBX2OAECRB4/hqdefault.jpg",
+    "description": "I eventually moved to Montreal to start a bachelor's degree in Jazz Performance. For the first time, I had no space to practice drums and had to rely on the school's rarely available practice rooms. The academic environment pressured me to write complex music, which led to a creative blockage. This drained the fun out of music, and I dropped out after a year. \nI then rented a tiny rehearsal space just big enough for a drum kit and a few mics. The walls were thin, and loud bands rehearsed around me, making it difficult to practice or record. To work around this, I started going in early mornings or late at night. \nThis is where I first experimented with electronics and drums, running an SM57 on the floor tom through an EHX Memory Man delay pedal, with a Microkorg for extra sounds. This is one of my earliest videos combining drums and electronics.",
+    "media": {
+      "youtube": [
+        "tBX2OAECRB4"
+      ]
+    }
+  },
+  {
+    "id": "jazz-indie",
+    "title": "08. FROM JAZZ TO INDIE",
+    "type": "forever in sound",
+    "year": "2012",
+    "month": 9,
+    "section": "story",
+    "url": "forever.html#jazz-indie",
+    "main_image": "https://img.youtube.com/vi/NHxIv9ecsEo/hqdefault.jpg",
+    "description": "I spent a significant amount of time studying Miles Okazaki's work, particularly his Four Pulse Study, which explored all possible groupings of 2 and 3 in different subdivisions. His mathematical and visual approach to rhythm fascinated me. \nI applied for a Canadian grant to study in New York City with Dan Weiss, a longtime collaborator of Okazaki. The grant was denied. That rejection forced me to reassess my career path and rather than focusing on jazz, I decided to aim to make my name locally as a creative, textural drummer in the indie scene. \nOne of the drummers who stood out in this style was Robbie Kuster, Patrick Watson's drummer. I liked that he rarely played a traditional backbeat on the snare, instead using crashes, floor toms, and unconventional objects to mark time. Without realizing it, I was becoming more interested in sound design. \nI was already playing in a few indie/rock bands, and before long, I started accompanying the bands we opened for and the bands that opened for us. I'd offer to play with as many people as I could, running between venues to play multiple shows in a night. It felt like the right direction. Over the following years, I would go on to record on around 200 songs for other artists.\nI was playing so much that it soon made sense to move into a better shared rehearsal space with some of my bandmates. I spent nearly all my time there, rotating between different projects. I would record synth tracks at home in Logic and add drums to them between rehearsals. Over time, I set up my Microkorg, Boss RC-3, and a small mixer, which gave me more routing options for looping. This brought me back into experimenting with electronics and drums together.",
+    "media": {
+      "youtube": [
+        "NHxIv9ecsEo",
+        "KMbXBd6xY20"
+      ]
+    }
+  },
+  {
+    "id": "drum-cart",
+    "title": "09. WHEELS",
+    "type": "forever in sound",
+    "year": "2012",
+    "section": "story",
+    "tags": [
+      "drums"
+    ],
+    "url": "forever.html#drum-cart",
+    "main_image": "assets/images/misc/FIS_09_cart_01.jpg",
+    "description": "As I started playing more and more shows in Montreal, I realized how complicated it was to get around with drums. I had given up my car as it was inconvenient in the city, and was relying on taxis to get around. Venues didn't always tell you where to load in. A taxi could drop me off at the front door only for me to be told later to enter through the back. I'd have to move seven or eight bags a few feet at a time until everything made it around the building.\n\nThe Rock N Roller R2 became my car. I added ratchet straps to keep everything in place and started taking my drums on buses and the subway. A recurring issue with cabs was that drivers would get furious when I asked to load my drums into the trunk. They would demand extra cash to compensate for the load, or damage my equipment by angrily throwing it onto the street once we reached the destination. (This became easier when Uber appeared years later.). I would sometimes walk for up to an hour in the snow to get to a gig and save on taxi fees.\n\nI made a point of not losing money before even playing a show. It was particularly frustrating to come home with less money than I had when I left, which happened often, while the other musicians could simply take the bus. The cart was my way of continuing to play these shows while losing less money. In hindsight, I probably shouldn't have been playing some of these shows at all.\n\nI remember pushing the cart up hills, sliding down slopes, getting stuck in snowbanks and walking in the rain with trash bags over my cases. I was particularly rough with my drums, but somehow I justified it all for the greater good of music.",
+    "media": {
+      "images": [
+        "assets/images/misc/FIS_09_cart_01.jpg",
+        "assets/images/misc/FIS_09_cart_02.jpg"
+      ]
+    }
+  },
+  {
+    "id": "creative-limitations",
+    "title": "10. CREATIVE LIMITATIONS",
+    "type": "forever in sound",
+    "year": "2014",
+    "month": 1,
+    "section": "story",
+    "url": "forever.html#creative-limitations",
+    "main_image": "https://img.youtube.com/vi/NtttR3fhw7o/hqdefault.jpg",
+    "description": "I pushed myself to unlearn everything I had picked up in school. Being a trained musician seemed frowned upon in the indie scene. I created a set of strict rules to break my habits, like limiting myself to eight notes, no fills allowed, and never playing more than two consecutive notes with the same hand. I detuned my snare to finger-tight, eliminating rebound for ghost notes and removed the rack tom to block muscle-memory fills. I wanted my playing to be raw and minimalist, moving away from my more technical and intricate playing. I fell in love with flams and slow tempos. \nI believed that if I played with everyone, something would eventually work out. At one point, I was in about 25 different projects. Some bands started signing with labels, but every time that happened, I would lose the gig. Labels pushed them into duos or trios to open for their main acts, and drums were cut. This pattern kept repeating. To adapt, I started playing bass synth while drumming, hoping to make myself more indispensable. I swapped my Microkorg for a DSI Mopho X4. \nA sound engineer friend reached out, offering a free studio session to practice mic'ing drums. Without much planning, I asked two friends with cameras to capture the session. That day made me realize how important it was to understand every aspect of production. I wanted full control over my output, so I could work faster and maintain visibility. \nI continued experimenting with running my floor tom mic through effects, using an A/B pedal to switch the input on and off through a Dr. Scientist Reverberator and an EHX Memory Man Deluxe. On the Mopho X4, I maxed out the envelope's sustain, making notes last until I played four new ones. This meant I had to repeat triads to ensure no unwanted notes carried over. It also freed up my left hand to play drums. I could add weight to the sound by slowly opening the filter. \nI began focusing on building independence between my left hand on synths and my drumming, recording those practice sessions with my iPod Touch. I was also searching for ways to make the sound evolve within the one-hand limitation I was facing. \nThe EHX Pog2 became a key solution, allowing me to layer sounds by doubling them up to two octaves higher and lower. It also introduced a warbly, organ-like tone. I placed pedals on my snare for easy access while playing, which also dampened the snare sound.",
+    "media": {
+      "youtube": [
+        "NtttR3fhw7o",
+        "xFIuHy7DYhk"
+      ]
+    }
+  },
+  {
+    "id": "turning-point",
+    "title": "11. TURNING POINT",
+    "type": "forever in sound",
+    "year": "2015",
+    "month": 4,
+    "section": "story",
+    "url": "forever.html#turning-point",
+    "main_image": null,
+    "description": "In 2015, live sessions were starting to pick up on YouTube. I wanted the bands I was in to take advantage of this, suggesting we record weekly sessions and put them online. I saw this as a better investment than the traditional route of playing local shows (pay to play), applying to contests and festivals (pay to play), or recording EPs (pay to record, pay to release, pay to promote) in hopes of getting label attention. The local scene was small, and it felt like access to “the industry” was controlled by an exclusive group of people. The internet seemed like a way to bypass all of that and connect directly with fans. \nI wasn't supported in this idea, and it was pushed aside. This was when I started feeling artistically stuck, and realized I couldn't put more effort into a project than the bandleader. After all, these projects weren't actually mine. I existed in a gray area between an unpaid session musician and a core band member. Despite being in demand, I often had to fight to be properly credited for my work. I also often felt like I was expected to be grateful just to be tolerated within the local scene. This led to me experiencing what I now understand as burnout. When I asked the people I was playing with for help, I was told I could not take a break. I chose myself and offered to honour the shows I had committed to before stepping away from all of them."
+  },
+  {
+    "id": "live-setup",
+    "title": "12. LIVE SETUP",
+    "type": "forever in sound",
+    "year": "2015",
+    "section": "story",
+    "tags": [
+      "midi",
+      "sampling",
+      "drums"
+    ],
+    "url": "forever.html#live-setup",
+    "main_image": "https://img.youtube.com/vi/R1vzGrtb3Ig/hqdefault.jpg",
+    "description": "I wanted to find a way to perform my compositions live. Since I wasn't fully satisfied with the video released the year before, I started searching for ways to free up my hands to control more sound. Quitting my bands also meant losing access to a rehearsal space. To be able to practice in my apartment, I sampled my own drum sounds from that previous studio session and loaded them into a Roland SPD-S. I combined this with a Keith McMillen 12 Step MIDI foot controller, which fit next to my hi-hat stand and allowed me to trigger full chords with a single hit. This freed my hands to focus on drums, synths, and manipulating pedals. The EHX POG2 remained, allowing me to expand layers by shifting multiple octaves with a single slider.",
+    "media": {
+      "youtube": [
+        "R1vzGrtb3Ig"
+      ]
+    }
+  },
+  {
+    "id": "ep1",
+    "title": "13. EP1: TAPE DEGRADATION",
+    "type": "forever in sound",
+    "year": "2016",
+    "month": 2,
+    "section": "story",
+    "tags": [
+      "cassette",
+      "drums",
+      "sound-design"
+    ],
+    "url": "forever.html#ep1",
+    "main_image": null,
+    "description": "After leaving most of the projects I was part of, I shifted my focus to creating my own music, seeing it as a way to build a portfolio for more serious opportunities. It was also a way to develop production skills and take full control over my sound, style, and visibility. \nI recorded my first EP, All These Are the Days, using only a Zoom H6, except for the drums which were done in a studio. For this EP, I experimented with cassette tapes, scratching them with a utility knife and recording over the damaged tape. This introduced degraded sounds, artifacts from previous recordings, shifting stereo fields, and saturation. It also broke my tape machine. \nTo record drums, I went to an audio engineer friend's studio and brought back the tracks into logic. I had no knowledge of how to mix and knew nothing of plugins but figured it was more about the long run than this single project. I wanted the skills for the future. \nWorking with synths and production brought back the fun in composing. I no longer felt the pressure of harmonic, melodic, or rhythmic complexity. It became about texture, tone, and feeling.",
+    "media": {
+      "bandcamp_embed": "<iframe style='border: 0; width: 400px; height: 340px;' src='https://bandcamp.com/EmbeddedPlayer/album=3851653569/size=large/bgcol=ffffff/linkcol=0687f5/artwork=small/transparent=true/' seamless><a href='https://maysunmusic.bandcamp.com/album/all-these-are-the-days'>All These Are The Days by MAYSUN</a></iframe>"
+    }
+  },
+  {
+    "id": "ep2",
+    "title": "14. EP2: EMBEDDING SPACE",
+    "type": "forever in sound",
+    "year": "2016",
+    "month": 5,
+    "section": "story",
+    "tags": [
+      "field-recording",
+      "reamping",
+      "distortion"
+    ],
+    "url": "forever.html#ep2",
+    "main_image": null,
+    "description": "I immediately started working on my second EP, The Field of Living, planning the first EPs as a triptych. \nThis was when I first integrated field recordings into my music. I heard a street-cleaning truck from my window emitting a long drone and used it as the foundation for \"Dark Room\". The metallic light fixture in my apartment became the intro for \"Phases\". \"Tall Woman\" featured water from the drain outside my parents' house and streetcars from my apartment window. I saw this as a way for me to remember where I was during all of this. A kind of proof of existence by injecting space and time details into the recording. \nI also started experimenting with re-amping. Not being into plugins at the time, I looked for ways to physically alter sounds. Playing audio through my phone inside a box and mic'ing it from the outside for a muffled effect, or to create multiple versions of the same sound and layering them in the mix. Around this time, I bought external preamps, though they made little sense with my Zoom H6 as an interface. Since the Zoom was still the weak link, I ended up cranking the preamps for distortion rather than fidelity. The drums were once again recorded at my friend's studio. \nThis is also the birth of MAY SUN, as announced in the fifth track. Although not my project name yet. MAY SUN was not only a title, it was the idea that something could be beautiful if I was not in the way, \"It could be sunny if...\". It was also a name that was easier to say in both languages (Quebec French & English) than Etienne Mason. What I didn't know yet was that although my (Etienne) life and experience fed MAYSUN, with time MAYSUN started feeding back and creating experiences for Etienne, changing the source and allowing it to \"sun\".",
+    "media": {
+      "bandcamp_embed": "<iframe style=\"border: 0; width: 100%; height: 120px;\" src=\"https://bandcamp.com/EmbeddedPlayer/album=1986244298/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/\" seamless><a href=\"https://maysunmusic.bandcamp.com/album/the-field-of-living\">The Field of Living by MAYSUN</a></iframe>"
+    }
+  },
+  {
+    "id": "more-live",
+    "title": "15. MORE LIVE SESSIONS",
+    "type": "forever in sound",
+    "year": "2016",
+    "month": 7,
+    "section": "story",
+    "url": "forever.html#more-live",
+    "main_image": "https://img.youtube.com/vi/-c3em2hh2vU/hqdefault.jpg",
+    "description": "Meanwhile, I was still refining my live setup. My downstairs landlord had complained about vibrations from the SPD-SX, which pushed me to think of recording live sessions in regular spaces rather than my apartment. My setups were always hypothetical until I had a show. I would only find out about technical limitations while performing. Progress felt very slow. \nI took advantage of a visit to my parents' house, and recorded another session. By then, my setup had evolved into two distinct stations. Synths on my left and drums on my right. I added a double pedal so I could play bass drum while fully pivoted at the synth station and introduced a Waldorf Blofeld alongside the Mopho X4.",
+    "media": {
+      "youtube": [
+        "-c3em2hh2vU"
+      ]
+    }
+  },
+  {
+    "id": "portability",
+    "title": "16. PORTABILITY",
+    "type": "forever in sound",
+    "year": "2016",
+    "month": 11,
+    "section": "story",
+    "url": "forever.html#portability",
+    "main_image": "https://img.youtube.com/vi/CT8uNonQcxk/hqdefault.jpg",
+    "description": "I aimed to record one video per month in different locations. I negotiated a two-hour rental at a nearby church, which required several trips with my Rock-N-Roller R2 cart to transport drums, synths, mics, my Zoom H6, a speaker and a camera. I set up as quickly as possible, recorded in one take, and packed up as I was running out of time. Before leaving, I played back the recording in the room. I felt it was important to tie sounds to a space and its characteristics. \nFor this setup, I replaced my bass drum with a kick pad, used the Mopho X4 and Blofeld for synths, the KMI 12 Step for MIDI control, and the SPD-SX to launch samples of sounds I couldn't recreate with a synth. Losing the acoustic bass drum meant I could now walk and commute more easily to gigs with my cart.",
+    "media": {
+      "youtube": [
+        "CT8uNonQcxk"
+      ]
+    }
+  },
+  {
+    "id": "ep3",
+    "title": "17. EP3: CONTINUOUS SOUND",
+    "type": "forever in sound",
+    "year": "2017",
+    "month": 4,
+    "section": "story",
+    "tags": [
+      "drums",
+      "field-recording",
+      "sound-design"
+    ],
+    "url": "forever.html#ep3",
+    "main_image": null,
+    "description": "With EP2 released, I started working on my third EP, Sun & Ice, final chapter of the story. I wanted to upgrade my recording setup, so I sold the Mopho X4 and purchased an RME Babyface interface. \nFor this EP, I wanted the sound to be continuous, with each song seamlessly flowing into the next. I had also started personifying the mix. Drums represented me, while synths represented life events. Mixing became an extension of composition, shaping the narrative just as much as the melodies and textures. \nWhile creating the music, I pictured walking across a frozen lake being blinded by the sun, yet still trusting the forward direction. I took this literally in Black Silver, where I recorded myself walking on ice for the full duration of the track. \nThis was the first project where I recorded everything myself, including drums. I borrowed mics from friends and recorded drums in my parents' basement. With more time to experiment, I used objects to prepare the drums. On White Peafowl, I slowly dropped a steel chain onto the snare before striking it. The drum sound was also heavily muffled, and I did not use any toms as I had to work within the limitations of the Babyface's few inputs. I create a different drum sound for each track.",
+    "media": {
+      "bandcamp_embed": "<iframe style=\"border: 0; width: 400px; height: 307px;\" src=\"https://bandcamp.com/EmbeddedPlayer/album=2975113346/size=large/bgcol=ffffff/linkcol=0687f5/artwork=small/transparent=true/\" seamless><a href=\"https://maysunmusic.bandcamp.com/album/sun-ice\">Sun &amp; Ice by MAYSUN</a></iframe>"
+    }
+  },
+  {
+    "id": "another-session",
+    "title": "18. ANOTHER LIVE SESSION",
+    "type": "forever in sound",
+    "year": "2017",
+    "month": 5,
+    "section": "story",
+    "url": "forever.html#another-session",
+    "main_image": "https://img.youtube.com/vi/SXgfMPxLcgA/hqdefault.jpg",
+    "description": "During that same week at my parents' house, I recorded a drum solo and submitted it to two online drum contests. Both reached out to say I had been selected. \nThe prize of the first contest was a drum demo session at a music shop. I negotiated extra time to record a video for myself. At this stage, my setup included a Zoom 70CDR for stereo reverb, a Micro POG for additional octaves since a fader on my POG2 had broken, a Waldorf Blofeld where I had programmed extra layers to be brought in with the mod wheel, a KMI 12-Step foot controller, and an SPD-SX. I was also testing a new layout with the synths directly in front of me and the drums placed to the side. \nI split melodies across the SPD-SX, sometimes assigning full chords to a single pad when a section required more drumming. The MIDI keys handled more delicate parts. I felt like I was finally getting closer to a live setup that worked. \nI also started seeing social media as a serious tool for building an audience. Anytime I had access to drums, I'd record clips to post online. Outside of my solo project, I was still touring and recording with different bands, so I'd take advantage of soundchecks and rehearsal breaks to capture quick drum clips.",
+    "media": {
+      "youtube": [
+        "SXgfMPxLcgA"
+      ]
+    }
+  },
+  {
+    "id": "drum-festival",
+    "title": "19. DRUM FESTIVAL",
+    "type": "forever in sound",
+    "year": "2017",
+    "month": 7,
+    "section": "story",
+    "url": "forever.html#drum-festival",
+    "main_image": "https://img.youtube.com/vi/9mQF6DUgWUo/hqdefault.jpg",
+    "description": "The second contest flew me to Victoria, BC, to perform at a drum festival. While it felt like a sign to keep posting videos, I was extremely intimidated. The other performers were all drummer drummers with chops and prepared solos, and I didn't even have a space to practice. I was always only rehearsing in my head. To make things more difficult, I wasn't allowed to use my own cymbals, which threw me off. \nI didn't feel like I belonged there, but I got on stage and improvised. Playing in a huge, empty room without close mics made me realize how much I relied on mic'ing techniques to bring out the body of my playing. In my videos, I had full control over the audio, but here, my sound didn't project at all. I felt self-conscious throughout the performance. \nLater, during a hang with the organizer, he told me that if I really wanted to play drums and practice, I'd make it a priority to find a way to do it. \nWhen I got back from the festival, I felt like I had been wasting so much time. I knew I could improve much faster if I had a dedicated space to practice and record. But having an independent rehearsal space, without sharing gear, was really expensive and hard to come by. The only income I had was from playing shows with other projects, and it wasn't enough to afford a space. \nStill, this festival motivated me to go all in.",
+    "media": {
+      "youtube": [
+        "9mQF6DUgWUo"
+      ]
+    }
+  },
+  {
+    "id": "night-improvs",
+    "title": "20. NIGHT IMPROVS",
+    "type": "forever in sound",
+    "year": "2017",
+    "month": 9,
+    "section": "story",
+    "tags": [
+      "improvisation",
+      "drums"
+    ],
+    "url": "forever.html#night-improvs",
+    "main_image": "https://img.youtube.com/vi/zuVehMp6kX4/hqdefault.jpg",
+    "description": "I committed to finding a space where I could practice and record every day. I wanted to make up for lost time. Inspired by daily vloggers on YouTube, I was confident this project would create enough visibility for me to find the right people. I would make videos every day for a year, no matter what. \nI would produce evidence of my existence faster than it could be erased. I used bright yellow and gold for the MAYSUN logo, in all caps. At the end of the videos, I would often stare directly into the camera. It was a way of saying: I exist. \nFinding a space to practice and record every day was nearly impossible. Most rehearsal spots only allowed one or two weekly time slots. I negotiated my way into a space with overnight slot, 1 a.m. to 9 a.m. The space was small and already shared by multiple projects which meant I couldn't keep my own drums there or leave anything set up. \nMy initial plan was to record a month's worth of videos before posting. This is not how it happened. \nOn the first night, I packed my gear. Cymbals, Zoom H6, laptop, Roland JU-06, MIDI controller, some mics and a camera. In the middle of the night, I skateboarded down to the studio. One hour and forty-five minutes is how long it took me to set up that first day. \nI hit record, improvised some music, packed everything up, and left. Once home, I mixed the audio, synced the video, and done. \nToo excited, I posted it immediately and captioned it: “A video a day, forever.” \nWithout a backlog of videos, I had locked myself into making one every day for real. To save on setup time, I would hide surrounding gear in darkness instead of moving instruments. I used flashlights in mic stands to focus light on me, and projected visuals with an audio reactive pedal, the ETC by Critter & Guitari. I also allowed myself to record more than one video per night so I could take breaks. I also always wore a black t-shirt so no one could tell if I was batch recording or not. \nI used desktop synths because they fit in my backpack. At that time it was a Roland JU-06 and Waldorf Blofeld. I removed the hi-hat to make more space for the KMI 12-step foot controller. \nMixing and editing myself every day made me aware of my habits and patterns. The videos became an exercise in creativity.",
+    "media": {
+      "youtube": [
+        "zuVehMp6kX4",
+        "_5w3KWWZU3I",
+        "rAdl6wKZt4c"
+      ]
+    }
+  },
+  {
+    "id": "repetition",
+    "title": "21. LEANING INTO REPETITION",
+    "type": "forever in sound",
+    "year": "2017",
+    "month": 11,
+    "section": "story",
+    "url": "forever.html#repetition",
+    "main_image": "https://img.youtube.com/vi/nPhkOfMffSY/hqdefault.jpg",
+    "description": "After about fifty videos, I felt like they were becoming redundant. I accepted that change could be slow. My priority became removing self-doubt and if an idea felt repetitive, I would complete it anyway. The daily result didn't matter. \nI leaned into repetition and asked myself: How many ways can I shift the same idea? How many ways can I do exactly the same thing? In hindsight, the biggest factor in my progress was exhausting ideas. By repeating the same process over and over, subtle shifts would emerge. Some phases lasted a few days, others months. Repetition always led to something new. The most important part was completing the work. \nAfter two months, I started feeling exhausted. Dragging my gear on a skateboard every night, setting everything up, recording, walking back home, mixing, editing, power napping before life obligations, and starting over was a lot. A DJ also started using the studio at the same time as me, blasting music in the room above mine. A building with sixty rehearsal spaces, and somehow, the only two people there at night ended up right next to each other. The bass frequencies were overwhelming, making it difficult to concentrate. Winter was also coming. I wouldn't be able to skateboard on snow, and there were no night buses running to that area. \nI decided to move out of Montreal and back in with my family. I was fully committed to completing this project. Coincidentally, the band I had been touring with for a few years was taking a break. Video 072 is the last one I recorded before leaving.",
+    "media": {
+      "youtube": [
+        "nPhkOfMffSY"
+      ]
+    }
+  },
+  {
+    "id": "building-audience",
+    "title": "22. BUILDING AN AUDIENCE",
+    "type": "forever in sound",
+    "year": "2018",
+    "month": 1,
+    "section": "story",
+    "tags": [
+      "modular"
+    ],
+    "url": "forever.html#building-audience",
+    "main_image": "https://img.youtube.com/vi/-OZbQ-47iQ0/hqdefault.jpg",
+    "description": "My videos started gaining attention on Instagram. I realized engagement was stronger when targeting actual fans rather than friends or peers. Facebook had little reach unless posts were shared, while Instagram's algorithm was great at finding the right audience through hashtags. I started gaining followers from the drum and synth community. \nA few other drummers trying to grow their social media formed a group called Drummers Alliance. The idea was to like and comment on each other's videos to boost engagement. In practice, most were only there to receive likes, not to support others. The group quickly shrank to about five people but was still helpful. \nBack then, Instagram repost accounts were a major factor in growth. These curated pages had 50K–100K followers, and getting reposted by the right one could bring in 200–300 new followers overnight. This happened to me a few times. (This also no longer works with the shift to duets and the FYP.) \nHaving a permanent space allowed to refine my drum, synth, and recording setup. I added a second Sony a6000 camera for multiple angles, built DIY acoustic panels, and set up lighting so the back wall was dark enough for projections while keeping the drums visible. I moved on from the Zoom H6, and bought a Midas XL48 for eight additional channels to use with my RME Babyface. With 10 inputs, I could now fully mic my drum set and run DIs for synths. \nMy approach remained the same: complete everything. From the very first note or hit, I had to finish, produce, and post. Whether or not I liked the result could not matter. Skipping or deleting a session was not permitted. \nA rumor spread online that the Roland JU-06 was being discontinued, causing prices to triple on Reverb. I took the opportunity to sell mine and picked up a Moog Mother 32. My first semi-modular synth. It had a built-in sequencer and introduced me to modular synthesis.",
+    "media": {
+      "youtube": [
+        "-OZbQ-47iQ0",
+        "zxPhC4VDcDA"
+      ]
+    }
+  },
+  {
+    "id": "structure",
+    "title": "23. STRUCTURE",
+    "type": "forever in sound",
+    "year": "2018",
+    "month": 2,
+    "section": "story",
+    "url": "forever.html#structure",
+    "main_image": "https://img.youtube.com/vi/gP7IHXJBk2c/hqdefault.jpg",
+    "description": "Releasing a video per day while gigging required extreme organization. I structured everything in a calendar, keeping track of which videos were completed, in progress, or scheduled for release. I mapped out how many I needed in bank before shows or tours, so I wouldn't fall behind. Each video was cut down to 60 seconds for Instagram, with captions and hashtags pre-written in my notes for quick posting. \nMy computer struggled with video editing. I couldn't even preview edits. I blindly cut between two camera angles, added my intro logo with the video number, and placed a small watermark at the bottom which was important for repost accounts that didn't always include credits. \nI aimed to record three to four videos per day as a buffer, but sometimes had to rush through ten just to catch up. There was no time for second-guessing. After completing one, I switched camera angles quickly, threw random percussions on the drums to change the sound, and moved forward without hesitation. \nThrough constant trial and error, I found workarounds for many problems. Forgetting to open a mic channels, botching gain staging, cameras running out of battery and my computer crashing forced me to adapt. For example, I once forgot to arm the bass drum track, so I EQed a room mic, gated it, manually removed non-kick hits, and shaped it into a makeshift kick drum sound. For each session, I was experimenting with both conventional and unconventional techniques, often inspired by Ryan Earnhardt's YouTube channel, Creative Sound Lab. Unintentionally, I was moving deeper into sound design. \nAfter over 100 videos, I realized I was relying on cymbals too much to fill in space. It became a crutch. As a new creative constraint, I banned cymbals entirely from my setup for a few months. \nI also noticed the pull of social media engagement influencing my choices. Fast drumming, distorted beats, and arpeggiated synths consistently got more likes, but I didn't want to create for algorithms. I made a conscious effort to ignore those pressures and stay open to whatever direction my creativity wanted to take.",
+    "media": {
+      "youtube": [
+        "gP7IHXJBk2c"
+      ]
+    }
+  },
+  {
+    "id": "refining-setup",
+    "title": "24. REFINING MY SETUP",
+    "type": "forever in sound",
+    "year": "2018",
+    "month": 4,
+    "section": "story",
+    "tags": [
+      "signal-routing",
+      "sampling",
+      "improvisation"
+    ],
+    "url": "forever.html#refining-setup",
+    "main_image": "https://img.youtube.com/vi/DY40H5Q60Ko/hqdefault.jpg",
+    "description": "My setup was getting large. Multiple synths, controllers, pedals, and drums. As I started thinking about live solo shows, I shifted my focus toward making it more compact. I sold my Poly600, to help pay for a refurbished OP-1. I also wanted more interaction with visuals and picked up a Keith McMillen BopPad, which could send out CC messages to control parameters on the Critter & Guitari ETC pedal. \nI also struggled with the limitations of social media. I wanted to make long improvised sessions, but platforms were built for short content. I would post full-length versions on YouTube, but they didn't get many views. The most popular music channels leaned toward synthfluencer-style content, where people talked about new gear. I wanted to stay focused on music itself. A few companies reached out for sponsorships, but I turned them all down. I wanted to create like I create, with instruments I like. Not review gear, and especially not influence anyone to buy stuff. \nThe OP-1 was the first synth that let me record myself live and manipulate playback speed, opening up new possibilities for ambient looping based on the live sound. I also got an Eventide Pitchfactor to transform the monophonic voice of the Mother 32 into chords. At that time, I was avoiding computers in live performance and focused on recreating end-of-chain processing with hardware. I got an OTO Bam Reverb and a mixer with three FX sends, allowing me to mix my synths live and record the stereo signal in my computer. This was also about speeding up the mixing process as sounds were locked in together.",
+    "media": {
+      "youtube": [
+        "DY40H5Q60Ko",
+        "9ZAUbgn2hKs"
+      ]
+    }
+  },
+  {
+    "id": "sensory-percussion",
+    "title": "25. SENSORY PERCUSSION & MODULAR SYNTH",
+    "type": "forever in sound",
+    "year": "2018",
+    "month": 6,
+    "section": "story",
+    "tags": [
+      "midi",
+      "sampling",
+      "modular",
+      "percussion"
+    ],
+    "url": "forever.html#sensory-percussion",
+    "main_image": "https://img.youtube.com/vi/vhrwygf1C7Y/hqdefault.jpg",
+    "description": "My Instagram was gaining traction in the drum world, particularly in the niche of drums and electronics. Players like Mason Self, Arthur Hnatek, and Ian Chang were part of this growing community. It was a generous and open space where people shared ideas and answered questions about gear and setups. \nAround my 250th video, a well-known drummer referred me for a major gig. It would be a two-year high-profile world tour that required playing Sensory Percussion. At the time, Sensory Percussion was still relatively new. It's a system of drum sensors that transform any drum into a highly customizable MIDI controller. \nIt felt like proof that my daily videos were leading me exactly where I needed to be. With the tour on the horizon, I immersed myself in learning everything I could about Sensory Percussion, preparing to integrate it into my playing. \nSensory Percussion allowed me to add even more layers to my sound. I built sample packs out of household objects and used them in my daily sessions, making them available on my dedicated sample Bandcamp page. I also built a custom drum set specifically for Sensory Percussion, cutting cheap toms in half and wrapping them in black sparkle. \nI could trigger samples from different drum zones while layering drones with the Mother 32 and playing the OP-1 manually. I also experimented with magnetic contact mics, sending the sound of steel percussion into effects. I wanted a setup that could go in any direction. \nWanted to continue in a more portable solution, I picked up a cheap 84hp modular rack, placed the Mother 32 inside, and impulsively ordered an Intellijel Azimuth II for panning and an Erica Synths Black Mixer for compact mixing. I didn't have a clear plan or knew anything about modular synth, but connecting modules at random let me create unpredictable, chaotic sounds while keeping my setup small and portable.",
+    "media": {
+      "youtube": [
+        "vhrwygf1C7Y",
+        "CHYiDEt2Irc",
+        "HrxUhgSWFcA",
+        "jVpX9KPXi5c"
+      ]
+    }
+  },
+  {
+    "id": "365",
+    "title": "26. 365 VIDEOS",
+    "type": "forever in sound",
+    "year": "2018",
+    "month": 9,
+    "section": "story",
+    "url": "forever.html#365",
+    "main_image": "https://img.youtube.com/vi/srhb0H7DJQk/hqdefault.jpg",
+    "description": "The final months of the daily video project overlapped with more live shows and it became increasingly difficult to keep up. I also felt mounting pressure for the 365th video, as if it needed to be a grandiose ending. \nI wished I could have ended the series by announcing my departure for the two-year tour, but I was still waiting on the manager to confirm dates. Only the bands I played with knew, as I had already told them to start looking for a replacement. \nI felt conflicted. While I enjoyed making videos online, some peers labeled me an “Instagram drummer,” a term used to diminish what I was building. Instead of support, I sensed quiet resentment from those around me, as if recognition or progress only counted if it followed an unspoken order. Despite gaining traction in a niche online community, this project had not created any local opportunities for me. \nMy 365th video was longer, 11 minutes instead of 2–5, and served as an announcement that I would be shifting toward more complete works, moving away from the short-form content social media encouraged. \nI have a habit of announcing my next project within the final piece of a work. The last song of every album hints at what's coming next. Video 365 was no different. I posted it from the airport while leaving for a series of shows in China. \nAt this point, my setup had evolved further. I added two oscillators, Mutable Instruments Plaits and 2hp Pluck, as well as a Squarp Instruments Hermod for MIDI-to-CV conversion. The OP-1 became the heart of my setup, sending MIDI to the Hermod, which split the notes between different voices. Using the OP-1's endless sequencer combined with MIDI chance effects allowed for a degree of controlled randomness. The system being semi-autonomous while I focused on drums, making my role more about live mixing the voices rather than controlling every sound. I leaned into more experimental and aggressive sonic territory, inspired by power ambient artists like Tim Hecker. \nIn the caption of video 365, I announced that I would continue making sessions, but at a slower pace. I wanted to focus on quality over quantity, breaking out of the patterns I had relied on to complete the year-long project. In the following three months, I released ten new sessions.",
+    "media": {
+      "youtube": [
+        "srhb0H7DJQk"
+      ]
+    }
+  },
+  {
+    "id": "tape-cassette",
+    "title": "27. TAPE CASSETTE",
+    "type": "forever in sound",
+    "year": "2019",
+    "month": 1,
+    "section": "story",
+    "tags": [
+      "cassette",
+      "cyclical-processing",
+      "modular",
+      "reamping"
+    ],
+    "url": "forever.html#tape-cassette",
+    "main_image": "https://img.youtube.com/vi/FwHDKh-v9JI/hqdefault.jpg",
+    "description": "I found a Tascam Porta-05 4-track cassette recorder at a flea market and started experimenting with it without posting any videos. My focus was on pitch manipulation, inspired by Hainbach, but approached cyclically. \nI recorded five minutes of sound using my modular synth and OP-1, pitched it down an octave to double the length, and repeated the process three more times. This left me with five, ten, twenty, and forty-minute versions. Since this had to be done in real time, it forced me to sit with the playback process and think ahead, recording ideas a few octaves higher to anticipate the final form. \nAround this time, Cuckoo launched Jamuary, a daily synth video challenge, and I wanted to participate. It was the perfect opportunity to go further in this tape process. I did the pitch manipulation off camera, but performed with the results in real time, shaping them through my modular synth and adding sounds with my drums and op-1. \nHaving 20 to 40-minute tracks meant I couldn't afford to start over, and like the 365-video project, I wasn't allowed to delete anything if I didn't like the result. Every piece had to be completed and posted. It became an exercise in patience. If I felt I had already reached a peak with drums and nothing more needed to be said, I would simply sit on the floor or walk out of frame, letting the textures continue until they faded out naturally. Dealing with tape allowed me to experiment with Izotope RX to tame hiss sounds and artifacts. By the end of the month, I had recorded and published over ten hours of music. \nFor the last video, I spent the final 15 minutes slowly tearing down my drums, removing all gear, and walking around with the OP-1 in my hands, its built-in speaker playing into the room's mics. This approach of moving sound through space would unknowingly become central to my artistic process years later.",
+    "media": {
+      "youtube": [
+        "FwHDKh-v9JI"
+      ]
+    }
+  },
+  {
+    "id": "no-drums",
+    "title": "28. NO DRUMS",
+    "type": "forever in sound",
+    "year": "2019",
+    "month": 2,
+    "section": "story",
+    "tags": [
+      "percussion",
+      "reamping"
+    ],
+    "url": "forever.html#no-drums",
+    "main_image": "https://img.youtube.com/vi/QD0VZtS4UqU/hqdefault.jpg",
+    "description": "I was again tempted to remove drums from my setup to make things more portable. I was aiming for more solo performances and wanted to distance myself from the Instagram Drummer label. \nDuring this dozen-video phase, I used Morfbeats instruments placed on foam, paired with a contact microphone that triggered envelopes on my synths. As before, textures were primarily driven by the OP-1, but now some sounds would only open up after a physical hit. This created a direct link between percussion and the electronics. \nI also mic'ed a Dictaphone while playing back audio at slower speeds. For monitoring, I began using a guitar amp instead of headphones, allowing room sound to leak into the microphones. This marked the beginning of recording synths in a physical environment instead of sending them direct in.",
+    "media": {
+      "youtube": [
+        "QD0VZtS4UqU",
+        "pLF_Zxy8KJs"
+      ]
+    }
+  },
+  {
+    "id": "end-of-chain",
+    "title": "29. END OF CHAIN PROCESSING",
+    "type": "forever in sound",
+    "year": "2019",
+    "month": 4,
+    "section": "story",
+    "tags": [
+      "signal-routing",
+      "sound-design"
+    ],
+    "url": "forever.html#end-of-chain",
+    "main_image": "https://img.youtube.com/vi/nhJhxQsGG8U/hqdefault.jpg",
+    "description": "That month of cassette sessions had given me a glimpse at tape saturation and tone. I wanted to bring that kind of texture into my live performances. Still avoiding computers, I started researching stereo tape saturation pedals that offered wow and flutter. There are surprisingly not many. I landed on the Strymon Deco and placed it at the end of my signal chain, after reverb, same way I'd been using plugins like Sketch Cassette and Softube Tape in my mixes. \nI felt like the end of chain is one of those components that really makes a difference in artist's sound. I've always been drawn to the type of compression where sounds fight for space, or when a short note hits a long reverb and slowly bends out of pitch. Those moments keep me interested as a listener. They are more surprising than a direct, clean unaffected sound. \nHaving control over your blend and locking in your sound before handing it to the sound tech means less control for them, which can be a strength if you know what you're doing. I kept posting daily sessions while exploring this.",
+    "media": {
+      "youtube": [
+        "nhJhxQsGG8U"
+      ]
+    }
+  },
+  {
+    "id": "stereo-width",
+    "title": "30. 5$ SPATIAL AUDIO",
+    "type": "forever in sound",
+    "year": "2019",
+    "section": "story",
+    "tags": [
+      "spatial-audio",
+      "binaural",
+      "reamping"
+    ],
+    "url": "forever.html#stereo-width",
+    "main_image": "https://img.youtube.com/vi/9tGIjSUNCPc/hqdefault.jpg",
+    "description": "I was getting very interested in finding microphones that sounded like ears, a more natural interpretation of space. I had been listening to Kendrick Lamar and was fascinated by how real some of the narrative sections sounded (like the end of Dying of Thirst), as if I was right there. I liked how much environmental context was added sonically which then impacted the music. This got me reading about stereo spread, which led to binaural recording. I bought a pair of Sound Professionals SP-TFB-2 binaural microphones, ordered a dummy head and some acupuncture ears. Inspired by Hainbach’s tutorial video, I made a DIY binaural head. I started thinking about human perspective in sound.\n\nI was using Logic Pro X at the time and found its Surround Panner. I sold my Babyface and purchased an RME Fireface UC to get more outputs, and bought 3 pairs of old computer speakers for $5 each.\n\nThe basement where I was recording my videos had an unfinished wooden ceiling with nails sticking out of it everywhere. Using string and tape, I suspended the speakers to those nails in a small semicircle formation, just large enough to place one's head inside. I experimented with moving pre recorded sounds between the speaker, specifically textures made from QuBit Nebulae. In one of my first tests, I walked around the binaural head while playing a melodica, as the suspended speakers played other sounds around it.\n\nThis was my introduction to spatial audio. All because I was trying to get more stereo width. This setup would become the basis for the spatial recording experiments on The After Mountain.",
+    "media": {
+      "youtube": [
+        "9tGIjSUNCPc"
+      ]
+    }
+  },
+  {
+    "id": "live-shows",
+    "title": "31. LIVE SHOWS",
+    "type": "forever in sound",
+    "year": "2019",
+    "month": 5,
+    "section": "story",
+    "tags": [
+      "sampling",
+      "modular"
+    ],
+    "url": "forever.html#live-shows",
+    "main_image": "https://img.youtube.com/vi/ZmLtlUj6Fpw/hqdefault.jpg",
+    "description": "It had been almost a year of waiting for that well-known artist to confirm the tour start date. Every month, they'd say it was going to start soon and to get ready. I had even met them and the manager in person. They asked for lots of videos of me testing their music with Sensory Percussion, adapting previously released songs to this new setup. A month would pass, I'd check in again, and they'd say they needed a bit more time and the cycle of unknowing continued. \nPlanning my life became difficult. I lost all my remaining bands, except one, due to the uncertainty as I could never fully commit to future shows. I was about to leave. I was getting fed up with posting videos online and started thinking about moving back to Montreal. Playing solo shows felt like something I could focus on while waiting for the tour. In a way, I was just trying to gain a little control over my life. \nI started playing shows in DIY venues and bars. I applied to every festival I came across and submitted grant applications to try and fund my first full-length album. \nMy synth setup fit into a medium-sized hard case. I'd installed floor tom brackets to prop it up and use it as a low table for my modular synth and OP-1. A few months earlier, Qu-Bit Electronix had asked me to make samples for their Nebulae V2. I sent them in, and when they found out I didn't own the module, they surprised sent one for free (!!) \nIt became a central part of my setup. I'd load short samples that included the previous one, letting me build up layers and fill in gaps between “songs”. My setup felt solid. \nI recorded every show with a Zoom H6. I'd strap it to the top of the bass drum to capture the center of the kit, place a mic inside the kick, one on the ground, and use the two remaining inputs for my synth. It was a way to get more out of each performance. Posting full shows helped me stay active on social media while showing I exist in real life. \nOne show was in a concrete loft above a garage. Afterward, I told the people living there how lucky they were to have a space like that to host shows. They said, “If you want it, it's yours. We're leaving next month.” \nI impulsively accepted the lease. It was more expensive than anything I'd rented before, but I didn't care. I was supposed to leave the country once the tour began. This would be temporary. A space to record my album. They told me the building was empty after 6 p.m., and there were no noise limits.",
+    "media": {
+      "youtube": [
+        "ZmLtlUj6Fpw"
+      ]
+    }
+  },
+  {
+    "id": "recording-space",
+    "title": "32. RECORDING SPACE",
+    "type": "forever in sound",
+    "year": "2019",
+    "month": 6,
+    "section": "story",
+    "url": "forever.html#recording-space",
+    "main_image": "https://img.youtube.com/vi/U3bFfimhL2o/hqdefault.jpg",
+    "description": "I moved in and started building the space. I hung thick moving blankets to create walls around the drums, built absorption panels, and found a huge desk on the street that became my mixing station. I sold my RME Babyface for a Fireface UC to get more inputs and outputs, and received a free upright piano. \nMy drums were fully mic'd, with two 12-gauge RED omni mics on a moveable mic stand. I could place them anywhere in the room and often used the safety stairwell to capture natural reverb without any direct sound. It felt like a real-life plugin. \nThe only constraint was that I could only record once the building was empty to not disturb anyone. I'd been told the neighboring business closed at 6 p.m., but in reality, it was often much later. I eventually found out there had been several complaints about the previous tenants, and that the person who leased me the space had lied and wasn't actually the landlord. That meant I had no protection. If someone complained, I could be kicked out without notice. \nAnother odd thing, the boss of the company next door started staying all night, often leaving around 4 a.m. I'd sit there for hours, staring at my setup, listening through the paper-thin walls, hoping he'd leave so I could record. \nNot knowing when I could record made everything stressful. When I felt that the building was empty, I'd walk around outside to make sure all lights were off, then come back and track as many drums as I could, playing to nothing and imagining the music in my head. I would later layer synths over these tracks and videotaped every instrument in the same style as Jack Conte’s VideoSongs. \nUnlike my earlier 400+ videos, these weren't live performances. They were layered tracks that let me focus more on sound and mix. I was hoping to improve my recording skills in preparation for my first full album, and started posting daily videos again.",
+    "media": {
+      "youtube": [
+        "U3bFfimhL2o",
+        "OVD8-H51Zwo"
+      ]
+    }
+  },
+  {
+    "id": "no-tour",
+    "title": "33. NO TOUR",
+    "type": "forever in sound",
+    "year": "2019",
+    "month": 12,
+    "section": "story",
+    "url": "forever.html#no-tour",
+    "main_image": null,
+    "description": "The artist I'd been waiting on announced the tour and album release on Instagram. I hadn't been notified. I reached out to the agent, and they told me they'd decided to use local musicians instead. \nAfter nearly two years of back-and-forth, testing their music with Sensory Percussion and being told the tour was just around the corner, they chose someone else without even letting me know. I was devastated. \nIn that moment, I decided I'd no longer rely on others. I couldn't keep standing still, waiting on promises. Music would no longer be my job. I'd get a 9 to 5 to fund my work and take full control of my career."
+  },
+  {
+    "id": "steel-cymbals",
+    "title": "34. STEEL CYMBALS",
+    "type": "forever in sound",
+    "year": "2020",
+    "month": 1,
+    "section": "story",
+    "tags": [
+      "cymbal",
+      "percussion",
+      "sound-design"
+    ],
+    "url": "forever.html#steel-cymbals",
+    "main_image": "https://img.youtube.com/vi/g91NDgFDmeI/hqdefault.jpg",
+    "description": "I had a new plan. I already had MAYSUN Music and MAYSUN Samples. I would create MAYSUN Instruments, a line of custom instruments I'd make myself. I had experience DIYing percussion, having hammered and modded cymbals since 2005. Some cymbals I reshaped, others I thinned down, cut up to make effects, or turned into stacks. I'd made tuned chimes from curtain poles, a two-octave glass marimba, and more. I thought I could make and sell these through my videos on social media. \nThe building I lived in was next to an aluminum shop, and went through their scraps to find pieces large enough for bells. I also ordered two 4x8 sheets of mild steel. Usually, steel cymbals, like Keplinger or Mongiello, are made from stainless steel, but I'd been playing Morfbeats instruments made from mild steel and liked that darker tone. \nThe loft was big enough that I built a “room” out of plastic sheets just for cymbal making. I created a jig to trace circles and cut them with a grinder. I made cymbals in sizes 24”, 26”, 28”, and 32”, and saved a 48x48 piece for later. At first, I hammered them on an anvil, but preferred using a block of wood. That way, the metal expanded instead of compressing. The sound felt great with synths and ambient textures. I was also into very dead-sounding drums at the time. These tones combined would form the sound palette for my album. \nAs a joke, I drilled a hole in the center of the 48x48 sheet of steel and placed it on a stand. It actually sounded good, a defined stick sound with a low hum. I slowly hammered it into shape over a few weeks, cut it into a circle, and it became a 48” ride.",
+    "media": {
+      "youtube": [
+        "g91NDgFDmeI",
+        "1JRGet5VHnI"
+      ]
+    }
+  },
+  {
+    "id": "500",
+    "title": "35. 500 VIDEOS",
+    "type": "forever in sound",
+    "year": "2020",
+    "month": 4,
+    "section": "story",
+    "url": "forever.html#500",
+    "main_image": "https://img.youtube.com/vi/4cQp7x3QQIk/hqdefault.jpg",
+    "description": "As I had decided to no longer make a living accompanying bands, I started a 9 to 5 job in February 2020. The job was to help organize a fundraiser event for an association supporting people with respiratory issues. Scheduled for late March, the event was meant to gather hundreds of people, many with lung conditions. \nAt night, I would stay awake, waiting for the boss next door to leave so I could record. As soon as I heard his truck pull out, I'd do a walk around the building to make sure everyone was gone, then go back in and record. \nI was spending more time at my partner's place during the day, which shifted my process toward in-the-box sound manipulation so I could spend more time with her. I started releasing daily videos again, planning ahead so the 500th would land on my birthday. The sessions were becoming more sound design oriented, using plugins creatively to reshape the source material. I was experimenting with Ableton's warp settings, the full Soundtoys collection, and DearVR Pro for binaural placement. \nMid-March hit. The pandemic was announced. Everything was canceled. Events like the one I was helping organize were banned. I lost my job, and curfews were imposed. That same day, the Art Council called. They asked if I'd be open to receiving funding for a previously denied grant. With all tours canceled and gatherings prohibited, they were redistributing budgets into the creation and research program. My project was a perfect fit as I was doing everything alone and was autonomous across all aspects. \nIt was the first grant I ever received, after 23 attempts. This would fund the album.",
+    "media": {
+      "youtube": [
+        "4cQp7x3QQIk",
+        "S7tKXUTKq4g",
+        "hQSgVoQQFbc"
+      ]
+    }
+  },
+  {
+    "id": "album-01",
+    "title": "36. LP1: SPACE AS AN INSTRUMENT",
+    "type": "forever in sound",
+    "year": "2020",
+    "month": 9,
+    "section": "story",
+    "tags": [
+      "spatial-audio",
+      "binaural",
+      "granular",
+      "cyclical-processing"
+    ],
+    "url": "forever.html#album-01",
+    "main_image": null,
+    "description": "The shows I had been doing the previous summer gave me a steady set, though I kept reworking the samples between each gig. I was working destructively, deleting Ableton sessions and only keeping what was loaded in the Qu-Bit Nebulae. To revisit a sample, I'd re-record it straight from the module. Granular processing of granular processing. \nThe grant I received when the pandemic hit allowed me to buy four extra monitors, six in total. I also DIY'd a binaural microphone out of a mannequin head to record in “3D”. \nI set up the speakers in a circle and moved sound through them using Ableton's surround panner. I'd simultaneously play synths through an amp further in the room, another through a lo-fi rotating speaker, and walk around with sounds playing from my phone. I wanted to be immersed and use the space as an instrument, slowly getting into sound installation territory. \nI started applying that cyclical processing to everything, feeding the recorded space back into the speaker structure while layering more on top. \nI was also wondering how I could make electronic recordings sound more like having musicians in the same room. I recreated bleed through the drum mics. While tracking drums, I'd play the tracks through the monitors at low levels as I played on top. That sound would embed into each mic. \nThe delay on the drums in \"The Time, The Time Is Spent\" was live in the room as I played. \nThe original bass in \"Circus\" overloaded my monitors, creating a popping sound. I quickly mic'd the monitors themselves to capture the cone-movement click.",
+    "media": {
+      "bandcamp_embed": "<iframe style=\"border: 0; width: 400px; height: 274px;\" src=\"https://bandcamp.com/EmbeddedPlayer/album=2137361656/size=large/bgcol=ffffff/linkcol=0687f5/artwork=small/transparent=true/\" seamless><a href=\"https://maysunmusic.bandcamp.com/album/the-after-mountain\">The After Mountain by MAYSUN</a></iframe>"
+    }
+  },
+  {
+    "id": "leaving-loft",
+    "title": "37. LEAVING THE LOFT",
+    "type": "forever in sound",
+    "year": "2020",
+    "month": 6,
+    "section": "story",
+    "url": "forever.html#leaving-loft",
+    "main_image": "https://img.youtube.com/vi/R8MCgaW_lAM/hqdefault.jpg",
+    "description": "As I finished The After Mountain, I left the loft. The boss next door was making it impossible to record. I'd spend nights with my ear to the wall waiting for him to leave, and he just wouldn't. The curfew would also trap me there, and on top of that, I didn't have a real lease or landlord. Still, I liked the idea of the album being documentation of a space and time. \nI fully moved in with my partner, which meant getting rid of most of my gear due to lack of space. I found another spot where I could record inside a real studio. They let me set up in the corner of a large room, but I only had access twice a week. \nAs Arts Council funding shifted 100% toward creation, research, and online initiatives during the pandemic, I was at an advantage. My project was already online, fully self-contained, with hundreds of videos to back it up. It was the perfect fit for every microgrant I could find.",
+    "media": {
+      "youtube": [
+        "R8MCgaW_lAM"
+      ]
+    }
+  },
+  {
+    "id": "compact-systems",
+    "title": "38. COMPACT SYSTEMS",
+    "type": "forever in sound",
+    "year": "2020",
+    "month": 10,
+    "section": "story",
+    "tags": [
+      "modular",
+      "sampling",
+      "improvisation"
+    ],
+    "url": "forever.html#compact-systems",
+    "main_image": "https://img.youtube.com/vi/NrcLu990mww/hqdefault.jpg",
+    "description": "I got a UAD Apollo X6 which had a free Satelite as a promo. I needed a permanent interface at the studio to avoid hauling gear back and forth on my bike. Around that time, I was getting deeper into modular synthesis during the creation of \"The After Mountain\", but travel meant downsizing again. I switched to a 4ms Pod and replaced Nebulae V2 with the Squarp Instruments Rample. It could handle longer samples and had four outputs, I use the first two for stereo backing tracks and the two others for triggered sounds. \nI was looking for more connection between drums and synths. I started using a trigger on the kick to launch samples and events. The setup became sample-based again, like my earlier SPD-SX rig, but more compact. Since I'd been processing sounds through physical spaces, it felt logical to use those exact recordings rather than try to recreate them live. \nThe 4ms Pod and OP-1 both fit in my backpack. That was enough for a balance of structure and improvisation. Everything revolved around a single source, the bass drum.",
+    "media": {
+      "youtube": [
+        "NrcLu990mww"
+      ]
+    }
+  },
+  {
+    "id": "counter-album",
+    "title": "39. LP2: COUNTER ALBUM",
+    "type": "forever in sound",
+    "year": "2020",
+    "month": 11,
+    "section": "story",
+    "tags": [
+      "reamping",
+      "spatial-audio",
+      "cymbal"
+    ],
+    "url": "forever.html#counter-album",
+    "main_image": "https://img.youtube.com/vi/1UZ1o27catQ/hqdefault.jpg",
+    "description": "I had been anticipating The After Mountain for years. I thought building an online following would help with label interest and that followers would listen once the album came out. Every label rejected it or didn't reply, and followers didn't translate into listeners. I sold two cassettes out of fifty despite having around 5,000 followers. \nOut of that came Waiting Space. A counter-album made from similar material, processed differently. Less drums, less movement. More stillness. More patience. \nIt came together in just a few weeks, a release of the creative tension built up while waiting to release the other. I used it to explore internal questions about how to blend high-fidelity drums with lo-fi ambient textures, which resulted in degrading drum sound to almost nothing. \nMost of the album was processed digitally as I spent my time in our apartment. I used DearVR Pro to spatialize sounds and recreate rooms, and Kush Pusher to emulate broken amps and saturation. I re-amped drums through the 48” ride cymbal, using a Dictaphone pressed against the steel plate and recording it with a contact mic. I did something similar with the speaker of the OP-1. \nAround that time, I also started questioning video numbering. It felt like I was chasing quantity so I stopped counting at 524. \nWanting to bridge the gap between social media and real life, I started practicing talking to a camera. After quietly releasing Waiting Space, I posted a 35-minute video walking through the process behind each track.",
+    "media": {
+      "bandcamp_embed": "<iframe style=\"border: 0; width: 400px; height: 307px;\" src=\"https://bandcamp.com/EmbeddedPlayer/album=2607333732/size=large/bgcol=ffffff/linkcol=0687f5/artwork=small/transparent=true/\" seamless><a href=\"https://maysunmusic.bandcamp.com/album/waiting-spaces\">Waiting Spaces by MAYSUN</a></iframe>",
+      "youtube": [
+        "1UZ1o27catQ"
+      ]
+    }
+  },
+  {
+    "id": "sharing-source-material",
+    "title": "40. PATREON",
+    "type": "forever in sound",
+    "year": "2020",
+    "section": "story",
+    "tags": [
+      "sampling",
+      "field-recording",
+      "sound-design"
+    ],
+    "url": "forever.html#sharing-source-material",
+    "main_image": "assets/images/misc/FIS_39_patreon.jpg",
+    "description": "At this time, I started experimenting with Patreon again, trying to create a way to share stems and sounds from my albums and videos (and make passive income as a musician). I even offered the possibility of recording drum tracks for people remotely, every month. I was hoping to reach a community of people creating music during that isolated time. While I did gain a small number of subscribers, I started feeling guilty about not releasing enough material, and I also did not want to create specifically for that platform. Knowing people were still paying every month added pressure, and I eventually closed that page.\n\nYears before, in 2018, I had quietly started a Bandcamp page where I would upload samples I created for myself for anyone to use for free. I was mainly making these for Sensory Percussion, the SPD-SX or modular synth samplers. Rather than polished, ready-to-play sample packs, these were more raw and made to be source material for manipulation and experimentation.\n\nI've continued doing this through the years, uploading new material every so often. Even without promoting the page, this has been more successful than my Patreon.",
+    "media": {
+      "bandcamp": "https://maysunsamples.bandcamp.com/",
+      "bandcamp_embed": "<iframe style=\"border: 0; width: 400px; height: 472px;\" src=\"https://bandcamp.com/EmbeddedPlayer/album=718281990/size=large/bgcol=ffffff/linkcol=0687f5/artwork=small/transparent=true/\" seamless><a href=\"https://maysunsamples.bandcamp.com/album/autoharp\">Autoharp by MAYSUN SAMPLES</a></iframe>"
+    }
+  },
+  {
+    "id": "21-setups",
+    "title": "41. 21 SETUPS",
+    "type": "forever in sound",
+    "year": "2020",
+    "month": 11,
+    "section": "story",
+    "url": "forever.html#21-setups",
+    "main_image": "https://img.youtube.com/vi/bWMA6vCWkOg/hqdefault.jpg",
+    "description": "In a “Creative Process” video, I decided to go through all my setups from 2011 to 2020, explaining every aspect in detail. What I used, why I used it, and how things evolved. \nTen years of shape-shifting made me realize how much of my time had been spent researching and adapting, and how whenever I find stability, I tend to steer away from it. The setups cycle and reconnect, but I’m always working on something new. \nThis changed how I viewed myself, and how I approached grant and residency applications. My music and albums were documentation of a process, not the end goal. The real focus was experimentation and sound research.",
+    "media": {
+      "youtube": [
+        "bWMA6vCWkOg"
+      ]
+    }
+  },
+  {
+    "id": "documenting-process",
+    "title": "42. DOCUMENTING PROCESS",
+    "type": "forever in sound",
+    "year": "2021",
+    "month": 5,
+    "section": "story",
+    "tags": [
+      "reamping",
+      "modular",
+      "sound-design"
+    ],
+    "url": "forever.html#documenting-process",
+    "main_image": "https://img.youtube.com/vi/ypic-FdIqUg/hqdefault.jpg",
+    "description": "In an attempt to move on from “Night Improv [number]”, I started organizing videos into series. \nI created a series called \"Sound Exploration\" where in a similar process as before, I'd go to the studio, record as many drum takes as I could, and bring them back home to process. I used them to experiment with asymmetric mixing, triggering modular synth, layering textures, and testing out experimental plugins like those by SonicLab. These were short videos that I used to test specific concepts. \nI also started a series called \"Creative Process\" where I'd walk through a method or idea. Things like underwater re-amping with DIY hydrophones or creative use of physical space. It was also a way to keep practicing how to speak and explain what I do. \nMaybe it's obvious by now, but instead of fighting documentation and social media, I've always tried to integrate them into another so it would not be an extra effort. It would be part of the same process.",
+    "media": {
+      "youtube": [
+        "ypic-FdIqUg",
+        "PtWmsSET61A",
+        "GP6e4tRFvhE"
+      ]
+    }
+  },
+  {
+    "id": "modular-practice",
+    "title": "43. MODULAR PRACTICE",
+    "type": "forever in sound",
+    "year": "2021",
+    "month": 7,
+    "section": "story",
+    "tags": [
+      "modular",
+      "sound-design"
+    ],
+    "url": "forever.html#modular-practice",
+    "main_image": "https://img.youtube.com/vi/j_pvaYFaCxk/hqdefault.jpg",
+    "description": "A recurring issue at the studio I was renting was double bookings. Engineers would be scheduled at the same time I planned to record, often arriving with clients. Since I wasn't using the main control room, what I was doing was seen as secondary. I'd show up and find my gear moved, my instruments used, sometimes even missing a mic. Despite the price, nearly double that of a regular rehearsal space, it became hard to rely on. \nI eventually found another spot, half the cost, run collectively by people I knew. Booking was simple and I had a corner to myself where I could leave my drums and gear set up. The room was slightly apart from the rest in the building and quiet enough to record. It wasn't transit-accessible, but I could bike there. \nNot long after, I also moved into an apartment alone, which gave me space for a proper work desk and a permanent interface setup. I expanded my modular synth and built a DIY rack inside a suitcase. I wanted this to be my instrument. \nI rarely used the new studio. The modular rig was bulky to bike with, especially alongside my laptop and cameras, so I recorded mostly at home. These sessions were drumless, focused on glitching textures with QuBit Data Bender, shaping the final signal with Endorphin.es Golden Master, and cleaning the output using Ladik Silenzio!. The WMD Performance Mixer made it easy to send anything to effects like my OTO BAM reverb. I was preparing for when venues would reopen. \nAs a personal challenge, I started speaking after each performance. I noticed people engaged more on YouTube when someone spoke. I didn't want to fall into synthfluencer territory, so I kept it focused on my personal creative process.",
+    "media": {
+      "youtube": [
+        "j_pvaYFaCxk",
+        "t3noV_OsdRI"
+      ]
+    }
+  },
+  {
+    "id": "mutek",
+    "title": "44. MUTEK",
+    "type": "forever in sound",
+    "year": "2021",
+    "month": 8,
+    "section": "story",
+    "tags": [
+      "modular",
+      "sampling",
+      "drums"
+    ],
+    "url": "forever.html#mutek",
+    "main_image": "https://img.youtube.com/vi/LTXTFFewKHI/hqdefault.jpg",
+    "description": "I was selected to perform at MUTEK Montreal 2021 on the outdoor stage. It had been a while since my last solo set, but I had been intensively developing my modular setup. To make the performance easier, I loaded album stems directly into the Rample. Some channels held full tracks, while others were melodies sliced note by note. \nThe bass drum trigger was routed through a Bernoulli gate, a probability module, so some melodic fragments would activate on the kick, but not on every hit. It gave me a sense of controlled randomness that was still locked to my playing, while allowing rhythmic freedom. \nMy OP-1 had been out of commission for a while, after I spilled liquid on it during a session. The replacement part had been out of stock for months. \nI used a KMI QuNexus to send pitch CV to Mutable Instruments Plaits for bass notes. The rhythm was dictated by the bass drum. I could select a root note with my hand, let it play with my foot, then shift to another, freeing up my hands for the drum kit. \nAfter the show, I made a video explaining that experience and how I had created a setup that was quick to assemble, easy to perform, and self-contained for monitoring.",
+    "media": {
+      "youtube": [
+        "LTXTFFewKHI"
+      ]
+    }
+  },
+  {
+    "id": "laryngophone",
+    "title": "45. LARYNGOPHONE",
+    "type": "forever in sound",
+    "year": "2022",
+    "month": 1,
+    "section": "story",
+    "tags": [
+      "modular",
+      "granular",
+      "synthesis"
+    ],
+    "url": "forever.html#laryngophone",
+    "main_image": "https://img.youtube.com/vi/-9rqtke7IyE/hqdefault.jpg",
+    "description": "I was looking for additional control over my modular synth while keeping my hands free. My bass drum had become the core of my setup to control rhythm and events, and I wanted to add a form of melodic control. \nI remembered a performance by Colin Stetson where he used contact mics on his throat, and a video from Author & Punisher where he demoed his throat mic setup. Inspired by this concept, I started researching aircraft throat mics that I could hack for Eurorack. I ended up placing two piezos inside a belt. \nA company released an audio-to-CV converter, which allowed me to double my voice with synth tones while also sending out control voltage. \nI liked the idea of my body being directly tied to the electronics. What ended up being more interesting wasn’t singing over my sounds, but how vocal gestures could modulate parameters. I had been using Instruō Arbhar to record and scatter grains, and singing internally could shift those grains or affect effect depth. \nAt the time, the module was a bit unreliable, and I eventually let go of the setup. Still, the experiment shifted how I thought about physical control of electronics.",
+    "media": {
+      "youtube": [
+        "-9rqtke7IyE",
+        "ppqu60NHBVY"
+      ]
+    }
+  },
+  {
+    "id": "physical-synthesis",
+    "title": "46. PHYSICAL SYNTHESIS",
+    "type": "forever in sound",
+    "year": "2022",
+    "month": 2,
+    "section": "story",
+    "tags": [
+      "reamping",
+      "feedback",
+      "modular",
+      "percussion"
+    ],
+    "url": "forever.html#physical-synthesis",
+    "main_image": "https://img.youtube.com/vi/PI9uM20O_qM/hqdefault.jpg",
+    "description": "Physical Synthesis is a company developing instruments that bridge electronics and physicality. \nTheir instrument, the Cicada, uses transducers to send sound through a wing, which is picked up by their sound board. This module can also send control voltage based on pressure, allowing for direct physical shaping of electronic sound. \nI used the Cicada in two ways. First, I placed the pressure surface upside down on my snare, letting each of its four pressure-sensitive corners send CV signals to my Eurorack to shape effect parameters. \nThe second approach involved sending sound through physical objects using the wing. With enough signal, I could make those objects resonate and hear it physically in the room. I'd mic this while experimenting with different types of bridges between the wing and mic surface to shape tone or introduce rhythm, depending on how the material responded. \nRouting sound through objects and sometimes back into itself added a kind of texture I couldn't get from electronics alone.",
+    "media": {
+      "youtube": [
+        "PI9uM20O_qM",
+        "047erOfSzPA",
+        "07h4VxZS74U",
+        "ORfcx65lFGk"
+      ]
+    }
+  },
+  {
+    "id": "underwater",
+    "title": "47. LP3: UNDERWATER AND REMAKES",
+    "type": "forever in sound",
+    "year": "2022",
+    "month": 2,
+    "section": "story",
+    "tags": [
+      "reamping",
+      "sound-design"
+    ],
+    "url": "forever.html#underwater",
+    "main_image": null,
+    "description": "For this album, I wanted to focus on texture without the pressure of adding drums or building toward a climax. Just a mood, and then out. \nIn earlier releases, I felt obligated to include drums. They are my main instrument and a part of me. I feel exposed on stage without them like I'm missing a protective shield between myself and the audience. This time, I let go of that. The first song is full drums, direct, in-your-face, as a statement. The second folds in on itself, built mostly from the snare chains, with everything else in the background. Then comes in the flood, where drums disappear entirely. \nMost rhythmic elements still came from drums, but they were mangled using Ableton Warp modes. Playing loosely within a steady structure confuses the beat algorithm and creates unstable, glitchy patterns. \nThe album had been made in the small apartment I shared. I had no desk, so everything was created directly on my laptop or through temporary setups. One night, I spilled liquid on the OP-1 mid-recording. It started looping itself in tape mode. That became Out of Your Depth. It may have created the water theme that runs through the album. \nTo embed my space into the music, I recorded in the bathroom. A small tiled space with no windows. I wanted to recreate the feeling of submersion. Sounds were reamped underwater using speakers sealed in plastic bags and captured with hydrophones. A geophone suctioned to the outside of the tub added another layer. I pitched the recordings down to exaggerate the effect, dragging everything lower, like sinking deeper. The result matched how I felt: stuck, unsure where to aim, with everything canceled. Shows, tours, residencies, still in the middle of the pandemic. \nIn 2016, my EP Sun and Ice ended with a track called Wanderlust. It captured the desire to leave. Years later, that feeling had not changed. I had somehow circled back. Instead of writing a sequel, I recreated the original piece. \nI rebuilt the synths and re-amped the new version in the bathroom, playing it back at 2x, 4x, 8x, 16x, and 32x speed, collapsing the entire song into a split second. When each version was brought back to pitch, the room's reverb stretched with it. Lush, long tails. Real reflections warped in time. \nAs the piece evolves, the sound shifts through those layers, as if the space is expanding. \nI named the album Wanderlust II. A promise made a second time.",
+    "media": {
+      "bandcamp_embed": "<iframe style=\"border: 0; width: 400px; height: 472px;\" src=\"https://bandcamp.com/EmbeddedPlayer/album=1686799373/size=large/bgcol=ffffff/linkcol=0687f5/artwork=small/transparent=true/\" seamless><a href=\"https://maysunmusic.bandcamp.com/album/wanderlust-ii\">Wanderlust II by MAYSUN</a></iframe>"
+    }
+  },
+  {
+    "id": "satosphere",
+    "title": "48. SATOSPHÈRE",
+    "type": "forever in sound",
+    "year": "2022",
+    "month": 7,
+    "section": "story",
+    "tags": [
+      "spatial-audio",
+      "signal-routing",
+      "percussion"
+    ],
+    "url": "forever.html#satosphere",
+    "main_image": "https://img.youtube.com/vi/iEFR2C4PTTE/hqdefault.jpg",
+    "description": "Satosphère emailed me unexpectedly. They had seen some of the work I'd posted online and asked if I wanted to participate in a micro-festival/residency inside their 157-speaker dome. \nAt the time, I was preparing to leave music entirely. I'd been accepted into a welding course to switch careers, but it kept getting postponed due to COVID. I almost declined the invitation to avoid a possible conflict with the class. But after some thought, I said yes. \nThey invited me to visit the dome. At the end of the tour, they asked what software I used for spatialization. I hadn't even considered that. \nUp until then, I had only used DearVR for binaural headphone mixes, never for physical spatialization. They gave me a few options and I chose SPAT GRIS, a spatial mixer developed by the University of Montreal. \nSPAT GRIS allowed me to draw spatial paths and route tracks from Ableton into SPAT GRIS and into the dome. \nI had two main constraints. I wanted everything to be live, and my synth setup only output stereo. Because of that, instead of sending stems or individual sounds to different speakers, I chose to spatialize effects. All the sound came from a single source, but each effect moved independently through the space. I also reintroduced Sensory Percussion, letting me trigger any sound directly into SPAT GRIS. \nMany of the spatial instincts I'd developed in virtual mixes translated well to the dome. I liked placing high-frequency distortion near the top, low frequencies near the floor, and fragmented textures crossing the middle. I also avoided circular motions, aiming for more unpredictable paths, sound moving in all directions. \nThis experience showed me how much I enjoy playing with space in real time. I preferred being inside the sound with the audience rather than performing in front of them separated by a stage. It also forced me into using a computer live, something I had not done until then.",
+    "media": {
+      "youtube": [
+        "iEFR2C4PTTE",
+        "hQ_PTvQutkU"
+      ]
+    }
+  },
+  {
+    "id": "spatial-audio",
+    "title": "49. SPATIAL AUDIO",
+    "type": "forever in sound",
+    "year": "2022",
+    "month": 8,
+    "section": "story",
+    "tags": [
+      "spatial-audio",
+      "dante",
+      "signal-routing",
+      "percussion"
+    ],
+    "url": "forever.html#spatial-audio",
+    "main_image": null,
+    "description": "The Satosphère residency made me see spatial audio as an important skill for the future, something worth developing as this medium was getting more accessible. It felt like the right direction to grow into, both creatively and as a way to adapt to where the field was heading. \nAfter that first residency, SAT invited me to attend many shows. This gave me the chance to observe how others approached the dome and how it felt from the inside. \nA performance that had an impact on me was by MONOCOLOR, an audiovisual artist who used the dome to create a true sense of infinite depth. It didn't feel like being inside a circular structure, it felt like drifting through expansive, open environments. That aligned with how I was trying to approach the dome during my own session and made me more aware of the potential to create an experience that extends beyond the physical room. \nAround that time, I also attended a conference called IMMERSA, focused on immersive technologies. That's where I first came into contact with XP4L, a tool designed to make spatial audio more playable. It's an intuitive Max for Live interface built around IRCAM SPAT. \nExploring XP4L gave me full control over shaping an environment. Object size, direction, room reflections, distance, linear movement, custom speaker structures. Everything can be customized in real time. \nI was invited back to Satosphère for another residency, this time working with their updated system: 94 speakers, each with its own channel. For this project, I set aside modular synths completely and focused solely on Sensory Percussion. \nI mapped specific gestures to spatial parameters, treating the dome not as a landscape, but as an extension of my pads. Harder hits would push sounds upward and add distortion. Faster rhythms would accelerate the movement of sound. A single bass drum hit would sidechain the high frequencies across the dome, pulling focus downward. \nThe residency was short, with just a few half-days, so I wasn't able to fully develop every idea, but it gave me a strong foundation and a second immersive experience to build on. \nA major challenge with electronic drumming into the space was latency. There were many programs running in series: Sensory Percussion into Ableton, into Max, back into Ableton, into Dante and finally into the speaker structure. It made tight control difficult. \nLeaving that residency, I started to rethink the issue. Maybe the answer wasn't to fight latency, but play with it. If an acoustic instrument was placed in the space, the direct sound would naturally arrive first and the spatialized version would follow, turning the dome into an extension of the instrument."
+  },
+  {
+    "id": "leaving-music",
+    "title": "50. LEAVING MUSIC",
+    "type": "forever in sound",
+    "year": "2022",
+    "month": 11,
+    "section": "story",
+    "url": "forever.html#leaving-music",
+    "main_image": null,
+    "description": "My welding class was finally scheduled to begin. \nFor two years, I had been asking myself who I was without music as a career. Was it okay if music became a hobby, would it be better that way? A lot of my identity was built around being a full-time musician. I felt a strong feeling of pride existing slightly outside the 9-to-5 system. As I prepared to leave that life behind, I also felt like I had done enough to satisfy my younger self. I had toured the world playing for others, performed solo shows, released six albums, played major festivals, and even was recognized in Modern Drummer, my favorite magazine as a teen. \nI was ready to move on. Welding felt like a path toward stability. Though I still quietly imagined using it to eventually build custom instruments. \nThe last thing I wanted to do before stepping away was to attend the Banff Center. It had been planned for the year before, but the residency was canceled due to Omicron."
+  },
+  {
+    "id": "banff-center",
+    "title": "51. BMIR 2023",
+    "type": "forever in sound",
+    "year": "2023",
+    "month": 1,
+    "section": "story",
+    "url": "forever.html#banff-center",
+    "main_image": null,
+    "description": "The Banff Centre sent me an email inviting me to join the next cohort of the residency that had been canceled the year before. I ignored it. \nI felt I had already spent five years just waiting. First for an artist's tour that never happened, then through the pandemic, and then for welding classes that kept being delayed. I just wanted forward motion. \nThey sent a second email. I ignored that one as well. \nAfter a few days, I replied, asking if I would still be able to access the equipment I'd originally requested. They confirmed. I canceled my welding classes and headed to Banff. \nBeing isolated in the mountains in freezing cold for three weeks with thirty other musicians from different backgrounds changed everything. Much of what happened wasn't necessarily about music. It felt like each person had arrived with an inner reason to be there, something personal they needed to work through. It became a space for sharing, collective problem-solving, and support. \nI returned from the residency having recorded a new album, but more importantly, it renewed my trust in music."
+  },
+  {
+    "id": "cyclical-reamping",
+    "title": "52. LP4: A ROOM WITHIN A ROOM",
+    "type": "forever in sound",
+    "year": "2023",
+    "month": 2,
+    "section": "story",
+    "tags": [
+      "cyclical-processing",
+      "reamping",
+      "modular",
+      "sampling"
+    ],
+    "url": "forever.html#cyclical-reamping",
+    "main_image": "https://img.youtube.com/vi/WV95ttq6iVU/hqdefault.jpg",
+    "description": "I didn't arrive at The Banff Center with a clear goal, but I knew I wanted to take advantage of having all my instruments in the same room. In Montreal, my gear had always been split. Synths were at home, drums were at the studio. Banff gave me the rare chance to connect everything in one space. \nThe first week was focused on preparing for the weekend performance. I started by experimenting with synths next to the drums, but quickly became focused on the grand piano. I had brought a MicroGranny II sampler and placed it inside. \nI would play the piano, record it with the MicroGranny's internal mic, pitch shift the sound, send it through my modular synth, add effects using FX Aid, then route everything into my audio interface and out through the PA. \nI started working in cycles. Piano into MicroGranny, MicroGranny into modular, modular into PA, and adding more piano on top of that. \nI would mix the sound in Ableton so it would sit well in the PA at every pass. I recorded drum takes over these layers too, letting sounds bleed naturally into the microphones, then sent those recordings back into the process. \nI set a goal of capturing two or three short soundscapes each night. I stayed in the music building after everyone had gone to bed to make use of the silence and extra time. After a few days, I realized I had a full album. I finalized mixing through the PA while laying down in the center of the room. A picture from that perspective became the cover. \nSound constraints shaped the recordings as well. One night, another drummer’s sound was leaking into my room. To work around it, I played a melody four octaves higher than where I was hearing it and pitched it down afterward. This pushed the bleed into sub frequency range. Their sound practically disappeared. \nI named this album Timelines as I felt I had shifted realities.",
+    "media": {
+      "bandcamp_embed": "<iframe style=\"border: 0; width: 400px; height: 472px;\" src=\"https://bandcamp.com/EmbeddedPlayer/album=2574448449/size=large/bgcol=ffffff/linkcol=0687f5/artwork=small/transparent=true/\" seamless><a href=\"https://maysunmusic.bandcamp.com/album/timelines\">Timelines by MAYSUN</a></iframe>",
+      "youtube": [
+        "WV95ttq6iVU"
+      ]
+    }
+  },
+  {
+    "id": "new-york",
+    "title": "53. NEW YORK",
+    "type": "forever in sound",
+    "year": "2023",
+    "month": 3,
+    "section": "story",
+    "url": "forever.html#new-york",
+    "main_image": "https://img.youtube.com/vi/L79yVlvB0M4/hqdefault.jpg",
+    "description": "Choosing Banff over welding motivated me to apply to many other residencies. \nI reached out to Physical Synthesis in Brooklyn. We had been in contact online for a few years, and they invited me to spend time with them and help test something they were working on. This became my reason to go to New York. \nBeing at their HQ gave me a glimpse into how their team was hand-making instruments and all the detail and work involved. Their space at New Lab in the Navy Yard was surrounded by startups working in electronics, robotics, and bioengineering. It was inspiring. \nI went a bit over the top trying to experience everything, not knowing when I would get this opportunity again. I did more than time allowed. Jazz clubs where the musicians I looked up to as a teen were playing, tiny bars with techno sets, DIY spaces, galleries. Every genre was its own micro-community. From harsh noise to hour-long drones, there was an audience and a place for that. \nOne event that impacted me was Haptic Drift by TESTU Collective. The performances focused on multisensory sound art using physicality like transducers on metal, magnetic field-based instruments, and spinning electronics. This made me think about how my albums were built around installations. \nI also attended a lot of networking events, which is something I had never done before. It seemed like there were many spaces where you could seek out like-minded people. I had spent years trying to be noticed online. This was a shift toward walking straight up to people and saying hi. \nI had originally planned to record an album during this stay, or even start a series of location-based albums with the same process as Banff. But I ended up focusing more on finding events, listening, and learning. \nStill, I recorded many small experiments at Physical Synthesis. I tried different objects as bridges between the CICADA's wing and soundboard. They gave me spare soundboard parts, which I completed with a steel plate. I also made a custom CICADA wing with a wooden tip for a more percussive sound. \nI really didn't want to leave. I kept extending my stay, moving between Airbnbs. What was supposed to be three weeks turned into six. Everything felt like it had momentum, but I had to return to real life eventually. \nAs I was preparing to leave, I was also planning my return. Through Instagram, someone sent me a link to an Interactive Media Arts Fellowship. I wasn't even fully sure what that meant, but the deadline landed on my birthday. I took that as a sign to apply.",
+    "media": {
+      "youtube": [
+        "L79yVlvB0M4",
+        "BfIgY4JiVXc"
+      ]
+    }
+  },
+  {
+    "id": "paris",
+    "title": "54. PARIS & CONCATENATIVE SYNTHESIS",
+    "type": "forever in sound",
+    "year": "2023",
+    "month": 10,
+    "section": "story",
+    "tags": [
+      "synthesis",
+      "sampling"
+    ],
+    "url": "forever.html#paris",
+    "main_image": "https://img.youtube.com/vi/Mw5P1euzarc/hqdefault.jpg",
+    "description": "I applied to every residency that felt like a fit and was accepted to one in Paris. \nThis was a two-month, self-directed residency in an old convent. In my proposal, I explained wanting to turn the space into a sound installation and record it to build an album. When I arrived, I realized that was not going to be possible. The walls were too thin, and I did not want to disturb the other artists in residence, most of them being writers. \nInstead, I shifted my attention to SP Tools in Max, especially FLUCOMA and concatenative synthesis. I was interested in building pads out of noise, replacing harmony with layers of dense texture. I liked how it sounded like machines struggling to assemble ambient chords from chaos, breaking apart in the process. \nI also built a corpus from hundreds of Mutable Instruments Plaits samples across six octaves to feed the concat patch and help stabilize it. \nI had hoped this would eventually lead to a live performance method, one where I could use real-time environmental sound to replace pitched material. Using the space as the main sound source. An idea for the future.",
+    "media": {
+      "youtube": [
+        "Mw5P1euzarc"
+      ],
+      "bandcamp": "https://maysunsamples.bandcamp.com/album/paris-synth-metal"
+    }
+  },
+  {
+    "id": "ima",
+    "title": "55. INTERACTIVE MEDIA ARTS",
+    "type": "forever in sound",
+    "year": "2024",
+    "month": 1,
+    "section": "story",
+    "tags": [
+      "cymbal",
+      "midi",
+      "interactive",
+      "microcontroller"
+    ],
+    "url": "forever.html#ima",
+    "main_image": "https://img.youtube.com/vi/SKAVROqAi9s/hqdefault.jpg",
+    "description": "I was accepted into the Interactive Media Arts fellowship in New York. In my application, I described my path from drums to synths to sound design to spatial audio, and proposed a project based on an interactive cymbal MIDI controller. I interpreted “interactive” as audience involvement. I was trying to merge what I had seen at Physical Synthesis with the steel cymbals I had made a few years earlier, layered with a Sensory Percussion mindset. \nThe idea was to create a cymbal you could tilt to open effects and move sound in space, while still using it as an acoustic instrument. \nI arrived at the fellowship not fully knowing what I was getting into. They gave me a desk and access to tools. I had imagined some form of guidance, since it was hosted in an academic institution, but it was completely self-directed. I also felt intimidated being in a school setting again, especially since I’d never finished my undergraduate degree. \nBeing surrounded by students working at the \"intersection of art and technology\" opened up so many possibilities. The idea that you could code anything into anything felt infinite. Why search for the perfect MIDI controller when you could just make one? \nI got an overview of sensors and microcontrollers. I struggled trying to code this instrument and made many mistakes like buying the wrong microcontrollers, or not knowing their limitations. I began with a M5Stack Core2, following a friend’s advice, but it couldn’t appear as a MIDI device over USB. The company then recommended the M5Stack S3, which also wasn’t right for what I needed. Eventually I got an Arduino Teensy and paired it with a MPU9250 gyroscope/accelerometer chip. That finally worked. I was able to convert angle data into MIDI and send it into Ableton over USB. It wasn’t perfect, but it was reliable enough for an installation. I wrote the patch to auto-calibrate every few minutes as it would drift and lose its reference point after some time. Not stable enough for live performance, but it was a good starting point. \nI built a wooden case out of maple I had left over from a previous eurorack case build. \nI had the chance to exhibit the instrument twice. In the first installation, the cymbal controlled effects on looping tracks like delay, filter, distortion, and reverb depending on the axis. An interesting aspect was the physicality, tilting between effects felt like mixing sound with your hands. \nThe second time, I brought mics and my interface. I mounted a mic to the ceiling to capture voices, footsteps, movement, and the sounds of nearby installations. That feed was duplicated, spatialized binaurally, and routed through headphones. Visitors could tilt the cymbal and manipulate their environment in real time. \nThe moment of realization always came with delay. People first assumed they were hearing random noise, then slowly noticed their direct impact on the sound. When they understood that they were interacting with the space, or with themselves, their faces would light up. Kids especially had fun with it. \nIt felt like a direct continuation of the undercurrent in all my work: the connection between sound, space, and physicality. It also opened the door to an entirely new language, one built on microcontrollers, sensors, and the possibility of making custom electronic instruments.",
+    "media": {
+      "youtube": [
+        "SKAVROqAi9s"
+      ]
+    }
+  },
+  {
+    "id": "processing-space",
+    "title": "56. PROCESSING SPACE",
+    "type": "forever in sound",
+    "year": "2024",
+    "month": 11,
+    "section": "story",
+    "tags": [
+      "field-recording",
+      "sound-design"
+    ],
+    "url": "forever.html#processing-space",
+    "main_image": "https://img.youtube.com/vi/3Fx8OdXB630/hqdefault.jpg",
+    "description": "Losing access to a workspace after the fellowship meant I no longer had a place to play with sound. I was also in a disruptive living situation that made it impossible to work from home. \nI started going outside. \nI bought a 360 camera so I could record quickly and discreetly. No need to frame a shot, it records everything around me and fits in the palm of my hand. It doesn’t attract attention. It also felt conceptually linked to spatial audio and my process of capturing environments, you can think of this camera as a omni-mic. \nI assembled a portable setup that included a Zoom F3 field recorder, a pair of Line Audio CM3 mics, and a Chase Bliss Habit pedal powered by a Ripcord and a USB battery. With that, I could warp and manipulate the sound of any space I was in. \nThis became a way to learn to use Habit pedal as an instrument. A minimalist replacement for the unpredictability I used to create in eurorack. Some degree of chaos, still guided by intention. Using space itself as a sound source removed the focus from synth voices and shifted the attention back to process.",
+    "media": {
+      "youtube": [
+        "3Fx8OdXB630",
+        "yx2OLtUXYRk"
+      ]
+    }
+  },
+  {
+    "id": "streaming",
+    "title": "57. AWAY FROM STREAMING",
+    "type": "forever in sound",
+    "year": "2025",
+    "month": 1,
+    "section": "story",
+    "url": "forever.html#streaming",
+    "main_image": null,
+    "description": "Through the process of working with interactive media, processing space, applying to residencies, fellowships, and grants, I found myself constantly having to articulate what my artistic practice is, what I do and why I do it. The more I reflected, the more I began thinking about where my music ends up. \nI put all this effort into creating sound installations that document space, time and emotions. I use those structures to build recordings. I process and reprocess them through my environment and I carefully shape them into a narrative through mixing. Every layer has intention and weight. \nWhen all of that is done, it is uploaded to streaming. The end. \nThe final form feels very disconnected from the process that created it. I document my work through video. I write about it in album description if word count allows. I share process and behind-the-scenes, but no matter how much context I try to add around it, the end result feels so small. \nOn top of that, musicians are expected to pay yearly fees just to have their work available for free. \nI also realized that streaming platforms had never actually brought any real life opportunities to me. I am not discovered or recommended on there. Streaming doesn’t send people to me, I send people to streaming. They will find me somewhere else, like social media or YouTube, and I am pressured to guide them there. \nIf I can guide people to streaming, I can most likely guide them somewhere else too. My music doesn’t need to be available on all platforms, all the time. \nThis reflection pushed me to delete all my works from streaming and upload only one track. A single 3.5-hour track combining all seven albums into one. It is titled \"Freezing away from the streams.\" \nIt’s anti-playlist, anti-single, anti-short-song. It keeps the works together as intended and it asks the listener to search for what they want, or to sit with it. Similar to a tape cassette. I legacied that track so that it will be up \"forever\" without having to pay again. \nMy music is still available on Bandcamp for now. \nIn the future, I think my work will live in a more creative space. Releasing music should be fun and have a shape that is truer to the process.",
+    "media": {}
+  },
+  {
+    "id": "cyclical-processing",
+    "title": "58. CYCLICAL PROCESSING",
+    "type": "forever in sound",
+    "year": "2025",
+    "month": 2,
+    "section": "story",
+    "tags": [
+      "cyclical-processing",
+      "reamping",
+      "feedback",
+      "spatial-audio"
+    ],
+    "url": "forever.html#cyclical-processing",
+    "main_image": "https://img.youtube.com/vi/kw-JA7sAsCY/hqdefault.jpg",
+    "description": "I started bringing the same mindset I used outdoors with the field recorder into live performance. Whether in stereo, quadraphonic, octophonic, or bigger multi-channel structures, I was working toward a unified approach to performance. One that adapts to any system, but always centers space itself as the instrument. \nMicrophones were placed to capture the space. Audience movement, instruments, noise, machinery hum was all processed live, reshaped, degraded, and fed back into the room and back into the system.\nInstead of deciding what sounds would be used, I focused on building the containers that would shape those sounds. This is a system I can use anywhere, as a solo artist or in collaborations. My instrument is the shaping of space. \nIt is responsive and alive.",
+    "media": {
+      "youtube": [
+        "kw-JA7sAsCY"
+      ]
+    }
+  },
+  {
+    "id": "no-compromise",
+    "title": "59. NO COMPROMISE ON EXPERIENCE",
+    "type": "forever in sound",
+    "year": "2025",
+    "month": 4,
+    "section": "story",
+    "tags": [
+      "interactive",
+      "reamping",
+      "improvisation"
+    ],
+    "url": "forever.html#no-compromise",
+    "main_image": "https://img.youtube.com/vi/bK37kpPmoK8/hqdefault.jpg",
+    "description": "I took part in a program called Composer's Lab, run by New Amsterdam Records. We met weekly as a group of seven composers to talk about music and share whatever we were working on.\n\nDuring these meetings, I shared that since my album Timelines, I had recorded and fully mixed two complete albums that I never released. Not because they didn't sound good, but because I simply didn't feel it.\n\nI realized my work had always been built around creating temporary sound installations in real spaces, then extracting fragments through recording experiments and shaping them into albums afterward. The problem was that the album was never the same as being in the room, and it removed any possibility for interaction, which had become increasingly central to my process.\n\nI also shared that I no longer enjoyed the release process. Reducing ideas to a single track on a streaming platform felt disproportionately small compared to the original intention. I wondered whether it made more sense to build a virtual space instead, something you could walk through to feel the space more directly.\n\nWilliam Brittelle, who facilitated the sessions, suggested that maybe I shouldn't release albums at all. Don't compromise on the experience. Maybe the work should only exist in physical space, in that moment, and that's it. It might be harder to bring people to it in the short term, but in the long term, you would have something people need to go to physically to experience.\n\nThat idea shifted everything. Am I a musician if I don't follow the usual path of compose → record → release → tour? At the same time, it explained why I had always gravitated toward video, and why my work had connected more through documentation than through albums themselves.\n\nAccepting that I wouldn't release albums in the near future came with some grief around recording, sound design, and mixing, which are processes I genuinely enjoy. But letting go of the album as the goal allowed me to refocus on what I was already starting to do: recording spaces, processing them live, and feeding them back into the room. Real-time re-amping. Real-time room shaping. Grabbing sound from the audience, myself, and the environment, and improvising with it.\n\nThe recording and sound design weren't gone, they were just happening live now.\n\nScaling this up recreated a problem I had faced before. Carrying microphones, cables, interfaces, a computer, and instruments to every shows is not optimal. I prefer setups that are quick to set up and easy to commute with.",
+    "media": {
+      "youtube": [
+        "bK37kpPmoK8"
+      ]
+    }
+  },
+  {
+    "id": "daisy-seed",
+    "title": "60. DAISY SEED",
+    "type": "forever in sound",
+    "year": "2025",
+    "month": 6,
+    "section": "story",
+    "tags": [
+      "microcontroller",
+      "interactive",
+      "improvisation",
+      "cyclical-processing"
+    ],
+    "url": "forever.html#daisy-seed",
+    "main_image": "https://img.youtube.com/vi/YlIn9EfOoAo/hqdefault.jpg",
+    "description": "Again aiming for portability, I started imagining all of this inside a single instrument. A small, custom device that could do everything, with dedicated personal DSP that would be more intentional. It would let me keep my sound shaping process, but make it compact and immediate.\n\nFor approximately a year, I worked on creating this device. Organically, I had started carving out a little space for myself in NYC and people were asking me to play more. I said yes to everything which created deadlines for usable versions and public stress-tests in different spaces and settings. After each performance, I wrote lists of issues, improvements and future ideas.\n\nI learned while playing that I needed visual feedback to know what is active. I discovered what CPU overload sounds like during an outdoor festival. I learned which button combinations made sense or were too complicated, how sensitive the microphone needed to be to work in all spaces, and why a tight barrel connector matters.\n\nPlaying different spaces with an instrument that uses space as the sound source became real research. Quiet rooms where there is nothing to capture give me more control while loud rooms where people talk loudly makes them talk even louder as they unknowingly hear their voices sent back to them. Loft shows where a party below overwhelmed my sound made attendees realize the bass sounds were not coming from me only once I stopped playing.\n\n This instrument seems to magnify space, bring awareness to existing and anchor people in their own presence.\nA fragile balance that can easily break, which fuels my improvisation.\n\nAll this creating situations that exist somewhere between performance, self-generative installation, and interactive experience.",
+    "media": {
+      "youtube": [
+        "YlIn9EfOoAo",
+        "zCKe_0nKU6w"
+      ]
+    }
+  },
+  {
+    "id": "av-tech",
+    "title": "61. A/V Technician",
+    "type": "forever in sound",
+    "year": "2025",
+    "month": 10,
+    "section": "story",
+    "tags": [
+      "dante",
+      "signal-routing",
+      "spatial-audio",
+      "amplification"
+    ],
+    "relations": [
+      "wireless"
+    ],
+    "url": "forever.html#av-tech",
+    "main_image": null,
+    "media": {
+      "images": [
+        "assets/images/forever_pics/058/058_900h_pic01.jpg",
+        "assets/images/forever_pics/058/058_900h_pic04.jpg",
+        "assets/images/forever_pics/058/058_900h_pic05.jpg",
+        "assets/images/forever_pics/058/058_900h_pic06.jpg"
+      ]
+    },
+    "description": "Adapting to life in NYC, AV technician work seemed like a natural fit. To improve my chances, I went through several online certifications. Working through those allowed me to learn specific equipment in detail. I was surprised to discover beamforming technology, customizable DSP processing similar to DAWs and MAXmsp, distributed speaker systems, modular patch points, and microphones with adjustable and pickup zones. All this to make conference calls and meetings seamless for the client.\n\nI started wondering what happens to this equipment once companies change systems. Does it get thrown out? Sit in storage? I had been very lucky with New York trash finds.\n\nA set of Xilica Solaro units appeared on Facebook Marketplace for $175, walking distance from where I lived, both loaded with Dante cards. Twelve analog inputs and twelve analog outputs total. These were used to route sound in a coffee shop that closed down. In music-marketed equipment, this alone would cost well over $1200. Searching further online, it seemed like almost nobody was buying second hand corporate AV gear. Musicians didn't seem to look for these, possibly because of the connector types or the more obscure company names, making Dante-enabled systems surprisingly inexpensive.\n\nI built a Euroblock to RJ45 snake, assembled a compact amplifier system, and installed six passive Realistic Minimus 7 speakers throughout my room. Being on a network meant routing and processing could be modified from anywhere that reaches the switch.\n\nI set up connexion points to the network from my desk and my bed to have different work and listening perspectives.\n\nMy room effectively became a permanent sound installation and testing site for playback, capture, and processing."
+  },
+  {
+    "id": "wireless",
+    "title": "62. Wireless",
+    "type": "forever in sound",
+    "year": "2026",
+    "month": 3,
+    "section": "story",
+    "tags": [
+      "signal-routing",
+      "spatial-audio"
+    ],
+    "url": "forever.html#wireless",
+    "main_image": "assets/images/misc/listener_plot.jpg",
+    "description": "Working as an A1 FOH, A2 and AV technician accross NYC exposed me to new tools like interpretation systems, wireless systems for stage crews, high-security infrared distribution, networked audio, and zoned routing to balconies, lobbies, monitors and restrooms.\n\nI worked across different scales, from large institutions to low-budget setups. These infrastructures started to blend into my practice. Large systems gave me access to high control and reliability while lower-budget consumer systems highlighted the benefits of having a single foolproof specific function.\n\nI found excitement in quick problem-solving situations. When a mixer failed 2 minutes before a show, I turned the monitors around, patched microphones directly into them and used their built-in preamps to create a mix. Piano, brass, vocals and percussion were distributed across a wall of speakers, each functioning as its own independent channel. My personal practice seemed particularly suited to these kinds of disaster situations.\n\nI started replicating more compact versions of these systems for myself. Distributed processing, wireless control, modular routing and devices that could communicate with each other.\n\nThe Listener System was a first attempt. Wireless units, each mounted to its own speaker, processing locally and coordinated from a single controller, creating spatial audio without fixed cabling infrastructure. This project was ultimately abandoned but it made way for a different type of routing. One to many. One source, different outputs. The speaker shapes the sound."
+  },
+  {
+    "id": "one-to-many",
+    "title": "63. One to Many",
+    "type": "forever in sound",
+    "year": "2026",
+    "month": 10,
+    "section": "story",
+    "tags": [
+      "signal-routing",
+      "spatial-audio",
+      "cyclical-processing"
+    ],
+    "url": "forever.html#one-to-many",
+    "main_image": "",
+    "description": "Throughout my process, I seem to constantly come back to trying to create as much as I can from one source. Whether it’s in spatial audio, where one active microphone feeds multiple physical paths, or from my synth sending the same sound to a PA, amp, and transducer, or my compositional process of recording the same sound over and over to create different iterations of itself.\n\nI think this connects to exercises I would do as a teenager on drums, where I would try to extract as many sounds as possible from a single instrument. I spent several weeks playing with only one cymbal, one floor tom, one hi-hat, etc., imagining what would happen if I was called for a gig and only had that available.\n\nMy spatial audio interests that started in 2021 seem to be shifting towards <i>spaced out</i> audio, in the sense of using different outputs types to give sound different functions and feel. Similar to an acousmonium.\n\nRecently, I made the mistake of using a TRS-to-XLR adapter on a stereo output to send sound to an amp. I was confused as to what was happening during that show (I was performing for 2.5 hours straight), until I realized the sound was cancelling itself out. The result was a stereo difference signal (L−R), similar to the Side component in Mid/Side processing. It sounded almost like isolating the reverb and stereo effects, as sounds common to both channels, including much of the direct sound, were cancelled out.\n\nI think this opens up, or further extends, this pathway of “one to many,” adding possibilities for shaping sound through circuitry alone rather than through DSP. I will implement this in my next electronic build."
+  },
+  {
+    "id": "third-space",
+    "title": "64. The Third Space",
+    "type": "forever in sound",
+    "year": "2026",
+    "month": 12,
+    "section": "story",
+    "tags": [
+      "feedback",
+      "spatial-audio",
+      "signal-routing"
+    ],
+    "url": "forever.html#third-space",
+    "main_image": null,
+    "description": "After a little over a year as an AV technician in NYC, I started to notice how much of my previous experience was relevant to this work. Touring had taught me logistics. DIY had taught me to be resourceful with constraints and how to troubleshoot calmly. Being a drummer helped with space, sound and how to be alert to others. My years as an accompanist taught me how to listen to someone else’s creative intentions and translate them into technical decisions. What I was seeing as one year of experience as Live sound engineer and stage crew was actually the tip of a twenty-year accumulation.\n\nIt felt extremely validating to be seen, appreciated, endorsed and recommended. I was being asked for site visits, trusted with system designs and runbook rewrites. Word was spreading that I could be thrown into any situation and I would probably \"figure it out & make it work”.\n\nWorking with feedback as a creative tool made me comfortable ringing out a room or dealing with monitors. Spatial audio helped me navigate old building audio routing, venue sound distribution and how they affect each other. My documentation practice was useful to communicate needs, issues and precise event reports. I often felt like I was creating secret sound installations in parallel of these institutional and corporate events.\n\nAV was feeding back into my artistic practice, too. I was constantly being exposed to new systems, tools, workflows, and situations I would not have created for myself. Everything started to overlap, and the systems I was learning at work became part of my vocabulary for MAYSUN.\n\nFor a long time, I thought of it as Etienne Mason feeding MAYSUN. My life events (Etienne) were the source for the music (MAYSUN). What I was now realizing was that MAYSUN was feeding back into Etienne Mason and affecting those life events. Very meta considering my process. At the moment, I still see two distinct channels, but there is more and more crossbleed. A third space."
+  }
+]
