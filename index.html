@@ -9,13 +9,15 @@
   <meta name="description"
     content="MAYSUN (Etienne Mason) is a composer and sound artist working across composition, site-responsive installation, performance, spatial sound and custom electronics." />
   <meta property="og:title" content="MAYSUN" />
-  <meta property="og:description" content="MAYSUN (Etienne Mason) is a composer and sound artist working across composition, site-responsive installation, performance, spatial sound and custom electronics." />
+  <meta property="og:description"
+    content="MAYSUN (Etienne Mason) is a composer and sound artist working across composition, site-responsive installation, performance, spatial sound and custom electronics." />
   <meta property="og:image" content="https://www.maysun.zip/assets/images/logos/maysun_logo.png" />
   <meta property="og:url" content="https://www.maysun.zip/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="MAYSUN" />
-  <meta name="twitter:description" content="MAYSUN (Etienne Mason) is a composer and sound artist working across composition, site-responsive installation, performance, spatial sound and custom electronics." />
+  <meta name="twitter:description"
+    content="MAYSUN (Etienne Mason) is a composer and sound artist working across composition, site-responsive installation, performance, spatial sound and custom electronics." />
   <meta name="twitter:image" content="https://www.maysun.zip/assets/images/logos/maysun_logo.png" />
   <link rel="stylesheet" href="styles/global.css" />
 
@@ -477,6 +479,7 @@
 
     /* Keep the desktop footer quietly visible without covering the archive. */
     @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+
       #site-header .nav-item[href="#bio"],
       #site-header .nav-item[href="#contact"] {
         display: none;
@@ -1295,6 +1298,7 @@
   <script>
     let allItems = [];
     let biographyData = null;
+    let residenciesData = [];
     let activeSection = null;
     let currentDisplayedItems = [];
     let currentOverlayItemId = null;
@@ -1956,13 +1960,14 @@
       fetchJSON('data/biography.json'),
       fetchJSON('data/creative_process.json'),
       fetchJSON('data/shows.json'),
+      fetchJSON('data/residencies.json').catch(() => []),
       fetchJSON('data/archive_tags.json').catch(err => {
         console.warn('Archive tag vocabulary is unavailable:', err);
         return { tags: [], aliases: {} };
       })
-    ]).then(([diy, albums, spatial, forever, installations, biography, process, shows, archiveTagConfig]) => {
+    ]).then(([diy, albums, spatial, forever, installations, biography, process, shows, residencies, archiveTagConfig]) => {
       biographyData = biography;
-      configureArchiveTags(archiveTagConfig);
+      residenciesData = residencies;
 
       allItems = assembleArchiveItems(diy, albums, spatial, forever, installations, process, shows);
       allItems.forEach(chooseSizes);
@@ -2383,6 +2388,17 @@
         </div>
         <h2>Artist statement</h2>
         <div class="article-prose">${statement}</div>
+        ${residenciesData.length ? `
+  <h2>Residencies</h2>
+  ${[...residenciesData].sort((a, b) => b.date.localeCompare(a.date)).map(r => {
+        const [y, m] = r.date.split('-');
+        const date = new Date(y, m - 1, 1).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }).toUpperCase();
+        return `<div style="margin-bottom:16px;">
+      <div class="show-meta"><span>${escapeHTML(date + ' · ' + r.city)}</span></div>
+      <div style="font-size:15px; line-height:1.45;">${escapeHTML(r.venue)}</div>
+    </div>`;
+      }).join('')}
+` : ''}
         <div class="overlay-icons">
           <a href="https://www.instagram.com/maysun.music/" target="_blank" rel="noopener noreferrer"><img src="assets/images/logos/ig_logo.png" alt="Instagram"></a>
           <a href="https://maysunmusic.bandcamp.com/" target="_blank" rel="noopener noreferrer"><img src="assets/images/logos/bc_logo.png" alt="Bandcamp"></a>
