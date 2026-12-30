@@ -523,7 +523,7 @@
   },
   {
     "id": "live-shows",
-    "title": "30. LIVE SHOWS",
+    "title": "31. LIVE SHOWS",
     "type": "forever in sound",
     "year": "2019",
     "month": 5,
@@ -543,7 +543,7 @@
   },
   {
     "id": "recording-space",
-    "title": "31. RECORDING SPACE",
+    "title": "32. RECORDING SPACE",
     "type": "forever in sound",
     "year": "2019",
     "month": 6,
@@ -560,7 +560,7 @@
   },
   {
     "id": "no-tour",
-    "title": "32. NO TOUR",
+    "title": "33. NO TOUR",
     "type": "forever in sound",
     "year": "2019",
     "month": 12,
@@ -571,7 +571,7 @@
   },
   {
     "id": "steel-cymbals",
-    "title": "33. STEEL CYMBALS",
+    "title": "34. STEEL CYMBALS",
     "type": "forever in sound",
     "year": "2020",
     "month": 1,
@@ -593,7 +593,7 @@
   },
   {
     "id": "500",
-    "title": "34. 500 VIDEOS",
+    "title": "35. 500 VIDEOS",
     "type": "forever in sound",
     "year": "2020",
     "month": 4,
@@ -611,7 +611,7 @@
   },
   {
     "id": "album-01",
-    "title": "35. LP1: SPACE AS AN INSTRUMENT",
+    "title": "36. LP1: SPACE AS AN INSTRUMENT",
     "type": "forever in sound",
     "year": "2020",
     "month": 9,
@@ -631,7 +631,7 @@
   },
   {
     "id": "leaving-loft",
-    "title": "36. LEAVING THE LOFT",
+    "title": "37. LEAVING THE LOFT",
     "type": "forever in sound",
     "year": "2020",
     "month": 6,
@@ -647,7 +647,7 @@
   },
   {
     "id": "compact-systems",
-    "title": "37. COMPACT SYSTEMS",
+    "title": "38. COMPACT SYSTEMS",
     "type": "forever in sound",
     "year": "2020",
     "month": 10,
@@ -668,7 +668,7 @@
   },
   {
     "id": "counter-album",
-    "title": "38. LP2: COUNTER ALBUM",
+    "title": "39. LP2: COUNTER ALBUM",
     "type": "forever in sound",
     "year": "2020",
     "month": 11,
@@ -690,7 +690,7 @@
   },
   {
     "id": "sharing-source-material",
-    "title": "39. PATREON",
+    "title": "40. PATREON",
     "type": "forever in sound",
     "year": "2020",
     "section": "story",
@@ -709,7 +709,7 @@
   },
   {
     "id": "21-setups",
-    "title": "40. 21 SETUPS",
+    "title": "41. 21 SETUPS",
     "type": "forever in sound",
     "year": "2020",
     "month": 11,
@@ -725,7 +725,7 @@
   },
   {
     "id": "documenting-process",
-    "title": "41. DOCUMENTING PROCESS",
+    "title": "42. DOCUMENTING PROCESS",
     "type": "forever in sound",
     "year": "2021",
     "month": 5,
@@ -748,7 +748,7 @@
   },
   {
     "id": "modular-practice",
-    "title": "42. MODULAR PRACTICE",
+    "title": "43. MODULAR PRACTICE",
     "type": "forever in sound",
     "year": "2021",
     "month": 7,
@@ -769,7 +769,7 @@
   },
   {
     "id": "mutek",
-    "title": "43. MUTEK",
+    "title": "44. MUTEK",
     "type": "forever in sound",
     "year": "2021",
     "month": 8,
@@ -790,7 +790,7 @@
   },
   {
     "id": "laryngophone",
-    "title": "44. LARYNGOPHONE",
+    "title": "45. LARYNGOPHONE",
     "type": "forever in sound",
     "year": "2022",
     "month": 1,
@@ -812,7 +812,7 @@
   },
   {
     "id": "physical-synthesis",
-    "title": "45. PHYSICAL SYNTHESIS",
+    "title": "46. PHYSICAL SYNTHESIS",
     "type": "forever in sound",
     "year": "2022",
     "month": 2,
@@ -837,7 +837,7 @@
   },
   {
     "id": "underwater",
-    "title": "46. LP3: UNDERWATER AND REMAKES",
+    "title": "47. LP3: UNDERWATER AND REMAKES",
     "type": "forever in sound",
     "year": "2022",
     "month": 2,
@@ -855,7 +855,7 @@
   },
   {
     "id": "satosphere",
-    "title": "47. SATOSPHÈRE",
+    "title": "48. SATOSPHÈRE",
     "type": "forever in sound",
     "year": "2022",
     "month": 7,
@@ -877,7 +877,7 @@
   },
   {
     "id": "spatial-audio",
-    "title": "48. SPATIAL AUDIO",
+    "title": "49. SPATIAL AUDIO",
     "type": "forever in sound",
     "year": "2022",
     "month": 8,
@@ -894,7 +894,7 @@
   },
   {
     "id": "leaving-music",
-    "title": "49. LEAVING MUSIC",
+    "title": "50. LEAVING MUSIC",
     "type": "forever in sound",
     "year": "2022",
     "month": 11,
@@ -905,7 +905,7 @@
   },
   {
     "id": "banff-center",
-    "title": "50. BMIR 2023",
+    "title": "51. BMIR 2023",
     "type": "forever in sound",
     "year": "2023",
     "month": 1,
@@ -916,7 +916,7 @@
   },
   {
     "id": "cyclical-reamping",
-    "title": "51. LP4: A ROOM WITHIN A ROOM",
+    "title": "52. LP4: A ROOM WITHIN A ROOM",
     "type": "forever in sound",
     "year": "2023",
     "month": 2,
@@ -939,7 +939,7 @@
   },
   {
     "id": "new-york",
-    "title": "52. NEW YORK",
+    "title": "53. NEW YORK",
     "type": "forever in sound",
     "year": "2023",
     "month": 3,
@@ -956,7 +956,7 @@
   },
   {
     "id": "paris",
-    "title": "53. PARIS & CONCATENATIVE SYNTHESIS",
+    "title": "54. PARIS & CONCATENATIVE SYNTHESIS",
     "type": "forever in sound",
     "year": "2023",
     "month": 10,
@@ -977,7 +977,7 @@
   },
   {
     "id": "ima",
-    "title": "54. INTERACTIVE MEDIA ARTS",
+    "title": "55. INTERACTIVE MEDIA ARTS",
     "type": "forever in sound",
     "year": "2024",
     "month": 1,
@@ -999,7 +999,7 @@
   },
   {
     "id": "processing-space",
-    "title": "55. PROCESSING SPACE",
+    "title": "56. PROCESSING SPACE",
     "type": "forever in sound",
     "year": "2024",
     "month": 11,
@@ -1020,7 +1020,7 @@
   },
   {
     "id": "streaming",
-    "title": "56. AWAY FROM STREAMING",
+    "title": "57. AWAY FROM STREAMING",
     "type": "forever in sound",
     "year": "2025",
     "month": 1,
@@ -1032,7 +1032,7 @@
   },
   {
     "id": "cyclical-processing",
-    "title": "57. CYCLICAL PROCESSING",
+    "title": "58. CYCLICAL PROCESSING",
     "type": "forever in sound",
     "year": "2025",
     "month": 2,
@@ -1054,7 +1054,7 @@
   },
   {
     "id": "no-compromise",
-    "title": "58. NO COMPROMISE ON EXPERIENCE",
+    "title": "59. NO COMPROMISE ON EXPERIENCE",
     "type": "forever in sound",
     "year": "2025",
     "month": 4,
@@ -1075,7 +1075,7 @@
   },
   {
     "id": "daisy-seed",
-    "title": "59. DAISY SEED",
+    "title": "60. DAISY SEED",
     "type": "forever in sound",
     "year": "2025",
     "month": 6,
@@ -1098,7 +1098,7 @@
   },
   {
     "id": "av-tech",
-    "title": "60. A/V Technician",
+    "title": "61. A/V Technician",
     "type": "forever in sound",
     "year": "2025",
     "month": 10,
@@ -1126,7 +1126,7 @@
   },
   {
     "id": "wireless",
-    "title": "61. Wireless",
+    "title": "62. Wireless",
     "type": "forever in sound",
     "year": "2026",
     "month": 3,
@@ -1141,7 +1141,7 @@
   },
   {
     "id": "one-to-many",
-    "title": "62. One to Many",
+    "title": "63. One to Many",
     "type": "forever in sound",
     "year": "2026",
     "month": 10,
@@ -1157,7 +1157,7 @@
   },
   {
     "id": "third-space",
-    "title": "63. The Third Space",
+    "title": "64. The Third Space",
     "type": "forever in sound",
     "year": "2026",
     "month": 12,
