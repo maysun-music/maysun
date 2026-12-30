@@ -561,7 +561,7 @@
       }
     };
 
-    fetch('../components/nav.html')
+    const navReady = fetch('../components/nav.html')
       .then(res => res.text())
       .then(html => {
         document.body.insertAdjacentHTML('afterbegin', html);
@@ -613,17 +613,65 @@
         renderSections();
         setupJumpLatest();
 
-        if (window.location.hash) {
-          const targetEl = document.getElementById(window.location.hash.substring(1));
-          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
         renderGrid();
         setupScrollObserver();
         setupMobileChapterNavigation();
         setupKeyboardNavigation();
+        restoreInitialChapter();
         loadChapterRelations();
       });
+
+    function restoreInitialChapter() {
+      if (!window.location.hash) return;
+      let id;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch {
+        return;
+      }
+
+      const target = document.getElementById(id);
+      const chapters = [...document.querySelectorAll('#sectionsContainer > .section')];
+      const index = chapters.indexOf(target);
+      if (index < 0) return;
+
+      const previous = chapters.slice(0, index);
+      const controller = new AbortController();
+      let active = true;
+
+      function align() {
+        if (active) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+
+      // Keep the target aligned while earlier images change chapter heights.
+      const observer = new ResizeObserver(align);
+      previous.forEach(chapter => observer.observe(chapter));
+      observer.observe(document.querySelector('.content-container'));
+
+      function stop() {
+        active = false;
+        observer.disconnect();
+        controller.abort();
+      }
+
+      // Never pull the reader back once they start moving around.
+      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange']) {
+        window.addEventListener(event, stop, {
+          once: true, passive: true, signal: controller.signal
+        });
+      }
+
+      align();
+
+      const images = previous.flatMap(chapter => [...chapter.querySelectorAll('img')]);
+      const pending = images.filter(img => !img.complete).map(img => img.decode());
+      Promise.allSettled([navReady, document.fonts?.ready, ...pending]).then(() => {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          align();
+          stop();
+        }));
+      });
+    }
 
     function renderSections() {
       const container = document.getElementById('sectionsContainer');
@@ -863,13 +911,13 @@
       let ticking = false;
 
       function updateActiveChapter() {
-        const readingLine = window.scrollY + 140;
+        const readingLine = 140;
         let index = 0;
 
         for (let i = chapterElements.length - 1; i >= 0; i--) {
           if (
             chapterElements[i] &&
-            chapterElements[i].offsetTop <= readingLine
+            chapterElements[i].getBoundingClientRect().top <= readingLine
           ) {
             index = i;
             break;
