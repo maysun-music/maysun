@@ -1295,6 +1295,7 @@
   <script src="archive-relations.js"></script>
   <script>
     let allItems = [];
+    let gridItems = [];
     let biographyData = null;
     let residenciesData = [];
     let activeSection = null;
@@ -1450,7 +1451,7 @@
 
     function applyFilters() {
       const q = searchInput.value.trim().toLowerCase();
-      const filtered = allItems.filter(item => (!activeSection || item.section === activeSection) && (!q || matches(item, q)));
+      const filtered = gridItems.filter(item => (!activeSection || item.section === activeSection) && (!q || matches(item, q)));
       syncControls();
       renderItems(filtered, q);
     }
@@ -1686,11 +1687,11 @@
       const matrix = document.getElementById('mini-map');
       const yearNote = document.getElementById('mini-map-year');
       const step = 8, clusterGap = 5, bandGap = 5;
-      const rowsPerBand = Math.max(3, Math.round(Math.sqrt(allItems.length / 8)));
+      const rowsPerBand = Math.max(3, Math.round(Math.sqrt(gridItems.length / 8)));
       const groups = new Map();
 
       // Newest at top left, oldest at bottom right.
-      allItems.forEach(item => {
+      gridItems.forEach(item => {
         const year = Number(item.year);
         const label = year >= 1990 && year <= 2015
           ? '1990–2015'
@@ -1772,7 +1773,7 @@
 
     function updateMatrix(items) {
       visibleIds = new Set(items.map(item => item.id));
-      matrixIsFiltered = items.length !== allItems.length || !!searchInput.value.trim() || !!activeSection;
+      matrixIsFiltered = items.length !== gridItems.length || !!searchInput.value.trim() || !!activeSection;
       highlightMatrix(null);
     }
 
@@ -1983,6 +1984,7 @@
       residenciesData = residencies;
 
       allItems = assembleArchiveItems(diy, albums, spatial, forever, installations, process, shows);
+      gridItems = allItems.filter(item => item.section !== 'shows' || showYoutubeId(item));
       allItems.forEach(chooseSizes);
       buildSimilarityMap(allItems, similarityMap);
       buildMatrix();
