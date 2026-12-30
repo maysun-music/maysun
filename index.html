@@ -337,7 +337,7 @@
       padding-bottom: 18px;
     }
 
-    .filtered-items .grid-item-story.grid-item-text .grid-item-link {
+    .filtered-items :is(.grid-item-story, .grid-item-show).grid-item-text .grid-item-link {
       aspect-ratio: auto;
     }
 
@@ -751,10 +751,8 @@
       border-top: 1px solid var(--color-muted);
     }
 
-    .performance-notes summary {
-      padding: 12px 0;
-      cursor: pointer;
-      font-size: 14px;
+    .performance-notes {
+      padding-top: 12px;
     }
 
     #overlay-content p,
@@ -1167,7 +1165,7 @@
       }
     }
 
-    .grid-item-story.grid-item-text .grid-item-link {
+    :is(.grid-item-story, .grid-item-show).grid-item-text .grid-item-link {
       display: flex;
       flex-direction: column;
       aspect-ratio: 1 / 1;
@@ -1175,7 +1173,7 @@
       background: color-mix(in srgb, var(--color-bg) 90%, black);
     }
 
-    .grid-item-story .grid-item-excerpt {
+    :is(.grid-item-story, .grid-item-show.grid-item-text) .grid-item-excerpt {
       font-size: 12px;
       line-height: 1.5;
       display: -webkit-box;
@@ -1184,7 +1182,7 @@
       overflow: hidden;
     }
 
-    .grid-item-story.grid-item-text .grid-item-type {
+    :is(.grid-item-story, .grid-item-show).grid-item-text .grid-item-type {
       margin-top: auto;
     }
 
@@ -1195,7 +1193,7 @@
     }
 
     @media (max-width: 680px) {
-      .grid-item-story.grid-item-text .grid-item-link {
+      :is(.grid-item-story, .grid-item-show).grid-item-text .grid-item-link {
         aspect-ratio: auto;
       }
     }
@@ -1370,6 +1368,19 @@
       return /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)(?:[/?#]|$)/i.test(href || '');
     }
 
+    function isInstagramHref(href) {
+      return /^https?:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(?:p|reel|tv)\/[\w-]+(?:[/?#]|$)/i.test(href || '');
+    }
+
+    function showVideoHref(show) {
+      if (isYoutubeHref(show.youtube_url)) return show.youtube_url;
+      return showInstagramPosts(show).find(post => isInstagramHref(post.url))?.url || '';
+    }
+
+    function isVideoHref(href) {
+      return isYoutubeHref(href) || isInstagramHref(href);
+    }
+
     function isOverlayItem(item) {
       return ['albums', 'fabrication', 'resources'].includes(item.section) ||
         (item.type === 'installation' && !item.url) ||
@@ -1379,6 +1390,7 @@
     function itemHref(item) {
       if (item.section === 'story') return `forever.html#${encodeURIComponent(item.id)}`;
       if (isOverlayItem(item)) return `#item/${encodeURIComponent(item.id)}`;
+      if (item.section === 'shows') return showVideoHref(item);
       return item.url || '';
     }
 
@@ -1387,7 +1399,7 @@
       // Controlled randomness: assign widths once, rather than re-randomizing when searching.
       const r = Math.random();
       const textOnly = !imageSource(item);
-      const span = textOnly && item.section !== 'story'
+      const span = textOnly && !['story', 'shows'].includes(item.section)
         ? (r < .55 ? 4 : 5)
         : (r < .5 ? 2 : 3);
       const sizes = {
@@ -1484,7 +1496,8 @@
       const sizes = chooseSizes(item);
       el.className = 'grid-item'
         + (thumb ? '' : ' grid-item-text')
-        + (item.section === 'story' ? ' grid-item-story' : ''); el.dataset.id = item.id;
+        + (item.section === 'story' ? ' grid-item-story' : '')
+        + (item.section === 'shows' ? ' grid-item-show' : ''); el.dataset.id = item.id;
       el.style.setProperty('--span', sizes.span);
       el.style.setProperty('--span-tablet', sizes.tablet);
       el.style.setProperty('--span-mobile', sizes.mobile);
@@ -1497,7 +1510,7 @@
         link.href = href;
         if (isOverlayItem(item)) {
           link.dataset.overlay = 'item/' + item.id;
-        } else if (isYoutubeHref(href)) {
+        } else if (isVideoHref(href)) {
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
         }
@@ -1890,7 +1903,7 @@
         anchor.href = href;
         anchor.setAttribute('data-connection-id', id);
         if (isOverlayItem(record)) anchor.dataset.overlay = 'item/' + record.id;
-        else if (isYoutubeHref(href)) {
+        else if (isVideoHref(href)) {
           anchor.target = '_blank';
           anchor.rel = 'noopener noreferrer';
         }
@@ -2168,8 +2181,9 @@
                 </div>
               ` : '';
 
-              const videoLink = isYoutubeHref(s.youtube_url)
-                ? `<a href="${escapeHTML(s.youtube_url)}" target="_blank" rel="noopener noreferrer">Watch performance</a>`
+              const videoHref = isPast ? showVideoHref(s) : '';
+              const videoLink = videoHref
+                ? `<a href="${escapeHTML(videoHref)}" target="_blank" rel="noopener noreferrer">${isYoutubeHref(videoHref) ? 'Watch performance' : 'Watch excerpt'}</a>`
                 : '';
               const notesLink = hasNotes
                 ? `<a href="#item/${encodeURIComponent(itemId)}" data-overlay="item/${escapeHTML(itemId)}">Read performance notes</a>`
@@ -2265,7 +2279,7 @@
         const src = imageSource(r);
         const href = itemHref(r);
         const data = isOverlayItem(r) ? ` data-overlay="item/${escapeHTML(r.id)}"` :
-          isYoutubeHref(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+          isVideoHref(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
         return `<a class="related-link" href="${escapeHTML(href)}"${data}>
               ${src ? `<img src="${escapeHTML(src)}" alt="" loading="lazy">` : ''}
               ${escapeHTML(r.title)}<small>${escapeHTML([r.type, r.year].filter(Boolean).join(' · '))}</small>
@@ -2286,21 +2300,22 @@
       const mainImage = item.main_image ? `<img class="overlay-media article-cover" src="${escapeHTML(item.main_image)}" alt="${escapeHTML(item.title)}">` : '';
 
       if (item.section === 'shows') {
-        const video = isYoutubeHref(item.youtube_url)
-          ? linksHTML([{ url: item.youtube_url, label: 'Watch performance on YouTube ↗' }]) : '';
+        const videoHref = showVideoHref(item);
+        const videoLabel = isYoutubeHref(videoHref) ? 'Watch performance on YouTube ↗' : 'Watch excerpt on Instagram ↗';
+        const video = videoHref ? linksHTML([{ url: videoHref, label: videoLabel }]) : '';
         const coverSrc = imageSource(item);
-        const cover = coverSrc
+        const image = coverSrc
           ? `<img class="overlay-media article-cover" src="${escapeHTML(coverSrc)}" alt="${escapeHTML(item.title)}">` : '';
-        const notes = showInstagramPosts(item).map(post => {
-          const postDate = post.date && /^\d{4}-\d{2}-\d{2}$/.test(post.date)
-            ? ' · ' + new Date(post.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-          const source = /^https?:\/\/(?:www\.)?instagram\.com\//i.test(post.url || '')
+        const cover = image && videoHref
+          ? `<a href="${escapeHTML(videoHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(videoLabel)}">${image}</a>` : image;
+        const posts = showInstagramPosts(item);
+        const notes = posts.map(post => {
+          const source = isInstagramHref(post.url)
             ? linksHTML([{ url: post.url, label: 'Original Instagram post ↗' }]) : '';
-          return `<details class="performance-notes" open><summary>Performance notes</summary>
-            <div class="article-prose">${renderRichText(post.caption)}${source}</div></details>`;
+          return `<div class="performance-notes article-prose">${renderRichText(post.caption)}${source}</div>`;
         }).join('');
         content.innerHTML = `${articleHeader(item, [item.city])}
-          ${video}${cover}${notes}${relatedBlock}`;
+          ${video}${cover}${notes ? `<h3 class="overlay-section-title">Instagram caption${posts.length > 1 ? 's' : ''}</h3>${notes}` : ''}${relatedBlock}`;
         return;
       }
 
@@ -2439,7 +2454,7 @@
       if (id && !item) return;
       if (item && !isOverlayItem(item)) {
         const url = itemHref(item);
-        if (isYoutubeHref(url)) window.open(url, '_blank', 'noopener,noreferrer');
+        if (isVideoHref(url)) window.open(url, '_blank', 'noopener,noreferrer');
         else if (url) window.location.href = url;
         return;
       }
