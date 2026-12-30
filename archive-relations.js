@@ -282,6 +282,7 @@
           collaborators: show.collaborators || '',
           city: show.city || '',
           media: { youtube: youtubeId ? [youtubeId] : [] },
+          thumb: youtubeId ? '' : (show.thumb || ''),
           instagram_posts: instagramPosts,
           youtube_url: youtubeId ? show.youtube_url : '',
           url: youtubeId ? show.youtube_url : ''
