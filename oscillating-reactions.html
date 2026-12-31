@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#586e7c">
+  <meta name="description" content="Oscillating Reactions: a spatial audio work by MAYSUN that continuously tries to rebalance itself in response to its surroundings.">
+  <title>Oscillating Reactions | MAYSUN</title>
+  <link rel="icon" href="assets/images/logos/m_favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --color-bg: #586e7c;
+      --color-main: #f0f1ed;
+      --color-accent: #d1e2d8;
+      --color-line: rgba(240, 241, 237, .35);
+      --color-figure: #354853;
+      --page-padding: clamp(22px, 3.25vw, 54px);
+      --column-gap: clamp(18px, 3vw, 44px);
+      --row-gap: clamp(34px, 5vw, 72px);
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body { margin: 0; font-family: Helvetica, Arial, sans-serif; color: var(--color-main); background: var(--color-bg); }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 5px; }
+    img { max-width: 100%; display: block; }
+    [hidden] { display: none !important; }
+    .grain-overlay { position: fixed; inset: 0; background: url("assets/images/misc/grain.gif") repeat; opacity: .02; pointer-events: none; z-index: 10; mix-blend-mode: soft-light; }
+    .page { max-width: 1440px; margin: 0 auto; padding: 0 var(--page-padding) 56px; }
+    .topline { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0 14px; border-bottom: 1px solid var(--color-line); }
+    .brand { font-size: clamp(28px, 4vw, 43px); font-weight: 800; letter-spacing: -.055em; line-height: .95; text-decoration: none; }
+    .small { font: 11px/1.5 var(--mono); letter-spacing: .035em; }
+    .topline a:last-child { text-align: right; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+      column-gap: clamp(26px, 6vw, 96px);
+      row-gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+      padding: clamp(20px, 2vw, 32px) 0 30px;
+    }
+    .hero h1 { grid-column: 1 / -1; }
+    .metadata { color: var(--color-accent); text-transform: uppercase; margin: 0 0 14px; }
+    h1 { font-size: clamp(40px, 6vw, 88px); line-height: .94; font-weight: 800; letter-spacing: -.055em; margin: 0; overflow-wrap: break-word; }
+    .summary { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.52; max-width: 65ch; }
+    .summary p { margin: 0 0 1em; }
+    .summary p:last-child { margin: 0; }
+    figure { margin: 0; min-width: 0; }
+    .visual { background: var(--color-figure); width: 100%; overflow: hidden; }
+    .visual img { width: 100%; height: auto; }
+    .placeholder { min-height: 180px; aspect-ratio: 4 / 3; display: grid; align-content: center; justify-items: center; text-align: center; padding: 18px; color: var(--color-accent); }
+    .hero-visual { width: 100%; margin: 0; }
+    .hero-visual .placeholder { aspect-ratio: 16 / 9; }
+    figcaption { margin: 10px 0 0; font: 11px/1.5 var(--mono); }
+    figcaption span { display: block; margin-top: 4px; font: 14px/1.45 Helvetica, Arial, sans-serif; }
+    .section { margin-top: var(--row-gap); padding-top: 18px; border-top: 1px solid var(--color-line); }
+    .section h2 { margin: 0 0 18px; text-transform: uppercase; font: 11px/1.5 var(--mono); letter-spacing: .05em; font-weight: 600; }
+    .sequence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; align-items: start; }
+    .sequence .placeholder { aspect-ratio: 16 / 9; }
+    .diagram-layout {
+      display: grid;
+      grid-template-columns: minmax(125px, .20fr) minmax(0, 1fr);
+      gap: var(--column-gap);
+      align-items: start;
+    }
+    .diagram-sidebar { min-width: 0; }
+    .diagram-sidebar .section-intro { max-width: 30ch; }
+    .legend { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 0; margin: 0; list-style: none; }
+    .legend-title { margin: 0 0 12px; text-transform: uppercase; color: var(--color-accent); }
+    .future-extension .visual { max-width: 940px; }
+    .future-extension .section-intro { max-width: 68ch; }
+    .legend li { display: flex; align-items: center; gap: 9px; font: 12px/1.4 var(--mono); }
+    .legend img { width: 32px; height: 32px; object-fit: contain; flex: 0 0 32px; }
+    .legend li:last-child img { width: 48px; height: 32px; flex-basis: 48px; }
+    .section-intro { font-size: 15px; line-height: 1.5; max-width: 65ch; margin: 0 0 20px; }
+    .description-grid { display: grid; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: var(--column-gap); }
+    .description-grid h2 { margin: 3px 0 0; }
+    .text { max-width: 76ch; font-size: 16px; line-height: 1.65; }
+    .text p { margin: 0 0 1.1em; }
+    .text p:last-child { margin-bottom: 0; }
+    .references { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .reference { text-decoration: none; display: block; }
+    .reference .visual { aspect-ratio: 16 / 10; display: grid; place-items: center; }
+    .reference .visual img { width: 100%; height: 100%; object-fit: cover; }
+    .reference .placeholder { min-height: 0; height: 100%; }
+    .reference h3 { margin: 10px 0 4px; font-size: 16px; font-weight: 600; }
+    .reference p { margin: 0; font-size: 14px; line-height: 1.45; }
+    .reference:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+    .footer { margin-top: var(--row-gap); border-top: 1px solid var(--color-line); padding-top: 16px; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .hero, .description-grid { grid-template-columns: 1fr; }
+      .hero { gap: 24px; padding-bottom: 24px; }
+      .sequence { grid-template-columns: 1fr; gap: 25px; }
+      .diagram-layout { grid-template-columns: 1fr; gap: 20px; }
+      .diagram-sidebar .section-intro { max-width: 65ch; }
+      .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .references { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+      .description-grid h2 { margin-bottom: 0; }
+      .reference h3 { font-size: 14px; }
+      .reference p { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <main class="page">
+    <header class="topline">
+      <a class="brand" href="index.html">MAYSUN</a>
+      <a class="small" href="index.html">← ARCHIVE</a>
+    </header>
+
+    <section class="hero" aria-labelledby="project-title">
+      <h1 id="project-title">OSCILLATING REACTIONS</h1>
+      <!-- Visuals: export the indicated SVG files into assets/images/parasitical/.
+         Each placeholder is automatically replaced by the actual image when present.
+         All diagrams depict a conceptual space; not a confirmed venue plan. -->
+      <figure class="hero-visual">
+        <div class="visual">
+          <img src="assets/images/parasitical/01_spatial_plan.svg" alt="Conceptual architectural plan showing the spatial speaker array, surrounding rooms and circulation spaces." onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <div class="placeholder small" hidden>01 / SPATIAL PLAN</div>
+        </div>
+        <figcaption>Room (Fictional layout)</figcaption>
+      </figure>
+      <div class="summary">
+        <p>A spatial audio work between performance, sound installation and interactive media art that continuously shifts and tries to rebalance itself.</p>
+        <p>Microphones positioned within and outside the room capture surroundng sounds, building activity and visitors’ movements. These sounds are reinjected into the spatial system and destabilize the environment, creating cyclical physical paths of processing. Those sounds can leak through door paths, halls, and other rooms and create a feedback loop of processing. As activity subsides, the environment gradually settles again.</p>
+        <p>Visitors can deliberately affect the installation or disturb it by simply being there. As people become aware of their impact on the sound environment, their behavior may change. The work also draws attention to existing sounds and activities.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="behavior">
+      <h2 id="behavior">Phase 1 / Composition of behavior (Focus of this residency)</h2>
+      <p class="section-intro">Four layers of the environment. (These diagrams are conceptual, not a measured acoustic simulation.)</p>
+      <div class="diagram-layout">
+      <aside class="diagram-sidebar" aria-label="Diagram legend">
+        <p class="legend-title small">Legend</p>
+        <ul class="legend">
+          <li><img src="assets/images/parasitical/legend_speaker.svg" alt="">Speakers</li>
+          <li><img src="assets/images/parasitical/legend_mic.svg" alt="">Microphone</li>
+          <li><img src="assets/images/parasitical/legend_person.svg" alt="">Person</li>
+          <li><img src="assets/images/parasitical/legend_sound.svg" alt="">Sound</li>
+        </ul>
+      </aside>
+      <div class="sequence">
+        <figure>
+          <div class="visual">
+            <img src="assets/images/parasitical/02_installation_sound.svg" alt="Blue clouds represent the sound produced by the spatial installation, spreading through the room and beyond its doorway." onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <div class="placeholder small" hidden>01 / INSTALLATION SOUND</div>
+          </div>
+          <figcaption>01 / Initial state <span>The installation produces subtle spatial sound environment. Sound can very lightly leak into adjacent spaces.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="visual">
+            <img src="assets/images/parasitical/03_capture.svg" alt="Yellow microphone points and captured sounds entering the spatial sound environment." onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <div class="placeholder small" hidden>02 / CAPTURE</div>
+          </div>
+          <figcaption>02 / Existing building activity <span>Microphones capture sounds from the surrounding spaces. These sounds are processed and distributed through the installation.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="visual">
+            <img src="assets/images/parasitical/04_human_activity.svg" alt="Pink people and pink sound clouds are introduced in the spatial room and surrounding spaces." onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <div class="placeholder small" hidden>03 / HUMAN ACTIVITY</div>
+          </div>
+          <figcaption>03 / Human activity <span>People introduce voices, footsteps and other sounds simply by being present. Some of these sounds are picked up by the microphones which start to shift the sound within the spatial structure.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="visual">
+            <img src="assets/images/parasitical/05_recirculation.svg" alt="Sound from the installation and its surroundings mixes, spreads through the rooms and reaches capture points again." onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <div class="placeholder small" hidden>04 / RECIRCULATION</div>
+          </div>
+          <figcaption>04 / Cyclical <span>The redistributed sound leaks back into the building. Some of it is recaptured, processed and redistributed again. The cycle continues.</span></figcaption>
+        </figure>
+      </div>
+      </div>
+    </section>
+
+    <section class="section description-grid" aria-labelledby="description">
+      <h2 id="description">Project description</h2>
+      <div class="text">
+        <p>I would like to create a spatial sound environment that continuously shifts in response to existing activities taking place within and around it.</p>
+        <p>Microphones positioned outside the spatial room capture sounds from other parts of the building, such as hallways, entrances, adjacent rooms and potentially the street. These sounds are transformed and redistributed within the soundscape, making visitors aware of activities taking place beyond their immediate surroundings.</p>
+        <p>Microphones within the room recapture the resulting sound along with the voices, footsteps and movements of visitors. Sound travels through different physical and digital processing paths, creating successive transformations of itself. The acoustics of the room and building are also part of the composition.</p>
+        <p>Subtle prerecorded tracks would establish a calm baseline and help the sound environment regain stability. Activity within the building and outside it introduces disturbances of varying intensity. These sounds can temporarily overtake the installation. As people become quieter or leave and activity in the surrounding spaces subsides, the processed sound gradually recedes and the installation returns toward its initial state. The sound environment oscillates between these periods of relative stability and disturbance.</p>
+        <p>Visitors affect the sound environment simply by being present, but can also deliberately influence it through their movements, voices and other bodily sounds. I am interested in how people's behavior may change once they realize their presence affects the environment. Some might become hesitant to move or speak, while others might find enjoyment in disturbing the space and exploring its reactions. These changes in behavior also affect the sound environment, contributing to further cycles of disturbance and stabilization.</p>
+        <p>My practice has gradually evolved toward composing structures for sound rather than composing with predetermined sounds. Through years of spatial audio performances, custom instrument development and cyclical processing, I have developed ways of integrating the physical environment into my compositions. My parallel work as an audio engineer has also exposed me to distributed audio systems and the infrastructure connecting different spaces within buildings.</p>
+        <p>The installation would draw on my instruments, CYCL V1 and V2, alongside an array of microphones and audio processing systems within the available speaker structure.</p>
+        <p>During development, I would like to focus on composing the behavior of this environment: how it responds to disturbances, how it attempts to regain balance, and how these processes are experienced from different listening positions. Access to a dedicated space would allow me to develop these relationships over an extended period and observe how they change with human activity.</p>
+        <p>The work could be experienced as an autonomous installation or activated through live performance, with or without deliberate audience participation.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="context">
+      <h2 id="context">Related work</h2>
+      <div class="references">
+        <a class="reference" href="https://youtu.be/8a3jxVg6PbM" target="_blank" rel="noopener noreferrer">
+          <div class="visual">
+            <img src="https://i.ytimg.com/vi/8a3jxVg6PbM/hqdefault.jpg" alt="NYU Silver Center performance video thumbnail" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <div class="placeholder small" hidden>NYU SILVER CENTER</div>
+          </div>
+          <h3>NYU Silver Center ↗</h3>
+          <p>2026 / Live sound processing in an eight-speaker circular structure.</p>
+        </a>
+        <a class="reference" href="cycl.html">
+          <div class="visual">
+            <img src="assets/images/diy_devices/cycl/main_synth_1600w.jpg" alt="CYCL V1 instrument" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <div class="placeholder small" hidden>CYCL V1</div>
+          </div>
+          <h3>CYCL V1 ↗</h3>
+          <p>Custom instrument for real-time sound processing.</p>
+        </a>
+        <a class="reference" href="cycl_v2.html">
+          <div class="visual">
+            <img src="assets/images/diy_devices/cyclv2/main_cycl_v2_1600w.jpg" alt="CYCL V2 instrument in development" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <div class="placeholder small" hidden>CYCL V2</div>
+          </div>
+          <h3>CYCL V2 ↗</h3>
+          <p>Instrument in development / Granular synthesis and environmental sound processing.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section future-extension" aria-labelledby="extension">
+      <h2 id="extension">Step 2 / Future development (outside this residency application)</h2>
+      <p class="section-intro">The residency would focus on the first step: capturing sound from surrounding areas and redistributing it within the spatial room. A later extension would introduce additional speakers, outside of the spatial structure, into other spaces in the building, creating further paths of sound distribution and recapture. A bigger reach to the spatial work.</p>
+      <div class="diagram-layout">
+      <aside class="diagram-sidebar" aria-label="Diagram legend">
+        <p class="legend-title small">Legend</p>
+        <ul class="legend">
+          <li><img src="assets/images/parasitical/legend_speaker.svg" alt="">Speakers</li>
+          <li><img src="assets/images/parasitical/legend_speaker2.svg" alt="">Added speakers</li>
+          <li><img src="assets/images/parasitical/legend_mic.svg" alt="">Microphone</li>
+          <li><img src="assets/images/parasitical/legend_person.svg" alt="">Person</li>
+          <li><img src="assets/images/parasitical/legend_sound.svg" alt="">Sound</li>
+        </ul>
+      </aside>
+      <figure>
+        <div class="visual">
+          <img src="assets/images/parasitical/06_multioutput.svg" alt="Additional small speakers in adjacent spaces extend the installation's sound distribution and create new paths of acoustic recapture." onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <div class="placeholder small" hidden>06 / DISTRIBUTED SOUND</div>
+        </div>
+        <figcaption>05 / Distributed sound <span>Where access permits, small speakers can redistribute processed sound into surrounding spaces. Microphones recapture this sound alongside local activity, creating additional paths of cyclical processing.</span></figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <footer class="footer small">
+      <a href="index.html">MAYSUN / Archive</a>
+      <a href="https://etiennemason.com/portfolio.html#multi-room-audio" target="_blank" rel="noopener noreferrer">Etienne Mason / Distributed audio system portfolio ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
