@@ -1984,7 +1984,7 @@
       residenciesData = residencies;
       configureArchiveTags(archiveTagConfig);
 
-      allItems = assembleArchiveItems(diy, albums, spatial, forever, installations, process, shows);
+      allItems = assembleArchiveItems(diy, albums, spatial, numberChapters(forever), installations, process, shows);
       gridItems = allItems.filter(item => item.section !== 'shows' || showYoutubeId(item));
       allItems.forEach(chooseSizes);
       buildSimilarityMap(allItems, similarityMap);

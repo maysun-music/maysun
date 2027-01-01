@@ -1,3 +1,10 @@
+function numberChapters(chapters) {
+  return chapters.map((chapter, index) => ({
+    ...chapter,
+    title: `${String(index + 1).padStart(2, '0')}. ${chapter.title.replace(/^\d+\.\s*/, '')}`
+  }));
+}
+
 // Shared archive vocabulary, archive item assembly, and relationship scoring.
     // Shared archive vocabulary is loaded once from data/archive_tags.json.
     let archiveTagSet = new Set();

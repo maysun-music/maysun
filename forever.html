@@ -609,7 +609,7 @@
     fetch('../data/forever.json')
       .then(res => res.json())
       .then(data => {
-        sections = data;
+        sections = numberChapters(data);
         renderSections();
         setupJumpLatest();
 

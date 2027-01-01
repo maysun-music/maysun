@@ -1,7 +1,7 @@
 [
   {
     "id": "introduction",
-    "title": "01. INTRODUCTION",
+    "title": "INTRODUCTION",
     "type": "forever in sound",
     "year": "1990",
     "month": 4,
@@ -12,21 +12,21 @@
   },
   {
     "id": "early-years",
-    "title": "02. EARLY YEARS",
+    "title": "EARLY YEARS",
     "type": "forever in sound",
     "year": "2000",
     "month": 1,
     "section": "story",
     "url": "forever.html#early-years",
-    "main_image": "assets/images/forever_pics/02_drums.jpg",
+    "main_image": "assets/images/forever_pics/early-years.jpg",
     "description": "There are videos of me banging on pots and pans at age 2, but it is around age 8 that I started asking for a drum set. I felt a special connection to the instrument after a college jazz band performed at my school, and I could feel the bass drum in my chest. I thought this was a calling from the instrument itself that only I could hear. Two years later, my parents gifted me a snare, a hi-hat, and a cardboard box, which my father rigged with a bass drum pedal. \nWe had a family computer in the room next to the play area, and when I was 12, my parents let me run an audio extension cable so the cheap Logitech computer mic could reach the ceiling above the drums. This became my first recording setup, where I would layer drums over electric piano using Audacity. \nI wasn't drawn to any specific style of music, but I knew I loved the feeling of sound. The music that filled my household was mostly '70s funk and the soundtracks from our weekly movie rentals. I was especially drawn to cinematic scores and later realized that many of them were composed by Philip Glass.",
     "media": {
-      "image": "assets/images/forever_pics/02_drums.jpg"
+      "image": "assets/images/forever_pics/early-years.jpg"
     }
   },
   {
     "id": "insomnia-learning",
-    "title": "03. INSOMNIA LEARNING",
+    "title": "INSOMNIA LEARNING",
     "type": "forever in sound",
     "year": "2003",
     "month": 1,
@@ -41,7 +41,7 @@
   },
   {
     "id": "architect",
-    "title": "04. ARCHITECT",
+    "title": "ARCHITECT",
     "type": "forever in sound",
     "year": "2004",
     "section": "story",
@@ -51,7 +51,7 @@
   },
   {
     "id": "composition-recording",
-    "title": "04. COMPOSITION, RECORDING & VIDEOS",
+    "title": "COMPOSITION, RECORDING & VIDEOS",
     "type": "forever in sound",
     "year": "2006",
     "month": 1,
@@ -67,7 +67,7 @@
   },
   {
     "id": "school",
-    "title": "05. SCHOOL",
+    "title": "SCHOOL",
     "type": "forever in sound",
     "year": "2007",
     "month": 9,
@@ -78,21 +78,21 @@
   },
   {
     "id": "patio-door",
-    "title": "06. FACTORY WORK & AUDITIONS",
+    "title": "FACTORY WORK & AUDITIONS",
     "type": "forever in sound",
     "year": "2011",
     "month": 5,
     "section": "story",
     "url": "forever.html#patio-door",
-    "main_image": "assets/images/forever_pics/06_factory.jpg",
+    "main_image": "assets/images/forever_pics/patio-door.jpg",
     "description": "Near the end of my CEGEP program, I applied to two universities. I was rejected from the one I wanted to attend and accepted at the other. I decided to take a sabbatical year to save money and re-audition. \nI returned to the patio door factory where I had worked summers, now as a full-time employee. I took every overtime shift I could. Two extra hours in the morning, two at night, and some weekends. I treated the job like an learning an instrument, trying to optimize every motion. I became very fast. Eventually, overtime turned from optional to expected. \nThe work damaged my hands. I started getting electric shocks from hammering cheap plastic parts around glass. Turning round doorknobs or tying my shoes made my hands spasm. I was also gigging at night, and gripping sticks became increasingly difficult. \nThe factory usually laid off workers for the winter, starting with those who asked. I asked. But every week, they said “just a few more days,” again and again. My hands were getting worse, and I started to fear that the job I took to support my music would end up costing me exactly that. One night, ready to quit, I asked again to be cut. They said, “We’re keeping you all winter.” I felt the anger rise in my body, until they added, “Just kidding. You can go.” \nI got really sick right after, having pushed my body too far. My hands needed time to heal. I couldn’t properly prepare for the audition, but my attitude certainly changed. \nThe year before, I had played like what I thought the jury wanted to hear. This time, I played like my full self and was accepted. I think that assertive energy came from not wanting to ever go back to that patio door place.",
     "media": {
-      "image": "assets/images/forever_pics/06_factory.jpg"
+      "image": "assets/images/forever_pics/patio-door.jpg"
     }
   },
   {
     "id": "after-school",
-    "title": "07. AFTER SCHOOL",
+    "title": "AFTER SCHOOL",
     "type": "forever in sound",
     "year": "2012",
     "month": 9,
@@ -108,7 +108,7 @@
   },
   {
     "id": "jazz-indie",
-    "title": "08. FROM JAZZ TO INDIE",
+    "title": "FROM JAZZ TO INDIE",
     "type": "forever in sound",
     "year": "2012",
     "month": 9,
@@ -125,7 +125,7 @@
   },
   {
     "id": "drum-cart",
-    "title": "09. WHEELS",
+    "title": "WHEELS",
     "type": "forever in sound",
     "year": "2012",
     "section": "story",
@@ -133,18 +133,18 @@
       "drums"
     ],
     "url": "forever.html#drum-cart",
-    "main_image": "assets/images/forever_pics/09_cart01.jpg",
+    "main_image": "assets/images/forever_pics/drum-cart_01.jpg",
     "description": "As I started playing more and more shows in Montreal, I realized how complicated it was to get around with drums. I had given up my car as it was inconvenient in the city, and was relying on taxis to get around. Venues didn't always tell you where to load in. A taxi could drop me off at the front door only for me to be told later to enter through the back. I'd have to move seven or eight bags a few feet at a time until everything made it around the building.\n\nThe Rock N Roller R2 became my car. I added ratchet straps to keep everything in place and started taking my drums on buses and the subway. A recurring issue with cabs was that drivers would get furious when I asked to load my drums into the trunk. They would demand extra cash to compensate for the load, or damage my equipment by angrily throwing it onto the street once we reached the destination. (This became easier when Uber appeared years later.). I would sometimes walk for up to an hour in the snow to get to a gig and save on taxi fees.\n\nI made a point of not losing money before even playing a show. It was particularly frustrating to come home with less money than I had when I left, which happened often, while the other musicians could simply take the bus. The cart was my way of continuing to play these shows while losing less money. In hindsight, I probably shouldn't have been playing some of these shows at all.\n\nI remember pushing the cart up hills, sliding down slopes, getting stuck in snowbanks and walking in the rain with trash bags over my cases. I was particularly rough with my drums, but somehow I justified it all for the greater good of music.",
     "media": {
       "images": [
-        "assets/images/forever_pics/09_cart01.jpg",
-        "assets/images/forever_pics/09_cart02.jpg"
+        "assets/images/forever_pics/drum-cart_01.jpg",
+        "assets/images/forever_pics/drum-cart_02.jpg"
       ]
     }
   },
   {
     "id": "creative-limitations",
-    "title": "10. CREATIVE LIMITATIONS",
+    "title": "CREATIVE LIMITATIONS",
     "type": "forever in sound",
     "year": "2014",
     "month": 1,
@@ -161,7 +161,7 @@
   },
   {
     "id": "turning-point",
-    "title": "11. TURNING POINT",
+    "title": "TURNING POINT",
     "type": "forever in sound",
     "year": "2015",
     "month": 4,
@@ -172,7 +172,7 @@
   },
   {
     "id": "live-setup",
-    "title": "12. LIVE SETUP",
+    "title": "LIVE SETUP",
     "type": "forever in sound",
     "year": "2015",
     "section": "story",
@@ -192,7 +192,7 @@
   },
   {
     "id": "ep1",
-    "title": "13. EP1: TAPE DEGRADATION",
+    "title": "EP1: TAPE DEGRADATION",
     "type": "forever in sound",
     "year": "2016",
     "month": 2,
@@ -211,7 +211,7 @@
   },
   {
     "id": "ep2",
-    "title": "14. EP2: EMBEDDING SPACE",
+    "title": "EP2: EMBEDDING SPACE",
     "type": "forever in sound",
     "year": "2016",
     "month": 5,
@@ -230,7 +230,7 @@
   },
   {
     "id": "more-live",
-    "title": "15. MORE LIVE SESSIONS",
+    "title": "MORE LIVE SESSIONS",
     "type": "forever in sound",
     "year": "2016",
     "month": 7,
@@ -246,7 +246,7 @@
   },
   {
     "id": "portability",
-    "title": "16. PORTABILITY",
+    "title": "PORTABILITY",
     "type": "forever in sound",
     "year": "2016",
     "month": 11,
@@ -262,7 +262,7 @@
   },
   {
     "id": "ep3",
-    "title": "17. EP3: CONTINUOUS SOUND",
+    "title": "EP3: CONTINUOUS SOUND",
     "type": "forever in sound",
     "year": "2017",
     "month": 4,
@@ -281,7 +281,7 @@
   },
   {
     "id": "another-session",
-    "title": "18. ANOTHER LIVE SESSION",
+    "title": "ANOTHER LIVE SESSION",
     "type": "forever in sound",
     "year": "2017",
     "month": 5,
@@ -297,7 +297,7 @@
   },
   {
     "id": "drum-festival",
-    "title": "19. DRUM FESTIVAL",
+    "title": "DRUM FESTIVAL",
     "type": "forever in sound",
     "year": "2017",
     "month": 7,
@@ -313,7 +313,7 @@
   },
   {
     "id": "night-improvs",
-    "title": "20. NIGHT IMPROVS",
+    "title": "NIGHT IMPROVS",
     "type": "forever in sound",
     "year": "2017",
     "month": 9,
@@ -335,7 +335,7 @@
   },
   {
     "id": "repetition",
-    "title": "21. LEANING INTO REPETITION",
+    "title": "LEANING INTO REPETITION",
     "type": "forever in sound",
     "year": "2017",
     "month": 11,
@@ -351,7 +351,7 @@
   },
   {
     "id": "building-audience",
-    "title": "22. BUILDING AN AUDIENCE",
+    "title": "BUILDING AN AUDIENCE",
     "type": "forever in sound",
     "year": "2018",
     "month": 1,
@@ -371,7 +371,7 @@
   },
   {
     "id": "structure",
-    "title": "23. STRUCTURE",
+    "title": "STRUCTURE",
     "type": "forever in sound",
     "year": "2018",
     "month": 2,
@@ -387,7 +387,7 @@
   },
   {
     "id": "refining-setup",
-    "title": "24. REFINING MY SETUP",
+    "title": "REFINING MY SETUP",
     "type": "forever in sound",
     "year": "2018",
     "month": 4,
@@ -409,7 +409,7 @@
   },
   {
     "id": "sensory-percussion",
-    "title": "25. SENSORY PERCUSSION & MODULAR SYNTH",
+    "title": "SENSORY PERCUSSION & MODULAR SYNTH",
     "type": "forever in sound",
     "year": "2018",
     "month": 6,
@@ -434,7 +434,7 @@
   },
   {
     "id": "365",
-    "title": "26. 365 VIDEOS",
+    "title": "365 VIDEOS",
     "type": "forever in sound",
     "year": "2018",
     "month": 9,
@@ -450,7 +450,7 @@
   },
   {
     "id": "tape-cassette",
-    "title": "27. TAPE CASSETTE",
+    "title": "TAPE CASSETTE",
     "type": "forever in sound",
     "year": "2019",
     "month": 1,
@@ -472,7 +472,7 @@
   },
   {
     "id": "no-drums",
-    "title": "28. NO DRUMS",
+    "title": "NO DRUMS",
     "type": "forever in sound",
     "year": "2019",
     "month": 2,
@@ -493,7 +493,7 @@
   },
   {
     "id": "end-of-chain",
-    "title": "29. END OF CHAIN PROCESSING",
+    "title": "END OF CHAIN PROCESSING",
     "type": "forever in sound",
     "year": "2019",
     "month": 4,
@@ -513,7 +513,7 @@
   },
   {
     "id": "stereo-width",
-    "title": "30. 5$ SPATIAL AUDIO",
+    "title": "5$ SPATIAL AUDIO",
     "type": "forever in sound",
     "year": "2019",
     "section": "story",
@@ -533,7 +533,7 @@
   },
   {
     "id": "live-shows",
-    "title": "31. LIVE SHOWS",
+    "title": "LIVE SHOWS",
     "type": "forever in sound",
     "year": "2019",
     "month": 5,
@@ -553,7 +553,7 @@
   },
   {
     "id": "recording-space",
-    "title": "32. RECORDING SPACE",
+    "title": "RECORDING SPACE",
     "type": "forever in sound",
     "year": "2019",
     "month": 6,
@@ -570,7 +570,7 @@
   },
   {
     "id": "no-tour",
-    "title": "33. NO TOUR",
+    "title": "NO TOUR",
     "type": "forever in sound",
     "year": "2019",
     "month": 12,
@@ -581,7 +581,7 @@
   },
   {
     "id": "steel-cymbals",
-    "title": "34. STEEL CYMBALS",
+    "title": "STEEL CYMBALS",
     "type": "forever in sound",
     "year": "2020",
     "month": 1,
@@ -603,7 +603,7 @@
   },
   {
     "id": "500",
-    "title": "35. 500 VIDEOS",
+    "title": "500 VIDEOS",
     "type": "forever in sound",
     "year": "2020",
     "month": 4,
@@ -621,7 +621,7 @@
   },
   {
     "id": "album-01",
-    "title": "36. LP1: SPACE AS AN INSTRUMENT",
+    "title": "LP1: SPACE AS AN INSTRUMENT",
     "type": "forever in sound",
     "year": "2020",
     "month": 9,
@@ -641,7 +641,7 @@
   },
   {
     "id": "leaving-loft",
-    "title": "37. LEAVING THE LOFT",
+    "title": "LEAVING THE LOFT",
     "type": "forever in sound",
     "year": "2020",
     "month": 6,
@@ -657,7 +657,7 @@
   },
   {
     "id": "compact-systems",
-    "title": "38. COMPACT SYSTEMS",
+    "title": "COMPACT SYSTEMS",
     "type": "forever in sound",
     "year": "2020",
     "month": 10,
@@ -678,7 +678,7 @@
   },
   {
     "id": "counter-album",
-    "title": "39. LP2: COUNTER ALBUM",
+    "title": "LP2: COUNTER ALBUM",
     "type": "forever in sound",
     "year": "2020",
     "month": 11,
@@ -700,7 +700,7 @@
   },
   {
     "id": "sharing-source-material",
-    "title": "40. PATREON",
+    "title": "PATREON",
     "type": "forever in sound",
     "year": "2020",
     "section": "story",
@@ -710,7 +710,7 @@
       "sound-design"
     ],
     "url": "forever.html#sharing-source-material",
-    "main_image": "assets/images/forever_pics/40_patreon.jpg",
+    "main_image": "assets/images/forever_pics/sharing-source-material.jpg",
     "description": "At this time, I started experimenting with Patreon again, trying to create a way to share stems and sounds from my albums and videos (and make passive income as a musician). I even offered the possibility of recording drum tracks for people remotely, every month. I was hoping to reach a community of people creating music during that isolated time. While I did gain a small number of subscribers, I started feeling guilty about not releasing enough material, and I also did not want to create specifically for that platform. Knowing people were still paying every month added pressure, and I eventually closed that page.\n\nYears before, in 2018, I had quietly started a Bandcamp page where I would upload samples I created for myself for anyone to use for free. I was mainly making these for Sensory Percussion, the SPD-SX or modular synth samplers. Rather than polished, ready-to-play sample packs, these were more raw and made to be source material for manipulation and experimentation.\n\nI've continued doing this through the years, uploading new material every so often. Even without promoting the page, this has been more successful than my Patreon.",
     "media": {
       "bandcamp": "https://maysunsamples.bandcamp.com/",
@@ -719,7 +719,7 @@
   },
   {
     "id": "21-setups",
-    "title": "41. 21 SETUPS",
+    "title": "21 SETUPS",
     "type": "forever in sound",
     "year": "2020",
     "month": 11,
@@ -735,7 +735,7 @@
   },
   {
     "id": "documenting-process",
-    "title": "42. DOCUMENTING PROCESS",
+    "title": "DOCUMENTING PROCESS",
     "type": "forever in sound",
     "year": "2021",
     "month": 5,
@@ -758,7 +758,7 @@
   },
   {
     "id": "modular-practice",
-    "title": "43. MODULAR PRACTICE",
+    "title": "MODULAR PRACTICE",
     "type": "forever in sound",
     "year": "2021",
     "month": 7,
@@ -779,7 +779,7 @@
   },
   {
     "id": "mutek",
-    "title": "44. MUTEK",
+    "title": "MUTEK",
     "type": "forever in sound",
     "year": "2021",
     "month": 8,
@@ -800,7 +800,7 @@
   },
   {
     "id": "laryngophone",
-    "title": "45. LARYNGOPHONE",
+    "title": "LARYNGOPHONE",
     "type": "forever in sound",
     "year": "2022",
     "month": 1,
@@ -822,7 +822,7 @@
   },
   {
     "id": "physical-synthesis",
-    "title": "46. PHYSICAL SYNTHESIS",
+    "title": "PHYSICAL SYNTHESIS",
     "type": "forever in sound",
     "year": "2022",
     "month": 2,
@@ -847,7 +847,7 @@
   },
   {
     "id": "underwater",
-    "title": "47. LP3: UNDERWATER AND REMAKES",
+    "title": "LP3: UNDERWATER AND REMAKES",
     "type": "forever in sound",
     "year": "2022",
     "month": 2,
@@ -865,7 +865,7 @@
   },
   {
     "id": "satosphere",
-    "title": "48. SATOSPHÈRE",
+    "title": "SATOSPHÈRE",
     "type": "forever in sound",
     "year": "2022",
     "month": 7,
@@ -887,7 +887,7 @@
   },
   {
     "id": "spatial-audio",
-    "title": "49. SPATIAL AUDIO",
+    "title": "SPATIAL AUDIO",
     "type": "forever in sound",
     "year": "2022",
     "month": 8,
@@ -904,7 +904,7 @@
   },
   {
     "id": "leaving-music",
-    "title": "50. LEAVING MUSIC",
+    "title": "LEAVING MUSIC",
     "type": "forever in sound",
     "year": "2022",
     "month": 11,
@@ -915,7 +915,7 @@
   },
   {
     "id": "banff-center",
-    "title": "51. BMIR 2023",
+    "title": "BMIR 2023",
     "type": "forever in sound",
     "year": "2023",
     "month": 1,
@@ -926,7 +926,7 @@
   },
   {
     "id": "cyclical-reamping",
-    "title": "52. LP4: A ROOM WITHIN A ROOM",
+    "title": "LP4: A ROOM WITHIN A ROOM",
     "type": "forever in sound",
     "year": "2023",
     "month": 2,
@@ -949,7 +949,7 @@
   },
   {
     "id": "new-york",
-    "title": "53. NEW YORK",
+    "title": "NEW YORK",
     "type": "forever in sound",
     "year": "2023",
     "month": 3,
@@ -966,7 +966,7 @@
   },
   {
     "id": "paris",
-    "title": "54. PARIS & CONCATENATIVE SYNTHESIS",
+    "title": "PARIS & CONCATENATIVE SYNTHESIS",
     "type": "forever in sound",
     "year": "2023",
     "month": 10,
@@ -987,7 +987,7 @@
   },
   {
     "id": "ima",
-    "title": "55. INTERACTIVE MEDIA ARTS",
+    "title": "INTERACTIVE MEDIA ARTS",
     "type": "forever in sound",
     "year": "2024",
     "month": 1,
@@ -1009,7 +1009,7 @@
   },
   {
     "id": "processing-space",
-    "title": "56. PROCESSING SPACE",
+    "title": "PROCESSING SPACE",
     "type": "forever in sound",
     "year": "2024",
     "month": 11,
@@ -1030,7 +1030,7 @@
   },
   {
     "id": "streaming",
-    "title": "57. AWAY FROM STREAMING",
+    "title": "AWAY FROM STREAMING",
     "type": "forever in sound",
     "year": "2025",
     "month": 1,
@@ -1042,7 +1042,7 @@
   },
   {
     "id": "cyclical-processing",
-    "title": "58. CYCLICAL PROCESSING",
+    "title": "CYCLICAL PROCESSING",
     "type": "forever in sound",
     "year": "2025",
     "month": 2,
@@ -1064,7 +1064,7 @@
   },
   {
     "id": "no-compromise",
-    "title": "59. NO COMPROMISE ON EXPERIENCE",
+    "title": "NO COMPROMISE ON EXPERIENCE",
     "type": "forever in sound",
     "year": "2025",
     "month": 4,
@@ -1085,7 +1085,7 @@
   },
   {
     "id": "daisy-seed",
-    "title": "60. DAISY SEED",
+    "title": "DAISY SEED",
     "type": "forever in sound",
     "year": "2025",
     "month": 6,
@@ -1108,7 +1108,7 @@
   },
   {
     "id": "av-tech",
-    "title": "61. A/V Technician",
+    "title": "A/V Technician",
     "type": "forever in sound",
     "year": "2025",
     "month": 10,
@@ -1126,17 +1126,17 @@
     "main_image": null,
     "media": {
       "images": [
-        "assets/images/forever_pics/61_av01.jpg",
-        "assets/images/forever_pics/61_av04.jpg",
-        "assets/images/forever_pics/61_av05.jpg",
-        "assets/images/forever_pics/61_av06.jpg"
+        "assets/images/forever_pics/av-tech_01.jpg",
+        "assets/images/forever_pics/av-tech_02.jpg",
+        "assets/images/forever_pics/av-tech_03.jpg",
+        "assets/images/forever_pics/av-tech_04.jpg"
       ]
     },
     "description": "Adapting to life in NYC, AV technician work seemed like a natural fit. To improve my chances, I went through several online certifications. Working through those allowed me to learn specific equipment in detail. I was surprised to discover beamforming technology, customizable DSP processing similar to DAWs and MAXmsp, distributed speaker systems, modular patch points, and microphones with adjustable and pickup zones. All this to make conference calls and meetings seamless for the client.\n\nI started wondering what happens to this equipment once companies change systems. Does it get thrown out? Sit in storage? I had been very lucky with New York trash finds.\n\nA set of Xilica Solaro units appeared on Facebook Marketplace for $175, walking distance from where I lived, both loaded with Dante cards. Twelve analog inputs and twelve analog outputs total. These were used to route sound in a coffee shop that closed down. In music-marketed equipment, this alone would cost well over $1200. Searching further online, it seemed like almost nobody was buying second hand corporate AV gear. Musicians didn't seem to look for these, possibly because of the connector types or the more obscure company names, making Dante-enabled systems surprisingly inexpensive.\n\nI built a Euroblock to RJ45 snake, assembled a compact amplifier system, and installed six passive Realistic Minimus 7 speakers throughout my room. Being on a network meant routing and processing could be modified from anywhere that reaches the switch.\n\nI set up connexion points to the network from my desk and my bed to have different work and listening perspectives.\n\nMy room effectively became a permanent sound installation and testing site for playback, capture, and processing."
   },
   {
     "id": "wireless",
-    "title": "62. Wireless",
+    "title": "Wireless",
     "type": "forever in sound",
     "year": "2026",
     "month": 3,
@@ -1146,12 +1146,12 @@
       "spatial-audio"
     ],
     "url": "forever.html#wireless",
-    "main_image": "assets/images/forever_pics/62_listener.jpg",
+    "main_image": "assets/images/forever_pics/wireless.jpg",
     "description": "Working as an A1 FOH, A2 and AV technician accross NYC exposed me to new tools like interpretation systems, wireless systems for stage crews, high-security infrared distribution, networked audio, and zoned routing to balconies, lobbies, monitors and restrooms.\n\nI worked across different scales, from large institutions to low-budget setups. These infrastructures started to blend into my practice. Large systems gave me access to high control and reliability while lower-budget consumer systems highlighted the benefits of having a single foolproof specific function.\n\nI found excitement in quick problem-solving situations. When a mixer failed 2 minutes before a show, I turned the monitors around, patched microphones directly into them and used their built-in preamps to create a mix. Piano, brass, vocals and percussion were distributed across a wall of speakers, each functioning as its own independent channel. My personal practice seemed particularly suited to these kinds of disaster situations.\n\nI started replicating more compact versions of these systems for myself. Distributed processing, wireless control, modular routing and devices that could communicate with each other.\n\nThe Listener System was a first attempt. Wireless units, each mounted to its own speaker, processing locally and coordinated from a single controller, creating spatial audio without fixed cabling infrastructure. This project was ultimately abandoned but it made way for a different type of routing. One to many. One source, different outputs. The speaker shapes the sound."
   },
   {
     "id": "one-to-many",
-    "title": "63. One to Many",
+    "title": "One to Many",
     "type": "forever in sound",
     "year": "2026",
     "month": 10,
@@ -1167,7 +1167,7 @@
   },
   {
     "id": "third-space",
-    "title": "64. The Third Space",
+    "title": "The Third Space",
     "type": "forever in sound",
     "year": "2026",
     "month": 12,
