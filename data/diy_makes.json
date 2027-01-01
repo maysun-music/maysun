@@ -50,7 +50,7 @@
     ],
     "main_image": "assets/images/diy_devices/cyclv2/main_cycl_v2_1600w.jpg",
     "thumb": "assets/images/diy_devices/cyclv2/main_cycl_v2_400w.jpg",
-    "description": "CYCL V2 is the second iteration of CYCL, a standalone granular synthesizer and real-time audio processing instrument with an integrated microphone and auxiliary audio input.\n\nThis version distributes stereo audio processing across two Daisy Seed microcontrollers, with an emphasis on playability, simultaneous processing and continuous sound manipulation.",
+    "description": "CYCL V2 is the second iteration of CYCL, a granular synthesizer and real-time audio processing instrument with an integrated microphone and auxiliary audio input.\n\nThis version distributes stereo audio processing across two Daisy Seed microcontrollers, with an emphasis on deeper sound compositions within the effects, and more physical control over how these compositions interact and blend together.",
     "components": [
       "2x Daisy Seed V3",
       "Custom dual Daisy PCB",

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#586e7c">
+  <meta name="description" content="Selected work and proposed sound installation by MAYSUN for DEMO2027.">
+  <title>DEMO2027 | MAYSUN</title>
+  <link rel="icon" href="https://www.maysun.zip/assets/images/logos/m_favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --bg: #586e7c;
+      --main: #f0f1ed;
+      --accent: #d1e2d8;
+      --line: rgba(240, 241, 237, .35);
+      --figure: #354853;
+      --pad: clamp(20px, 3.25vw, 54px);
+      --gap: clamp(20px, 4vw, 60px);
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--main);
+      font: 16px/1.55 Helvetica, Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      background: url("https://www.maysun.zip/assets/images/misc/grain.gif") repeat;
+      opacity: .02;
+      pointer-events: none;
+      z-index: 10;
+      mix-blend-mode: soft-light;
+    }
+
+    .page {
+      max-width: 1440px;
+      padding: 0 var(--pad) 60px;
+      margin: auto;
+    }
+
+    .topline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 22px 0 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: clamp(28px, 4vw, 43px);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: .95;
+      text-decoration: none;
+    }
+
+    .meta,
+    figcaption,
+    .section-label {
+      font: 11px/1.5 var(--mono);
+      letter-spacing: .035em;
+    }
+
+    .meta {
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5.6vw, 78px);
+      line-height: .94;
+      letter-spacing: -.055em;
+      margin: 0 0 24px;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: clamp(24px, 2.8vw, 35px);
+      line-height: 1.05;
+      letter-spacing: -.035em;
+      margin: 0 0 15px;
+    }
+
+    h3 {
+      font-size: clamp(20px, 2.5vw, 30px);
+      line-height: 1.12;
+      letter-spacing: -.025em;
+      margin: 0 0 10px;
+    }
+
+    p {
+      margin: 0 0 1em;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hero {
+      padding: clamp(24px, 4vw, 52px) 0 0;
+    }
+
+    .hero-grid,
+    .work-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--gap);
+      align-items: start;
+    }
+
+    .work-grid {
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    }
+
+    .intro {
+      font-size: clamp(16px, 1.5vw, 19px);
+      max-width: 70ch;
+    }
+
+    .section {
+      margin-top: clamp(36px, 5vw, 72px);
+      padding-top: 19px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 9px;
+    }
+
+    .section-intro {
+      max-width: 70ch;
+    }
+
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .visual {
+      width: 100%;
+      background: var(--figure);
+    }
+
+    .visual img {
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      margin-top: 10px;
+    }
+
+    figcaption span {
+      display: block;
+      margin-top: 5px;
+      font: 14px/1.45 Helvetica, Arial, sans-serif;
+    }
+
+    .video {
+      display: block;
+      text-decoration: none;
+    }
+
+    .video .visual {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .video img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video .play {
+      position: absolute;
+      inset: auto 12px 12px auto;
+      color: var(--main);
+      background: rgba(26, 35, 41, .86);
+      font: 11px/1.5 var(--mono);
+      padding: 6px 9px;
+    }
+
+    .video:hover .play,
+    .video:focus-visible .play {
+      background: #253a45;
+      text-decoration: underline;
+    }
+
+    .work {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .work:first-of-type {
+      border-top: 0;
+      padding-top: 6px;
+    }
+
+    .work-info {
+      max-width: 66ch;
+    }
+
+    .work-info .meta {
+      margin-bottom: 9px;
+    }
+
+    .work-info h3 {
+      margin-bottom: 13px;
+    }
+
+    .work-info p {
+      font-size: 16px;
+    }
+
+    .routing {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .74fr);
+      gap: 16px;
+    }
+
+    .routing .visual img {
+      object-fit: contain;
+    }
+
+    .zoom {
+      display: block;
+      text-decoration: none;
+      cursor: zoom-in;
+    }
+
+    .excerpt-note {
+      font-size: 12px !important;
+      color: var(--accent);
+    }
+
+    .demo-installation {
+      max-width: 74ch;
+      margin: 30px 0 0;
+    }
+
+    #image-overlay {
+      padding: 48px 20px 20px;
+      margin: 0;
+      border: none;
+      max-width: none;
+      max-height: none;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      color: var(--main);
+      overflow: hidden;
+    }
+
+    #image-overlay::backdrop {
+      background: rgba(17, 25, 30, .86);
+    }
+
+    #image-overlay[open] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #overlay-image {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 92vw;
+      max-height: calc(100dvh - 72px);
+      object-fit: contain;
+      background: var(--figure);
+    }
+
+    #overlay-close {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 1;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: #f0f1ed;
+      color: #191d20;
+      font: 36px/1 Helvetica, Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    #overlay-close:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    body.image-open {
+      overflow: hidden;
+    }
+
+    .zoom:hover {
+      outline: 1px solid var(--line);
+    }
+
+    .instrument-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .instrument-grid .visual {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .instrument-grid .visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .instrument h3 {
+      margin-top: 14px;
+    }
+
+    .instrument .diagram {
+      margin-top: 22px;
+    }
+
+    .instrument .diagram img {
+      max-height: 440px;
+      object-fit: contain;
+    }
+
+    .diagram-layout {
+      display: grid;
+      grid-template-columns: minmax(130px, .25fr) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--gap);
+    }
+
+    .sequence {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 20px;
+    }
+
+    .legend {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .legend li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 12px/1.4 var(--mono);
+    }
+
+    .legend img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      flex: 0 0 30px;
+    }
+
+    .legend li:last-child img {
+      width: 44px;
+      flex-basis: 44px;
+    }
+
+    .av-visual {
+      max-width: 420px;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 16px;
+      margin-top: 50px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 840px) {
+
+      .hero-grid,
+      .work-grid,
+      .diagram-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+
+      .routing,
+      .instrument-grid,
+      .sequence {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .topline {
+        align-items: flex-start;
+      }
+
+      .topline .meta {
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <main class="page">
+    <header class="topline">
+      <a class="brand" href="https://www.maysun.zip/">MAYSUN</a>
+      <p class="meta">NEW INC / DEMO2027<br>Selected work &amp; installation proposal</p>
+    </header>
+
+    <section class="hero" id="proposal" aria-labelledby="project-title">
+      <p class="meta">Proposed installation</p>
+      <h1 id="project-title">A BUILDING AS INSTRUMENT</h1>
+      <div class="hero-grid">
+        <figure>
+          <a class="zoom" href="https://www.maysun.zip/assets/images/parasitical/06_multioutput.svg"
+            aria-haspopup="dialog">
+            <img src="https://www.maysun.zip/assets/images/parasitical/06_multioutput.svg"
+              alt="Conceptual floor plan showing a spatial speaker structure, distributed microphones, additional speakers and sounds travelling between rooms.">
+          </a>
+          <figcaption>Conceptual layout / An example of distributed sound capture, processing and redistribution. Not a
+            plan of the New Museum.</figcaption>
+        </figure>
+        <div class="intro">
+          <p>I am interested in what happens when people become aware of their own impact within a space. As their
+            activities shape the sound environment, what they hear may influence their behavior, introducing further
+            changes into the composition.</p>
+          <p>The following works document the development of this approach through performance, instrument design and
+            distributed audio systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="performances" aria-labelledby="performances-title">
+      <p class="section-label">Selected work</p>
+      <h2 id="performances-title">Live sound processing</h2>
+      <p class="section-intro">I perform within my own systems, actively interacting with the sounds they capture and
+        redistribute. I think of these performances as sound installations that I intentionally activate.</p>
+      <article class="work">
+        <div class="work-grid">
+          <div class="work-info">
+            <p class="meta">December 12, 2026 / New York, NY</p>
+            <h3>NYU Silver Center</h3>
+            <p>This performance used the room’s eight-speaker circular structure, with two additional small speakers
+              near me. The inputs included my synth (CYCL V1) and three microphones. Any input could be sent to
+              the local outputs or distributed across the eight-speaker structure.</p>
+            <p>This configuration allowed me to improvise by moving sound through different physical pathways, listening
+              to how ir interacted in the room and responding to what was recaptured.</p>
+            <p><a href="https://youtu.be/8a3jxVg6PbM" target="_blank" rel="noopener">Watch full performance ↗</a></p>
+          </div>
+          <div class="routing">
+            <figure>
+              <a class="video" href="https://youtu.be/8a3jxVg6PbM" target="_blank" rel="noopener">
+                <div class="visual"><img loading="lazy" src="https://i.ytimg.com/vi/8a3jxVg6PbM/hqdefault.jpg"
+                    alt="NYU Silver Center performance video thumbnail"><span class="play">WATCH ↗</span></div>
+              </a>
+            </figure>
+            <figure>
+              <a class="zoom" href="assets/images/demo2027/silver-center-routing.jpg" aria-haspopup="dialog">
+                <img loading="lazy" src="assets/images/demo2027/silver-center-routing.jpg"
+                  alt="NYU Silver Center routing diagram: physical space, CYCL, microphones, mixer, local amplifier and transducer, and eight-speaker array; sound returns to the room.">
+              </a>
+              <figcaption>Signal routing</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+      <article class="work">
+        <div class="work-grid">
+          <div class="work-info">
+            <p class="meta">October 31, 2026 / Brooklyn, NY</p>
+            <h3>Transmitter Brewing / Patchbay</h3>
+            <p>In this loud and highly reflective room, people’s conversations and movements can overpower my own sound,
+              enter the processing system and be redistributed through the space. During this performance, people began
+              talking even louder, until someone realized they were hearing themselves through my system.</p>
+
+            <p>I am interested in what happens when people recognize their own sounds and begin to interact with the
+              system.</p>
+            <p><a
+                href="https://www.instagram.com/p/DgOoIb0FU0D/?utm_source=ig_web_copy_link&amp;bqrl=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA=="
+                target="_blank" rel="noopener">Watch performance excerpts on Instagram ↗</a></p>
+          </div>
+          <figure>
+            <a class="zoom" href="assets/images/demo2027/20270101_transmitter_photo.jpg" aria-haspopup="dialog">
+              <img loading="lazy" src="assets/images/demo2027/20270101_transmitter_photo.jpg"
+                alt="Transmitter Brewing performance">
+            </a>
+          </figure>
+        </div>
+      </article>
+      <article class="work">
+        <div class="work-grid">
+          <div class="work-info">
+            <p class="meta">January 30, 2026 / Brooklyn, NY</p>
+            <h3>Reforesters Laboratory</h3>
+            <p>Sound was distributed through a 24.1 spatial structure and an additional local speaker. The sum of these
+              sounds in the room was recaptured, processed and redistributed.</p>
+            <p>A cough or a vehicle passing outside can affect the performance long after the original sound has
+              disappeared. I respond to these disturbances as the sound environment gradually returns to a state of
+              balance.</p>
+            <p>Listen with headphones to experience the binaural documentation of the performance.</p>
+            <p><a href="https://www.youtube.com/watch?v=zCKe_0nKU6w" target="_blank" rel="noopener">Watch full
+                performance ↗</a></p>
+          </div>
+          <figure>
+            <a class="video" href="https://www.youtube.com/watch?v=zCKe_0nKU6w" target="_blank" rel="noopener">
+              <div class="visual"><img loading="lazy" src="https://i.ytimg.com/vi/zCKe_0nKU6w/hqdefault.jpg"
+                  alt="Reforesters Laboratory performance video thumbnail"><span class="play">WATCH ↗</span></div>
+            </a>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="instruments" aria-labelledby="instruments-title">
+      <h2 id="instruments-title">MY CYCL SYNTHESIZERS</h2>
+      <div class="instrument-grid">
+        <article class="instrument">
+          <a class="zoom" href="https://www.maysun.zip/assets/images/diy_devices/cycl/main_synth_1600w.jpg"
+            aria-haspopup="dialog">
+            <div class="visual"><img loading="lazy"
+                src="https://www.maysun.zip/assets/images/diy_devices/cycl/main_synth_1600w.jpg"
+                alt="CYCL V1 custom-built sound processing instrument."></div>
+          </a>
+          <h3>CYCL V1</h3>
+          <p class="meta">2025 / Completed instrument, ongoing refinement</p>
+          <p>CYCL V1 is an instrument I designed to capture and process surrounding sound in real time. Its built-in
+            microphone picks up musicians, audience activity, room acoustics and the mechanical sounds of its own
+            controls.</p>
+          <p>Processed sound can return to the beginning of its signal chain, creating successive transformations
+            through granular processing, rhythmic repetition, synthesis and looping.</p>
+          <p><a href="https://www.maysun.zip/index.html#item/cycl" target="_blank" rel="noopener">Instrument
+              documentation ↗</a></p>
+          <figure class="diagram">
+            <a class="zoom" href="https://www.maysun.zip/assets/images/diy_devices/cycl/cyclv1_diagram.png"
+              aria-haspopup="dialog"><img loading="lazy"
+                src="https://www.maysun.zip/assets/images/diy_devices/cycl/cyclv1_diagram.png"
+                alt="CYCL V1 signal flow and pathways for repeated sound processing."></a>
+            <figcaption>CYCL V1 Signal flow</figcaption>
+          </figure>
+        </article>
+        <article class="instrument">
+          <a class="zoom" href="https://www.maysun.zip/assets/images/diy_devices/cyclv2/main_cycl_v2_1600w.jpg"
+            aria-haspopup="dialog">
+            <div class="visual"><img loading="lazy"
+                src="https://www.maysun.zip/assets/images/diy_devices/cyclv2/main_cycl_v2_1600w.jpg"
+                alt="CYCL V2 instrument under construction."></div>
+          </a>
+          <h3>CYCL V2</h3>
+          <p class="meta">2026–2027 / In development</p>
+          <p>CYCL V2 is the second iteration of this instrument. It builds on the same approach to capturing and
+            processing environmental sound.</p>
+          <p>My focus is on developing deeper sound compositions within the effects and giving myself more physical
+            control over these compositions, how they interact and how they blend together.</p>
+          <p><a href="https://www.maysun.zip/index.html#item/cycl_v2" target="_blank" rel="noopener">Development
+              documentation ↗</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="system" aria-labelledby="system-title">
+      <p class="section-label">Installation concept</p>
+      <h2 id="system-title">Sound paths through a building</h2>
+      <p class="section-intro">These diagrams were developed for <a
+          href="https://www.maysun.zip/oscillating-reactions.html" target="_blank" rel="noopener">Oscillating
+          Reactions</a>, a related installation proposal. They illustrate how an existing space and its activity can
+        become part of the composition. The layout is fictional; the same system can be used at DEMO.</p>
+      <div class="diagram-layout">
+        <aside aria-label="Diagram legend">
+          <p class="meta">Legend</p>
+          <ul class="legend">
+            <li><img src="https://www.maysun.zip/assets/images/parasitical/legend_speaker.svg" alt="">Speakers</li>
+            <li><img src="https://www.maysun.zip/assets/images/parasitical/legend_mic.svg" alt="">Microphone</li>
+            <li><img src="https://www.maysun.zip/assets/images/parasitical/legend_person.svg" alt="">Person</li>
+            <li><img src="https://www.maysun.zip/assets/images/parasitical/legend_sound.svg" alt="">Sound</li>
+          </ul>
+        </aside>
+        <div class="sequence">
+          <figure>
+            <a class="zoom" href="https://www.maysun.zip/assets/images/parasitical/02_installation_sound.svg"
+              aria-haspopup="dialog"><img loading="lazy"
+                src="https://www.maysun.zip/assets/images/parasitical/02_installation_sound.svg"
+                alt="Blue sound clouds from the installation spread through the room and its doorway."></a>
+            <figcaption>01 / Initial state<span>Subtle prerecorded sounds can establish a relatively stable sound
+                environment.</span></figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="https://www.maysun.zip/assets/images/parasitical/03_capture.svg"
+              aria-haspopup="dialog"><img loading="lazy"
+                src="https://www.maysun.zip/assets/images/parasitical/03_capture.svg"
+                alt="Yellow microphone capture points in the surrounding rooms."></a>
+            <figcaption>02 / Existing building activity<span>Microphones capture surrounding sounds, which are processed
+                and distributed through the installation.</span></figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="https://www.maysun.zip/assets/images/parasitical/04_human_activity.svg"
+              aria-haspopup="dialog"><img loading="lazy"
+                src="https://www.maysun.zip/assets/images/parasitical/04_human_activity.svg"
+                alt="Pink people and sound clouds in the rooms and corridors."></a>
+            <figcaption>03 / Human activity<span>Footsteps, voices and movements introduce new sounds. People can hear
+                the effects of their own activity.</span></figcaption>
+          </figure>
+          <figure>
+            <a class="zoom" href="https://www.maysun.zip/assets/images/parasitical/05_recirculation.svg"
+              aria-haspopup="dialog"><img loading="lazy"
+                src="https://www.maysun.zip/assets/images/parasitical/05_recirculation.svg"
+                alt="Sound from the installation and surrounding activity mixes and is recaptured in the adjacent spaces."></a>
+            <figcaption>04 / Cyclical processing<span>Redistributed sound leaks back into the building, is recaptured
+                and transformed again. As activity subsides, the environment can gradually settle.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="demo-installation">
+        <p>At DEMO, I would like the installation to be subtle and embedded within the space. Small microphones and
+          speakers would be distributed throughout the available areas. A central station would allow visitors to
+          manipulate my synth, taking on my role in a performance and intentionally activating the space. If
+          amplification is not permitted out of respect for other works, headphones can be used to listen into the
+          system.</p>
+        <p>Having spent time at the New Museum, I remember its acoustics being reflective and resonant. These conditions
+          are particularly interesting to me because sounds from the surrounding space can travel further and find their
+          way back into my processing.</p>
+      </div>
+    </section>
+
+    <section class="section" id="av" aria-labelledby="av-title">
+      <h2 id="av-title">Distributed audio systems</h2>
+      <div class="work-grid">
+        <div class="work-info">
+          <p class="meta">December 2026 / Professional audio engineering</p>
+          <p>In my parallel work in AV, I often find myself creating a kind of hidden sound installation within
+            corporate settings. I combine a building’s existing infrastructure with equipment brought in for the event
+            to distribute sound across different spaces. This is very close to my approach to spatial audio. When it
+            works well, people do not notice; they may be listening within quite complex routing systems.</p>
+          <p><a href="https://etiennemason.com/portfolio.html#multi-room-audio" target="_blank" rel="noopener">View
+              professional portfolio case study ↗</a></p>
+        </div>
+        <figure class="av-visual">
+          <a class="zoom" href="https://etiennemason.com/assets/portfolio/diagrams/l_floor-plan.svg"
+            aria-haspopup="dialog"><img loading="lazy"
+              src="https://etiennemason.com/assets/portfolio/diagrams/l_floor-plan.svg"
+              alt="Spatial plan of a completed professional multi-room audio project."></a>
+          <figcaption>Floor/Tech plan</figcaption>
+        </figure>
+      </div>
+    </section>
+    <footer class="footer meta">
+      <a href="https://www.maysun.zip/" target="_blank" rel="noopener">MAYSUN / Complete portfolio ↗</a>
+      <a href="https://www.maysun.zip/forever.html" target="_blank" rel="noopener">Forever in Sound / Research archive
+        ↗</a>
+      <a href="https://etiennemason.com/" target="_blank" rel="noopener">Etienne Mason / Professional audio ↗</a>
+    </footer>
+  </main>
+  <dialog id="image-overlay" aria-label="Enlarged image">
+    <button id="overlay-close" type="button" aria-label="Close enlarged image">×</button>
+    <img id="overlay-image" alt="">
+  </dialog>
+  <script>
+    const imageOverlay = document.getElementById('image-overlay');
+    const overlayImage = document.getElementById('overlay-image');
+    const overlayClose = document.getElementById('overlay-close');
+    let activeImage = null;
+
+    document.querySelectorAll('a.zoom').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (!imageOverlay.showModal) return;
+        event.preventDefault();
+        activeImage = link;
+        overlayImage.src = link.href;
+        overlayImage.alt = link.querySelector('img')?.alt || '';
+        imageOverlay.showModal();
+        document.body.classList.add('image-open');
+        overlayClose.focus({ preventScroll: true });
+      });
+    });
+
+    overlayClose.addEventListener('click', () => imageOverlay.close());
+    imageOverlay.addEventListener('click', event => {
+      if (event.target === imageOverlay) imageOverlay.close();
+    });
+    imageOverlay.addEventListener('close', () => {
+      document.body.classList.remove('image-open');
+      overlayImage.removeAttribute('src');
+      if (activeImage) activeImage.focus({ preventScroll: true });
+      activeImage = null;
+    });
+  </script>
+</body>
+
+</html>
