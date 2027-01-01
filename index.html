@@ -616,6 +616,17 @@
         opacity: .72;
       }
 
+      #overlay-connection-title {
+        margin: 22px 0 10px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+
+      #overlay-connection-title:has(+ #overlay-connection-list:empty) {
+        display: none;
+      }
+
       #overlay-connection-list {
         list-style: none;
         margin: 18px 0 0;
@@ -1288,7 +1299,8 @@
     <aside id="overlay-connections" aria-label="Connected archive items" hidden>
       <svg id="overlay-mini-map" role="img" aria-label="Relationship matrix"></svg>
       <span id="overlay-connection-years" aria-hidden="true"></span>
-      <ul id="overlay-connection-list" aria-label="Related items"></ul>
+      <h3 id="overlay-connection-title">RELATED WORKS</h3>
+      <ul id="overlay-connection-list" aria-labelledby="overlay-connection-title"></ul>
     </aside>
   </div>
 
